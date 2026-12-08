@@ -1,7 +1,7 @@
 # ML Guide Expansion: Design Spec
 
 - **Date:** 2026-12-08
-- **Status:** Draft for review
+- **Status:** Approved 2026-12-08 (added: lecture notes, build handouts, manifests; authoring contract in docs/AUTHORING.md)
 - **Folder:** `~/ml-learning` (local git only, never pushed. See §10.)
 
 ## 1. Goal
@@ -141,6 +141,7 @@ Each `weeks/<id>/README.md` follows this template:
 🎯 By Sunday           measurable outcomes
 📺 Watch               lectures, with a ⭐ pick
 🎓 University          the assignment (or part) for this week, handout link, how to run its tests
+📝 Lecture notes       notes.md: our own written lesson (2,500–4,000 words, derivations, worked examples)
 📖 Read                book chapters and articles
 📄 Papers              ~2 deep (links to papers/<slug>.md) + 1 skim card (inline)
 🏢 Internal            MLU courses, Broadcast talks, reading-group recordings
@@ -188,10 +189,13 @@ Falling behind is fine. Skipping a gate isn't.
   weeks/
     w01/ … w24/, h1/ … h8/
       README.md           the week guide (§4)
+      notes.md            our own lecture notes: concepts, full derivations, worked examples, answers
+      build/              BUILD.md project handout, optional starter.py, evaluate.py that checks the target
+      manifest.json       machine-readable summary used to build plan.md, resources.md, glossary.md and the exams
       exercises.py        stubs that raise NotImplementedError, with docstrings giving shapes and dtypes
       debug_*.py          code with a planted bug for you to find and fix
       test_exercises.py   tests for exercises.py and debug_*.py
-  solutions/<id>/         reference solutions with the same file names
+  solutions/weeks/<id>/   reference solutions, mirroring the tree (solutions/exams/<id>/ for exams)
   exams/e1/ … e4/, hw/
     exam.md               timed written questions; answers are in solutions/exams/
     exam.py, test_exam.py coding part of the exam, written from a blank file
