@@ -6,3 +6,5 @@ build.log
 *.pt
 *.safetensors
 weeks/*/build/out/
+solutions/weeks/*/build/out/
+solutions/exams/*/out/

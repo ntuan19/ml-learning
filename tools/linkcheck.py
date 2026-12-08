@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Check the links in markdown files.
+"""Check the links in markdown files (and manifest.json files).
 
     python tools/linkcheck.py weeks/w07 papers/lora.md
 
@@ -64,9 +64,13 @@ def fetch(url: str) -> tuple[str, str]:
 
 
 def markdown_files(paths: list[str]) -> list[Path]:
+    """Markdown files plus manifest.json files under the given paths."""
     files = []
     for p in map(Path, paths):
-        files += sorted(p.rglob("*.md")) if p.is_dir() else [p]
+        if p.is_dir():
+            files += sorted(p.rglob("*.md")) + sorted(p.rglob("manifest.json"))
+        else:
+            files.append(p)
     return files
 
 

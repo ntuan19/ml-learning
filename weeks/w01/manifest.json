@@ -1,0 +1,74 @@
+{
+  "id": "w01",
+  "title": "Linear algebra, matrix calculus, NumPy",
+  "phase": "Phase 1: Foundations",
+  "hours": {"lectures": 9, "reading_papers": 6, "assignment_build": 15, "exercises": 6, "code_reading": 2, "interview": 2, "total": 40},
+  "university": [
+    {"course": "CS229", "offering": "Summer 2026 (public review notes)", "assignment": "Linear Algebra Review and Reference: skim sections 1-3, read section 4", "url": "https://cs229.stanford.edu/section/cs229-linalg.pdf", "test_cmd": "N/A: reading, no autograded assignment is public"},
+    {"course": "CS229", "offering": "Summer 2026 (public review notes)", "assignment": "Review of Probability Theory: sections 2.4-2.5, 3.7, 4.2-4.3", "url": "https://cs229.stanford.edu/section/cs229-prob.pdf", "test_cmd": "N/A: reading, no autograded assignment is public"},
+    {"course": "Tensor Puzzles (Sasha Rush)", "offering": "commit ad5069f7ef48523f733d445a7f94e93427d64f2d", "assignment": "All 21 puzzles", "url": "https://github.com/srush/Tensor-Puzzles", "test_cmd": "run_test(test_<name>) in the notebook (Colab), for all 21 puzzles"}
+  ],
+  "papers": [
+    {"slug": "matrix-calculus", "title": "The Matrix Calculus You Need For Deep Learning", "url": "https://arxiv.org/abs/1802.01528", "kind": "deep"}
+  ],
+  "resources": [
+    {"title": "3Blue1Brown, Essence of Linear Algebra, chapters 1-9 and 13-15", "url": "https://www.youtube.com/playlist?list=PLZHQObOWTQDPD3MizzM2xVFitgF8hE_ab", "kind": "video", "cost": "free", "internal": false},
+    {"title": "3Blue1Brown, Essence of Calculus, chapters 1-4, 10 and 11", "url": "https://www.youtube.com/playlist?list=PLZHQObOWTQDMsr9K-rj53DwVRMYO3t5Yr", "kind": "video", "cost": "free", "internal": false},
+    {"title": "MIT 18.065 Matrix Methods (Strang, Spring 2018), lectures 6, 7 and 9", "url": "https://ocw.mit.edu/courses/18-065-matrix-methods-in-data-analysis-signal-processing-and-machine-learning-spring-2018/", "kind": "course", "cost": "free", "internal": false},
+    {"title": "MIT 18.065 Lecture 6: Singular Value Decomposition", "url": "https://www.youtube.com/watch?v=rYz83XPxiZo", "kind": "video", "cost": "free", "internal": false},
+    {"title": "MIT 18.065 Lecture 7: Eckart-Young, the closest rank-k matrix", "url": "https://www.youtube.com/watch?v=Y4f7K9XF04k", "kind": "video", "cost": "free", "internal": false},
+    {"title": "MIT 18.065 Lecture 9: Four ways to solve least squares problems", "url": "https://www.youtube.com/watch?v=ZUU57Q3CFOU", "kind": "video", "cost": "free", "internal": false},
+    {"title": "MIT 18.065 Lecture 8: Norms (free alternative to the internal time-box)", "url": "https://www.youtube.com/watch?v=NcPUI7aPFhA", "kind": "video", "cost": "free", "internal": false},
+    {"title": "MIT 18.065 Lecture 22: Gradient descent (free alternative to the internal time-box)", "url": "https://www.youtube.com/watch?v=AeRwohPuUHQ", "kind": "video", "cost": "free", "internal": false},
+    {"title": "CS229 Linear Algebra Review and Reference (Kolter, Do)", "url": "https://cs229.stanford.edu/section/cs229-linalg.pdf", "kind": "article", "cost": "free", "internal": false},
+    {"title": "CS229 Review of Probability Theory (Maleki, Do)", "url": "https://cs229.stanford.edu/section/cs229-prob.pdf", "kind": "article", "cost": "free", "internal": false},
+    {"title": "Mathematics for Machine Learning (Deisenroth, Faisal, Ong), sections 2.3, 2.6, 4.5-4.6, 5.2-5.4, 10.2", "url": "https://mml-book.github.io/book/mml-book.pdf", "kind": "book", "cost": "free", "internal": false},
+    {"title": "Geron, handson-ml3: tools_numpy notebook", "url": "https://github.com/ageron/handson-ml3/blob/main/tools_numpy.ipynb", "kind": "repo", "cost": "free", "internal": false},
+    {"title": "Geron, handson-ml3: math_linear_algebra notebook", "url": "https://github.com/ageron/handson-ml3/blob/main/math_linear_algebra.ipynb", "kind": "repo", "cost": "free", "internal": false},
+    {"title": "Geron, handson-ml3: math_differential_calculus notebook", "url": "https://github.com/ageron/handson-ml3/blob/main/math_differential_calculus.ipynb", "kind": "repo", "cost": "free", "internal": false},
+    {"title": "Tensor Puzzles (Sasha Rush)", "url": "https://github.com/srush/Tensor-Puzzles", "kind": "assignment", "cost": "free", "internal": false},
+    {"title": "scikit-learn 1.9.1 sklearn/decomposition/_pca.py (code reading)", "url": "https://github.com/scikit-learn/scikit-learn/blob/866c0f51e7560ef0303cbcc5f159df5382ea9e3f/sklearn/decomposition/_pca.py#L481-L694", "kind": "repo", "cost": "free", "internal": false},
+    {"title": "California Housing dataset (sklearn.datasets.fetch_california_housing)", "url": "https://scikit-learn.org/stable/modules/generated/sklearn.datasets.fetch_california_housing.html", "kind": "dataset", "cost": "free", "internal": false},
+    {"title": "MLU Mathematical Fundamentals for Machine Learning (MATH): lectures 1, 2 and the first two labs of lecture 4", "url": "https://portal.mlu.aws.dev/courses/technique-math/", "kind": "internal-course", "cost": "internal", "internal": true},
+    {"title": "MLU MATH Lecture 1: Operations with matrices (recorded segment)", "url": "https://broadcast.amazon.com/videos/1343825", "kind": "internal-talk", "cost": "internal", "internal": true}
+  ],
+  "glossary": [
+    {"term": "Linear transformation", "definition": "A function that maps sums to sums and scaled vectors to scaled vectors; every one is multiplication by a matrix whose columns are where the basis vectors land.", "analogy": "A machine that moves the whole grid of space at once, keeping grid lines straight and evenly spaced."},
+    {"term": "Rank", "definition": "The number of independent directions a matrix can output, equal to the number of its nonzero singular values.", "analogy": "How many dimensions survive the machine."},
+    {"term": "Null space", "definition": "The set of inputs a matrix sends to zero; its dimension is the number of columns minus the rank.", "analogy": "The directions the machine crushes flat."},
+    {"term": "Projection", "definition": "The closest point to a vector inside a subspace, found by making the leftover residual perpendicular to the subspace.", "analogy": "The shadow a stick casts on the floor at noon."},
+    {"term": "Condition number", "definition": "The ratio of a matrix's largest to smallest singular value; it bounds how much relative errors grow, and a solver loses about log10 of it in digits.", "analogy": "How long and narrow the valley is that gradient descent has to walk down."},
+    {"term": "Singular value decomposition (SVD)", "definition": "The factorization A = U Sigma V^T of any matrix into a rotation, a stretch along the axes, and another rotation.", "analogy": "Rotate, stretch, rotate."},
+    {"term": "Eckart-Young theorem", "definition": "The best rank-k approximation of a matrix keeps its k largest singular values and drops the rest; the squared error is the sum of the dropped squares.", "analogy": "Compressing a photo by keeping only its strongest patterns."},
+    {"term": "Jacobian", "definition": "The matrix of all first partial derivatives of a vector function, one row per output and one column per input.", "analogy": "An exchange-rate table: how much each output moves per unit of each input."},
+    {"term": "Numerator layout", "definition": "The convention in which a Jacobian has one row per output, so the derivative of a scalar with respect to a vector is a row vector; code usually stores the transpose, shaped like the input.", "analogy": ""},
+    {"term": "Vector-Jacobian product (VJP)", "definition": "The product of an upstream gradient with a Jacobian, which backpropagation computes without ever forming the Jacobian.", "analogy": "Asking only how one particular mix of outputs changes, instead of building the whole exchange-rate table."},
+    {"term": "Normal equations", "definition": "X^T X w = X^T y, the condition that the least-squares residual is perpendicular to every column of X.", "analogy": ""},
+    {"term": "Newton's method", "definition": "An optimizer that jumps to the minimum of the local second-order Taylor model, w - H^{-1} grad; it solves any quadratic in one step.", "analogy": "Gradient descent with a perfect map of the valley's shape."},
+    {"term": "Principal component analysis (PCA)", "definition": "Finding the orthogonal directions of greatest variance in centered data, which are its top right singular vectors.", "analogy": "Turning a cloud of points until you look along its longest axis."},
+    {"term": "Broadcasting", "definition": "NumPy's rule for combining arrays of different shapes: align from the right, and stretch any dimension of size 1 without copying.", "analogy": ""}
+  ],
+  "interview": [
+    {"kind": "coding", "title": "PCA via SVD from a blank function", "minutes": 20, "cmd": "pytest weeks/w01 -k pca_svd"},
+    {"kind": "coding", "title": "Backward pass of a broadcast matmul from a blank function", "minutes": 25, "cmd": "pytest weeks/w01 -k matmul_backward"}
+  ],
+  "exam_topics": [
+    "Derive the normal equations and explain them as an orthogonal projection",
+    "Derive the gradient and Hessian of the least-squares loss with shapes",
+    "Derive the softmax Jacobian and the cross-entropy gradient s - e_y",
+    "Derive the matmul backward pass with the trace trick, including broadcasting",
+    "Show that one Newton step minimizes a quadratic exactly",
+    "Derive PCA as the top right singular vectors of the centered data and state Eckart-Young",
+    "Predict gradient-descent steps from the condition number and explain the 2/L stability limit",
+    "Explain why kappa(A^T A) = kappa(A)^2 and why you never invert explicitly",
+    "Find a silent broadcasting bug from its symptom"
+  ],
+  "gpu_cost_usd": 0,
+  "unverified": [
+    "Per-lecture lengths of MLU MATH: the portal states about 20 hours in total and no per-lecture times, so the 2.25 h is a time-box rather than a measured length",
+    "The duration of the Broadcast recording of MLU MATH Lecture 1 was not shown",
+    "MLU MATH module list taken from the course's lab notebooks, because the portal page lists no modules",
+    "CS229 Summer 2026 problem sets, including PS0, are distributed on Ed to enrolled students only and could not be opened",
+    "No internal reading-group recording of Parr and Howard was found (searched 2026-12-08)"
+  ]
+}

@@ -186,3 +186,11 @@ def test_extract_urls_strips_markdown_and_punctuation():
 )
 def test_is_internal(url, internal):
     assert linkcheck.is_internal(url) is internal
+
+
+def test_markdown_files_include_manifests(tmp_path):
+    (tmp_path / "README.md").write_text("x")
+    (tmp_path / "manifest.json").write_text("{}")
+    (tmp_path / "other.json").write_text("{}")
+    names = sorted(f.name for f in linkcheck.markdown_files([str(tmp_path)]))
+    assert names == ["README.md", "manifest.json"]

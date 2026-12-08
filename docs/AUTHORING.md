@@ -36,13 +36,13 @@ Follow `templates/week_README.md` section by section, in that order, with those 
 - **Hours:** the 🗓 day-by-day and the budget table must add up to **40 ± 2 h**, using the spec's §4 budget (standard or assignment-heavy). State the total.
 - **🎯 By Sunday:** 4–6 outcomes, each measurable ("derive…", "implement…", "hit validation loss ≤ …").
 - **✅ Gate:** `python check.py weeks/<id>` at 100%, the university assignment's own tests pass, the build target is met, and 4–6 no-notes questions. Put the answers to those questions at the bottom of `notes.md`, under a collapsed `<details>` block.
-- **🆕 State of the art:** 3–6 items current as of December 2026, each written as `**Name** — one-line what and why. Source: <link> (verified 2026-12-DD)`. Research what changed from June to December 2026 (§8). If you can't verify an item, leave it out.
+- **🆕 State of the art:** 3–6 items current as of December 2026, each written as `**Name**: one-line what and why. Source: <link> (verified 2026-12-DD)`. Research what changed from June to December 2026 (§8). If you can't verify an item, leave it out.
 - **🔍 Code reading:** one real open-source file, linked at a **pinned commit SHA** (open the repo and copy the SHA), with 5 questions and answers in `notes.md`.
 - **🎤 Interview:** one timed coding drill that reuses your tests (`pytest weeks/<id> -k <name>`, with a time limit). From W6 on, add one ML system-design prompt with a rubric (requirements, data, model, training, evaluation, serving, cost, risks) and a model-answer outline in `notes.md`.
 
 ## 3. Lecture notes (`notes.md`)
 
-These are the lessons: what a great TA hands out after lecture. About **2,500–4,000 words**:
+These are the lessons: what a great TA hands out after lecture. About **2,500–4,000 words of prose**, counting neither code blocks nor the collapsed answers (Week 1 is about 3,700 words of prose and 4,200 by `wc -w`):
 
 1. **Learning objectives** (mirror 🎯).
 2. **Core concepts**, built up step by step. For each one: the intuition (with an analogy), the precise definition, the math with every symbol defined, a **worked numeric example** small enough to check by hand, and a short code snippet.
@@ -203,3 +203,23 @@ Run all of these and fix everything they flag:
 - the verify output
 - the linkcheck summary
 - anything you couldn't verify and what you did about it
+
+## 12. Lessons from the Week 1 pilot (binding)
+
+1. **Mutation-test your tests.** Failing on stubs isn't enough. Write realistic wrong versions and confirm a test catches each one: inverse-based instead of solve, forward instead of central differences, normal equations instead of QR, an unshifted softmax, a missing mask, n instead of n−1, no centering, no unbroadcast. Pick tolerances and inputs that separate the right method from the wrong one; ill-conditioned inputs often do this.
+2. **Run every number in the notes.** Pull out the Python blocks and run them with asserts. Week 1 caught two plausible but wrong claims this way.
+3. **Calibrate the build target, and show near-misses fail.** Run the reference, report the measured values in BUILD.md, and check that a plausible near-miss fails `evaluate.py`.
+4. **Build files:** mirror the solved `starter.py` at `solutions/weeks/<id>/build/starter.py`. `evaluate.py` isn't a stub and has no mirror. Write reference outputs to `/tmp`, not the repo.
+5. **No public autograded assignment this week?** Use a public graded alternative (for example Tensor Puzzles, pinned to a commit) as the 🎓 piece, and put `"test_cmd": "N/A"` on reading-only entries. Say what isn't public (for example "CS229 problem sets are distributed on Ed to enrolled students only").
+6. **Papers without numbered equations:** tag them by section (`\tag{§4.2}`) and say so in the reading map.
+7. **Internal time** sits inside the 📺 or 📖 block as a stated time-box, with a free alternative of the same length. When MLU gives no per-lecture times, put that in `unverified`.
+8. **Interview before Week 6** (no system design yet): give two timed coding drills plus out-loud whiteboard derivations, to fill the 2 h.
+9. **Link checking:** `tools/linkcheck.py` now also scans `manifest.json`. YouTube returns 200 for any `watch?v=` ID, so take video IDs from the real playlist page, never from memory.
+10. **Research tips:**
+    - 3b1b.com pages render with JavaScript; use the YouTube playlist instead.
+    - If the arXiv export API returns nothing, the abs page's `citation_*` meta tags are a reliable fallback.
+    - The GitHub releases API gives exact release notes.
+    - Quote URLs containing `?` in zsh.
+11. **Housekeeping:**
+    - Delete `__pycache__` under `weeks/<id>` and `solutions/weeks/<id>` before you finish.
+    - `ML_SOLUTIONS=1 python check.py` shows 0/N on purpose; check solutions with `--verify` or pytest instead.
