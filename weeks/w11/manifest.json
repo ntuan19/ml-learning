@@ -1,0 +1,397 @@
+{
+  "id": "w11",
+  "title": "Scaling laws and modern architectures",
+  "phase": "Phase 3: Pretraining",
+  "hours": {
+    "lectures": 6,
+    "reading_papers": 4,
+    "assignment_build": 22,
+    "exercises": 4,
+    "code_reading": 2,
+    "interview": 2,
+    "total": 40
+  },
+  "university": [
+    {
+      "course": "CS336",
+      "offering": "Spring 2026 (handout v26.0.5)",
+      "assignment": "A3 Scaling: problem chinchilla_isoflops (5 points) with the public data/isoflops_curves.json. Problem scaling_laws (50 points) needs the Stanford-only training API, so the week's build replaces it. A3 ships no autograded tests",
+      "url": "https://github.com/stanford-cs336/assignment3-scaling",
+      "test_cmd": "N/A"
+    }
+  ],
+  "papers": [
+    {
+      "slug": "chinchilla",
+      "title": "Training Compute-Optimal Large Language Models",
+      "url": "https://arxiv.org/abs/2203.15556",
+      "kind": "deep"
+    },
+    {
+      "slug": "roformer-rope",
+      "title": "RoFormer: Enhanced Transformer with Rotary Position Embedding",
+      "url": "https://arxiv.org/abs/2104.09864",
+      "kind": "deep"
+    },
+    {
+      "slug": "deepseek-v3",
+      "title": "DeepSeek-V3 Technical Report",
+      "url": "https://arxiv.org/abs/2412.19437",
+      "kind": "deep"
+    },
+    {
+      "slug": "kaplan-scaling-laws",
+      "title": "Scaling Laws for Neural Language Models",
+      "url": "https://arxiv.org/abs/2001.08361",
+      "kind": "skim"
+    },
+    {
+      "slug": "gqa",
+      "title": "GQA: Training Generalized Multi-Query Transformer Models from Multi-Head Checkpoints",
+      "url": "https://arxiv.org/abs/2305.13245",
+      "kind": "skim"
+    }
+  ],
+  "resources": [
+    {
+      "title": "CS336 Spring 2026 Lecture 9: Scaling Laws",
+      "url": "https://www.youtube.com/watch?v=Q15rhEWZPQ4",
+      "kind": "video",
+      "cost": "free",
+      "internal": false
+    },
+    {
+      "title": "CS336 Spring 2026 Lecture 3: Architectures",
+      "url": "https://www.youtube.com/watch?v=lVynu4bo1rY",
+      "kind": "video",
+      "cost": "free",
+      "internal": false
+    },
+    {
+      "title": "CS336 Spring 2026 Lecture 4: Attention Alternatives",
+      "url": "https://www.youtube.com/watch?v=cKSwj_qZ8Jg",
+      "kind": "video",
+      "cost": "free",
+      "internal": false
+    },
+    {
+      "title": "CS336 Spring 2026 Lecture 11: Scaling Laws",
+      "url": "https://www.youtube.com/watch?v=vTfEyOyzV9E",
+      "kind": "video",
+      "cost": "free",
+      "internal": false
+    },
+    {
+      "title": "CS336 Spring 2026 lecture playlist",
+      "url": "https://www.youtube.com/playlist?list=PLoROMvodv4rMqXOcazWaTUHhq-yembLCV",
+      "kind": "course",
+      "cost": "free",
+      "internal": false
+    },
+    {
+      "title": "CS336 course page",
+      "url": "https://cs336.stanford.edu/",
+      "kind": "course",
+      "cost": "free",
+      "internal": false
+    },
+    {
+      "title": "CS336 lecture slides (lectures 3, 4, 9, 11 at de53a9f)",
+      "url": "https://github.com/stanford-cs336/lectures/tree/de53a9f979a6ee35f7d13a5e1aadee5ea1afc58e",
+      "kind": "repo",
+      "cost": "free",
+      "internal": false
+    },
+    {
+      "title": "CS336 Assignment 3 handout (Scaling)",
+      "url": "https://github.com/stanford-cs336/assignment3-scaling/blob/main/cs336_assignment3_scaling.pdf",
+      "kind": "assignment",
+      "cost": "free",
+      "internal": false
+    },
+    {
+      "title": "Chinchilla Scaling: A replication attempt (Besiroglu et al., 2024), sections 1-4 (free alternative to the internal time-box)",
+      "url": "https://arxiv.org/abs/2404.10102",
+      "kind": "article",
+      "cost": "free",
+      "internal": false
+    },
+    {
+      "title": "DeepSeek-V3 inference/model.py at 9b4e978 (code reading)",
+      "url": "https://github.com/deepseek-ai/DeepSeek-V3/blob/9b4e9788e4a3a731f7567338ed15d3ec549ce03b/inference/model.py",
+      "kind": "repo",
+      "cost": "free",
+      "internal": false
+    },
+    {
+      "title": "TinyStories dataset (Eldan and Li, 2023)",
+      "url": "https://huggingface.co/datasets/roneneldan/TinyStories",
+      "kind": "dataset",
+      "cost": "free",
+      "internal": false
+    },
+    {
+      "title": "The Llama 3 Herd of Models, section 3.2.1 Scaling Laws (stretch)",
+      "url": "https://arxiv.org/abs/2407.21783",
+      "kind": "article",
+      "cost": "free",
+      "internal": false
+    },
+    {
+      "title": "DeepSeek-V2, section 2.1 Multi-Head Latent Attention (stretch)",
+      "url": "https://arxiv.org/abs/2405.04434",
+      "kind": "article",
+      "cost": "free",
+      "internal": false
+    },
+    {
+      "title": "Reconciling Kaplan and Chinchilla Scaling Laws (Pearce and Song, 2024)",
+      "url": "https://arxiv.org/abs/2406.12907",
+      "kind": "article",
+      "cost": "free",
+      "internal": false
+    },
+    {
+      "title": "Resolving Discrepancies in Compute-Optimal Scaling of Language Models (Porian et al., 2024)",
+      "url": "https://arxiv.org/abs/2406.19146",
+      "kind": "article",
+      "cost": "free",
+      "internal": false
+    },
+    {
+      "title": "Beyond Chinchilla-Optimal: Accounting for Inference in Language Model Scaling Laws (Sardana et al., 2023)",
+      "url": "https://arxiv.org/abs/2401.00448",
+      "kind": "article",
+      "cost": "free",
+      "internal": false
+    },
+    {
+      "title": "Problems with Chinchilla Approach 2 (Czech et al., 2026)",
+      "url": "https://arxiv.org/abs/2603.22339",
+      "kind": "article",
+      "cost": "free",
+      "internal": false
+    },
+    {
+      "title": "Switch Transformers (Fedus et al., 2021), section 2.2 load-balancing loss",
+      "url": "https://arxiv.org/abs/2101.03961",
+      "kind": "article",
+      "cost": "free",
+      "internal": false
+    },
+    {
+      "title": "DeepSeek-V4.1-Flash (2026)",
+      "url": "https://arxiv.org/abs/2609.19969",
+      "kind": "article",
+      "cost": "free",
+      "internal": false
+    },
+    {
+      "title": "Kimi K3 (2026)",
+      "url": "https://arxiv.org/abs/2607.24653",
+      "kind": "article",
+      "cost": "free",
+      "internal": false
+    },
+    {
+      "title": "QK-Normed MLA (2026)",
+      "url": "https://arxiv.org/abs/2606.16310",
+      "kind": "article",
+      "cost": "free",
+      "internal": false
+    },
+    {
+      "title": "Rethinking MoE load balancing as feedback control (2026)",
+      "url": "https://arxiv.org/abs/2611.09252",
+      "kind": "article",
+      "cost": "free",
+      "internal": false
+    },
+    {
+      "title": "Compute-Optimal Is Not Cluster-Optimal (2026)",
+      "url": "https://arxiv.org/abs/2608.10605",
+      "kind": "article",
+      "cost": "free",
+      "internal": false
+    },
+    {
+      "title": "Supercharging Olmo-core for MoE training (2026)",
+      "url": "https://arxiv.org/abs/2611.18956",
+      "kind": "article",
+      "cost": "free",
+      "internal": false
+    },
+    {
+      "title": "MLU Tech Talk: Beyond Bigger, the evolution of scaling laws and LLMs (time-box: about minutes 35-65, Kaplan through Chinchilla)",
+      "url": "https://broadcast.amazon.com/videos/1461777",
+      "kind": "internal-talk",
+      "cost": "internal",
+      "internal": true
+    },
+    {
+      "title": "DeepSeek-V3: A Breakthrough in Efficient LLM Training and Inference (reading group)",
+      "url": "https://broadcast.amazon.com/videos/1442660",
+      "kind": "internal-talk",
+      "cost": "internal",
+      "internal": true
+    },
+    {
+      "title": "Reading group Session 21: RoFormer",
+      "url": "https://broadcast.amazon.com/videos/867468",
+      "kind": "internal-talk",
+      "cost": "internal",
+      "internal": true
+    },
+    {
+      "title": "Data Constrained Scaling Law, Super-collapse (reading group)",
+      "url": "https://broadcast.amazon.com/videos/1646778",
+      "kind": "internal-talk",
+      "cost": "internal",
+      "internal": true
+    }
+  ],
+  "glossary": [
+    {
+      "term": "Scaling law",
+      "definition": "An empirical power law that predicts a model's loss from its parameter count, training tokens or compute, fitted on small runs and used to plan large ones.",
+      "analogy": "Testing a scale model in a wind tunnel before building the plane."
+    },
+    {
+      "term": "Compute-optimal",
+      "definition": "The model size and token count that reach the lowest loss for a fixed training compute budget C, about 6ND FLOPs.",
+      "analogy": "Splitting fixed study hours between a bigger notebook and more practice problems."
+    },
+    {
+      "term": "Chinchilla rule",
+      "definition": "Hoffmann et al.'s finding that parameters and training tokens should grow at about the same rate with compute, about 20 tokens per parameter at the optimum.",
+      "analogy": ""
+    },
+    {
+      "term": "IsoFLOP profile",
+      "definition": "Final losses of several model sizes all trained with the same FLOP budget, plotted against log model size; its minimum is the compute-optimal size for that budget (Chinchilla Approach 2).",
+      "analogy": ""
+    },
+    {
+      "term": "Parametric loss fit",
+      "definition": "Fitting L(N, D) = E + A / N^alpha + B / D^beta to many runs with a Huber loss on log L (Chinchilla Approach 3), from which the optimal N and D follow in closed form.",
+      "analogy": ""
+    },
+    {
+      "term": "Irreducible loss",
+      "definition": "The term E in a parametric scaling law: the loss no model size or amount of data removes, roughly the entropy of the text.",
+      "analogy": ""
+    },
+    {
+      "term": "6ND",
+      "definition": "The approximate training cost of a dense transformer: 2 FLOPs per parameter per token forward and 4 backward, plus an attention term 12 L T d per token that matters at long context or small width.",
+      "analogy": ""
+    },
+    {
+      "term": "Over-training",
+      "definition": "Training a model on far more tokens than compute-optimal, accepting a higher training cost for a smaller model that is cheaper to serve.",
+      "analogy": ""
+    },
+    {
+      "term": "RMSNorm",
+      "definition": "A normalization that divides a vector by its root mean square and scales it by a learned gain, with no mean subtraction and no bias.",
+      "analogy": ""
+    },
+    {
+      "term": "RoPE",
+      "definition": "Rotary position embedding: rotating each pair of query and key coordinates by an angle proportional to the token's position, so attention scores depend only on relative position.",
+      "analogy": "Clock hands turning at different speeds; the angle between two hands depends only on how far apart the tokens are."
+    },
+    {
+      "term": "SwiGLU",
+      "definition": "A gated feed-forward layer, W2 (SiLU(W1 x) * W3 x), usually with hidden width about 8/3 of the model width so its parameter count matches a 4x GELU MLP.",
+      "analogy": ""
+    },
+    {
+      "term": "QK-norm",
+      "definition": "Normalizing queries and keys (usually with RMSNorm per head) before the dot product, which bounds attention logits and stabilizes training.",
+      "analogy": ""
+    },
+    {
+      "term": "KV cache",
+      "definition": "The keys and values of past tokens kept in memory during generation so each new token attends to them without recomputation; its size limits batch size and context at serving time.",
+      "analogy": ""
+    },
+    {
+      "term": "Grouped-query attention (GQA)",
+      "definition": "Attention in which each key-value head is shared by a group of query heads, shrinking the KV cache by n_heads / n_kv_heads.",
+      "analogy": ""
+    },
+    {
+      "term": "Multi-head latent attention (MLA)",
+      "definition": "DeepSeek's attention that caches one compressed latent vector per token plus a small shared RoPE key, and reconstructs per-head keys and values from the latent with up-projections.",
+      "analogy": ""
+    },
+    {
+      "term": "Mixture of experts (MoE)",
+      "definition": "A layer with many feed-forward experts and a router that sends each token to a few of them, so total parameters grow without growing per-token compute.",
+      "analogy": "A hospital where triage sends each patient to two specialists, not to every doctor."
+    },
+    {
+      "term": "Active parameters",
+      "definition": "The parameters a token actually multiplies through in an MoE model: shared weights plus the chosen experts; they set the per-token FLOPs.",
+      "analogy": ""
+    },
+    {
+      "term": "Auxiliary-loss-free load balancing",
+      "definition": "DeepSeek-V3's balancing: a per-expert bias added to router scores for top-k selection only, nudged down for overloaded experts and up for idle ones after each step.",
+      "analogy": "A thermostat rather than a penalty."
+    },
+    {
+      "term": "Expert load",
+      "definition": "The fraction of routed tokens an expert receives; the build reports max over mean, which is 1.0 when perfectly balanced.",
+      "analogy": ""
+    }
+  ],
+  "interview": [
+    {
+      "kind": "coding",
+      "title": "RoPE (both layouts) and GQA with a KV cache and QK-norm from blank functions",
+      "minutes": 30,
+      "cmd": "pytest weeks/w11 -k \"rope or gqa\""
+    },
+    {
+      "kind": "coding",
+      "title": "DeepSeek-style routing and a sparse MoE layer from blank functions",
+      "minutes": 20,
+      "cmd": "pytest weeks/w11 -k \"route or moe_\""
+    },
+    {
+      "kind": "system-design",
+      "title": "Ship an open-weight model that serves cheaply at 128K context with 4,096 GPUs for 60 days: dense or MoE, size, tokens and attention, with numbers",
+      "minutes": 45,
+      "cmd": "N/A"
+    }
+  ],
+  "exam_topics": [
+    "Count parameters, active parameters and KV-cache bytes for dense, GQA, MoE and MLA transformers",
+    "Derive C = 6ND and the attention FLOP term, and say when the attention term matters",
+    "Derive Chinchilla's compute-optimal N and D (eq. 4) and the ratio of the two loss penalties at the optimum",
+    "Run Chinchilla Approach 2: fit IsoFLOP parabolas in log N and a power law through their minima",
+    "Fit Approach 3 with a Huber loss on log L and log-sum-exp, and explain why the published fit was revised",
+    "Explain why Kaplan et al. found N_opt proportional to C^0.73",
+    "Explain why labs over-train small models past compute-optimal",
+    "Prove that RoPE scores depend only on relative position, and convert between the interleaved and rotate-half layouts",
+    "Explain why RoPE angles must be computed in float32 and how a KV cache sets positions",
+    "Explain RMSNorm, QK-norm and the 8/3 SwiGLU width",
+    "Compare MHA, GQA, MQA and MLA in KV-cache bytes and quality",
+    "Derive MLA's absorbed form and why it needs a decoupled RoPE key",
+    "Implement top-k MoE routing and combine with index_add, and explain the duplicate-index bug",
+    "Derive the Switch load-balancing loss and its gradient, and explain DeepSeek-V3's bias-only balancing"
+  ],
+  "gpu_cost_usd": 0,
+  "unverified": [
+    "CS336 A3's scaling_laws problem could not be done or checked: its training API needs a Stanford student ID and network access (checked 2026-12-08), so the build replaces it",
+    "The build was calibrated on 2026-12-08 on CPU with 2 threads (not MPS), on a shared Mac under heavy load, with a stand-in byte-level BPE-10K tokenizer trained on 10 MB of TinyStories V2 train text, not a learner's A1 tokenizer; runtimes in BUILD.md are from that machine, and MPS speed was not measured",
+    "Part B was not run at full scale: only its 3e13 budget was. The 1e14 and 3e14 budgets and the 1e15 held-out run (about 5.6 h on 2 threads) exceed the 10-minute calibration cap, so the 5% held-out tolerance comes from a scaled copy (budgets 1.732e13 and 3e13, held out at 6e13, Approach 3 off by -3.16%); the full-scale prediction error, and whether every full-scale profile has an interior minimum, are unverified",
+    "The MoE rung uses a bias step of 1e-2, not DeepSeek-V3's 1e-3: with 1e-3 the experts did not balance within 200 steps (measured max/mean load 3.02, against 1.18 with 1e-2). The larger step is this build's choice for short runs, not a published setting",
+    "Broadcast showed no durations: the MLU Beyond Bigger talk (about 1.5 h), the DeepSeek-V3 reading group (about 75 min), the RoFormer session (about 45 min) and the data-constrained scaling session (about 50 min) are estimated from their transcripts; the Beyond Bigger time-box offsets (Kaplan at about 35 min, Chinchilla's allocation by about 65 min) are estimated from word positions in the untimestamped transcript",
+    "Chinchilla Table A4's FLOP ratios were not reproduced (its vocabulary and sequence-length assumptions are not fully stated), so the notes don't use them",
+    "The A3 handout and data were read from the public repo; the A3 grading of chinchilla_isoflops (written answers and plots) is not autograded, so no reference answer was computed or published",
+    "notes.md has about 6,400 words of prose, above the 2,500-4,000 guideline, because the week covers both scaling laws and six architecture changes with their derivations"
+  ]
+}

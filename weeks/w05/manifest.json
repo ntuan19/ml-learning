@@ -1,0 +1,83 @@
+{
+  "id": "w05",
+  "title": "Training nets well, CNNs",
+  "phase": "Phase 1: Foundations",
+  "hours": {"lectures": 6, "reading_papers": 4, "assignment_build": 22, "exercises": 4, "code_reading": 2, "interview": 2, "total": 40},
+  "university": [
+    {"course": "CS231n", "offering": "Spring 2026", "assignment": "A2 Q1 Batch Normalization (with Layer Normalization), Q2 Dropout, Q3 Convolutional Neural Networks (with spatial batch and group normalization), Q4 PyTorch on CIFAR-10. Q5 (RNN captioning) is stretch", "url": "https://cs231n.github.io/assignments2026/assignment2/", "test_cmd": "Run each notebook in Colab: every relative-error and gradient check must print a value in the range its comment states, and PyTorch.ipynb Part V must reach >= 70% validation accuracy within 10 epochs (Gradescope is for enrolled students only)"},
+    {"course": "CS231n", "offering": "Spring 2025 (public lecture videos)", "assignment": "Lecture 5: Image Classification with CNNs; Lecture 6: CNN Architectures", "url": "https://www.youtube.com/playlist?list=PLoROMvodv4rOmsNzYBMe0gJY2XS8AQg16", "test_cmd": "N/A: lectures"}
+  ],
+  "papers": [
+    {"slug": "batchnorm", "title": "Batch Normalization: Accelerating Deep Network Training by Reducing Internal Covariate Shift", "url": "https://arxiv.org/abs/1502.03167", "kind": "deep"},
+    {"slug": "resnet", "title": "Deep Residual Learning for Image Recognition", "url": "https://arxiv.org/abs/1512.03385", "kind": "deep"},
+    {"slug": "adam-adamw", "title": "Adam: A Method for Stochastic Optimization", "url": "https://arxiv.org/abs/1412.6980", "kind": "deep"},
+    {"slug": "adam-adamw", "title": "Decoupled Weight Decay Regularization", "url": "https://arxiv.org/abs/1711.05101", "kind": "deep"},
+    {"slug": "dropout", "title": "Dropout: A Simple Way to Prevent Neural Networks from Overfitting", "url": "https://jmlr.org/papers/volume15/srivastava14a/srivastava14a.pdf", "kind": "skim"}
+  ],
+  "resources": [
+    {"title": "CS231n Spring 2025, Lecture 5: Image Classification with CNNs", "url": "https://www.youtube.com/watch?v=f3g1zGdxptI", "kind": "video", "cost": "free", "internal": false},
+    {"title": "CS231n Spring 2025, Lecture 6: CNN Architectures", "url": "https://www.youtube.com/watch?v=aVJy4O5TOk8", "kind": "video", "cost": "free", "internal": false},
+    {"title": "CS231n Spring 2026 schedule and slides", "url": "https://cs231n.stanford.edu/schedule.html", "kind": "course", "cost": "free", "internal": false},
+    {"title": "Karpathy, Building makemore Part 3: Activations & Gradients, BatchNorm", "url": "https://www.youtube.com/watch?v=P6sfmUTpUmc", "kind": "video", "cost": "free", "internal": false},
+    {"title": "Karpathy, Building makemore Part 4: Becoming a Backprop Ninja, exercise 3 (01:36:37-01:50:02)", "url": "https://www.youtube.com/watch?v=q8SA3rM6ckI&t=5797s", "kind": "video", "cost": "free", "internal": false},
+    {"title": "Karpathy, Building makemore Part 5: Building a WaveNet", "url": "https://www.youtube.com/watch?v=t3YJ5hKiMQ0", "kind": "video", "cost": "free", "internal": false},
+    {"title": "CS231n Assignment 2 (Spring 2026) handout", "url": "https://cs231n.github.io/assignments2026/assignment2/", "kind": "assignment", "cost": "free", "internal": false},
+    {"title": "CS231n Assignment 2 (Spring 2026) starter code", "url": "https://cs231n.github.io/assignments/2026/assignment2.zip", "kind": "assignment", "cost": "free", "internal": false},
+    {"title": "Karpathy, A Recipe for Training Neural Networks (2019)", "url": "https://karpathy.github.io/2019/04/25/recipe/", "kind": "article", "cost": "free", "internal": false},
+    {"title": "Jordan, 94% on CIFAR-10 in 3.29 Seconds on a Single GPU (airbench paper)", "url": "https://arxiv.org/abs/2404.00498", "kind": "article", "cost": "free", "internal": false},
+    {"title": "cifar10-airbench legacy/airbench94.py at commit 4c1b6d1 (code reading and build reference)", "url": "https://github.com/KellerJordan/cifar10-airbench/blob/4c1b6d1e3889b037efadcfd5c0ea65b246592362/legacy/airbench94.py", "kind": "repo", "cost": "free", "internal": false},
+    {"title": "CIFAR-10 dataset", "url": "https://www.cs.toronto.edu/~kriz/cifar.html", "kind": "dataset", "cost": "free", "internal": false},
+    {"title": "Google Colab (free T4 GPU for the build and A2)", "url": "https://colab.research.google.com/", "kind": "tool", "cost": "free", "internal": false},
+    {"title": "PyTorch 2.15.0 release notes (torch.optim.functional)", "url": "https://github.com/pytorch/pytorch/releases/tag/v2.15.0", "kind": "article", "cost": "free", "internal": false},
+    {"title": "Prince, Understanding Deep Learning, chapters 9-11 (stretch)", "url": "https://udlbook.github.io/udlbook/", "kind": "book", "cost": "free", "internal": false},
+    {"title": "fastbook chapter 5: pet breeds (stretch: transfer learning)", "url": "https://github.com/fastai/fastbook/blob/master/05_pet_breeds.ipynb", "kind": "book", "cost": "free", "internal": false},
+    {"title": "fast.ai Practical Deep Learning for Coders (stretch)", "url": "https://course.fast.ai/", "kind": "course", "cost": "free", "internal": false},
+    {"title": "Oxford-IIIT Pet dataset (stretch)", "url": "https://www.robots.ox.ac.uk/~vgg/data/pets/", "kind": "dataset", "cost": "free", "internal": false},
+    {"title": "MLU Deep Learning 2, Lecture 2: modern CNN architectures (recording)", "url": "https://broadcast.amazon.com/videos/610162", "kind": "internal-course", "cost": "internal", "internal": true},
+    {"title": "AGI M* Reading Group: Cautious Weight Decay (recording)", "url": "https://broadcast.amazon.com/videos/1744023", "kind": "internal-talk", "cost": "internal", "internal": true}
+  ],
+  "glossary": [
+    {"term": "Convolution layer", "definition": "A layer that slides one small set of learned filters over every position of an image, so the same weights detect the same pattern anywhere.", "analogy": "A stamp you press at every spot on the page."},
+    {"term": "Receptive field", "definition": "The patch of the input image that one output unit can see, which grows with every conv or pooling layer.", "analogy": "How much of the field a player can see from their position on the stands."},
+    {"term": "im2col", "definition": "Rewriting a convolution as one matrix multiply by copying every input patch into a column of a matrix.", "analogy": ""},
+    {"term": "Transposed convolution", "definition": "The adjoint of a convolution: each input value scatters a scaled copy of the kernel onto the output; it is the conv's gradient with respect to its input.", "analogy": "Running the stamp backwards: each ink dot spreads back into a stamp-shaped patch."},
+    {"term": "Batch normalization", "definition": "Normalizing each feature by its mini-batch mean and standard deviation during training (fixed running averages at inference), then applying a learned scale and shift.", "analogy": "A sound engineer who sets every microphone to the same level before the mix."},
+    {"term": "Residual connection", "definition": "Adding a block's input to its output, y = x + F(x), so the block only learns a correction and gradients flow straight back through the addition.", "analogy": "Editing a draft instead of rewriting it from memory."},
+    {"term": "Bias correction (Adam)", "definition": "Dividing Adam's running averages by 1 - beta^t to undo their bias toward zero from starting at zero.", "analogy": ""},
+    {"term": "Decoupled weight decay (AdamW)", "definition": "Shrinking every weight by the same fraction each step, outside the adaptive update, instead of adding an L2 term to the gradient.", "analogy": "A leash that pulls equally hard on any terrain."},
+    {"term": "Learning-rate warmup", "definition": "Starting training with a small learning rate and raising it over the first steps, before the main schedule decays it.", "analogy": ""},
+    {"term": "Label smoothing", "definition": "Training against targets that put 1 - s on the true class and spread s over all classes, which stops the logits from growing without bound.", "analogy": ""},
+    {"term": "Test-time augmentation (TTA)", "definition": "Averaging a model's predictions over several transformed copies of each test image, such as its mirror image and small shifts.", "analogy": "Asking for a second and third opinion before deciding."},
+    {"term": "Patch whitening", "definition": "A frozen first conv layer whose filters decorrelate and rescale the pixel patches, so every direction in patch space arrives at the same variance.", "analogy": "An equalizer that sets every frequency band to the same level."},
+    {"term": "Lookahead", "definition": "Keeping a slow copy of the weights and, every few steps, moving it toward the fast weights and restarting the fast weights from it.", "analogy": ""}
+  ],
+  "interview": [
+    {"kind": "coding", "title": "conv2d as im2col with stride, padding, dilation and groups, from a blank function", "minutes": 25, "cmd": "pytest weeks/w05 -k im2col"},
+    {"kind": "coding", "title": "AdamW and Adam + L2 from a blank class", "minutes": 20, "cmd": "pytest weeks/w05 -k adam"}
+  ],
+  "exam_topics": [
+    "Compute conv output sizes and receptive fields through a stack of convs and pools",
+    "Count the parameters and FLOPs of a conv layer, including grouped and depthwise convs",
+    "Derive the input gradient of a convolution and show that it is a transposed convolution",
+    "Derive the batch-norm backward pass in closed form and show that it sums to zero over the batch",
+    "Explain BN at training versus inference, and fold an inference BN into the preceding conv",
+    "Explain BN's scale invariance and why weight decay then acts as a learning-rate schedule",
+    "Explain why residual connections let deep networks train, using the product of block Jacobians",
+    "Derive Adam's bias correction and the size of an uncorrected first step",
+    "Explain why L2 regularization is not weight decay for Adam, and convert between the paper's and PyTorch's weight decay",
+    "Write a warmup plus cosine schedule and diagnose a schedule defined in epochs instead of steps",
+    "Derive the gradient of label-smoothed cross-entropy and its minimum value",
+    "Find a missing model.eval() from its symptom"
+  ],
+  "gpu_cost_usd": 0,
+  "unverified": [
+    "T4 timings: CUDA was not available when the week was written, so neither legacy/airbench94.py nor the reference solution was run on a T4. The 1.5x time factor is argued, not measured, and the reference solution's CUDA path (fp16, channels_last, fp32 BN) was not executed; only its MPS fp32 path was run end to end",
+    "Build calibration used an M3 Pro GPU shared with other work: two seeds of the main configuration (94.11%, 94.01%) and one without whitening (92.92%); the seconds per run are noisy. The 93.92% for a random instead of alternating flip is the paper's Table 1, not rerun",
+    "The CS231n A2 notebooks were read but not run end to end in Colab; the gate uses the ranges stated in the notebook comments, because the Gradescope autograder is for enrolled students",
+    "CS231n Spring 2026 lecture videos are available to enrolled students only (Canvas); the Spring 2025 YouTube lectures were matched to the 2026 schedule by their topics, not watched in full",
+    "The MLU Deep Learning 2 Lecture 2 recording shows no length and has no timestamps; its length (over 2 h) and the start of the batch-normalization segment were estimated from its transcript",
+    "The Cautious Weight Decay reading-group recording shows no length; about 30 min was estimated from its transcript",
+    "No reading-group recording of the ResNet, BatchNorm, Adam or AdamW papers was found on Broadcast (searched 2026-12-08)",
+    "The MLU portal catalog has no current computer-vision or deep-learning course (checked 2026-12-08)"
+  ]
+}

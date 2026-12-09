@@ -1,0 +1,380 @@
+{
+ "id": "w20",
+ "title": "Prompting, embeddings, RAG",
+ "phase": "Phase 6: Applied and production",
+ "hours": {
+  "lectures": 9,
+  "reading_papers": 6,
+  "assignment_build": 15,
+  "exercises": 6,
+  "code_reading": 2,
+  "interview": 2,
+  "total": 40
+ },
+ "university": [
+  {
+   "course": "CS329Z Engineering AI Agents (Stanford)",
+   "offering": "Fall 2026, commit 95f4cb7bfe28a27a7cf5bcb1eccb1aaaf1385eb3",
+   "assignment": "A1 Building an Agent Harness, Part 1: Problems 1-4 (priority, daily_digest, bm25, email_qa)",
+   "url": "https://github.com/cs329z/assignment1-harness",
+   "test_cmd": "uv run pytest tests/test_priority.py tests/test_daily_digest.py tests/test_bm25.py tests/test_email_qa.py"
+  },
+  {
+   "course": "CS329Z Engineering AI Agents (Stanford)",
+   "offering": "Fall 2026",
+   "assignment": "Lectures 2 (context engineering) and 3 (RAG)",
+   "url": "https://cs329z.stanford.edu/",
+   "test_cmd": "N/A: lectures"
+  }
+ ],
+ "papers": [
+  {
+   "slug": "rag",
+   "title": "Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks",
+   "url": "https://arxiv.org/abs/2005.11401",
+   "kind": "deep"
+  },
+  {
+   "slug": "colbert",
+   "title": "ColBERT: Efficient and Effective Passage Search via Contextualized Late Interaction over BERT",
+   "url": "https://arxiv.org/abs/2004.12832",
+   "kind": "deep"
+  },
+  {
+   "slug": "dpr",
+   "title": "Dense Passage Retrieval for Open-Domain Question Answering",
+   "url": "https://arxiv.org/abs/2004.04906",
+   "kind": "skim"
+  }
+ ],
+ "resources": [
+  {
+   "title": "CS329Z Lecture 3: RAG Explained, From BM25 to Agentic RAG (Diyi Yang)",
+   "url": "https://www.youtube.com/watch?v=psLc-46GqY0",
+   "kind": "video",
+   "cost": "free",
+   "internal": false
+  },
+  {
+   "title": "CS329Z Lecture 3 slides",
+   "url": "https://web.stanford.edu/class/cs329z/slides/lecture03.pdf",
+   "kind": "article",
+   "cost": "free",
+   "internal": false
+  },
+  {
+   "title": "CS329Z Lecture 2: LLMs for Agent Builders, Context Engineering (Michael Ryan)",
+   "url": "https://www.youtube.com/watch?v=Vr1NzH8bT44",
+   "kind": "video",
+   "cost": "free",
+   "internal": false
+  },
+  {
+   "title": "CS329Z Lecture 2 slides",
+   "url": "https://web.stanford.edu/class/cs329z/slides/lecture02.pdf",
+   "kind": "article",
+   "cost": "free",
+   "internal": false
+  },
+  {
+   "title": "CS224N (2023) Lecture 10: Prompting, RLHF (prompting part)",
+   "url": "https://www.youtube.com/watch?v=SXpJ9EmG3s4",
+   "kind": "video",
+   "cost": "free",
+   "internal": false
+  },
+  {
+   "title": "XCS224U (Spring 2023) Information Retrieval, Part 1: Guiding Ideas",
+   "url": "https://www.youtube.com/watch?v=enRb6fp5_hw",
+   "kind": "video",
+   "cost": "free",
+   "internal": false
+  },
+  {
+   "title": "XCS224U (Spring 2023) Information Retrieval, Part 2: Classical IR",
+   "url": "https://www.youtube.com/watch?v=D3yL63aYNMQ",
+   "kind": "video",
+   "cost": "free",
+   "internal": false
+  },
+  {
+   "title": "XCS224U (Spring 2023) Information Retrieval, Part 3: IR metrics",
+   "url": "https://www.youtube.com/watch?v=9YCb-IxtbFQ",
+   "kind": "video",
+   "cost": "free",
+   "internal": false
+  },
+  {
+   "title": "XCS224U (Spring 2023) Information Retrieval, Part 4: Neural IR",
+   "url": "https://www.youtube.com/watch?v=EDVqG86AT0Q",
+   "kind": "video",
+   "cost": "free",
+   "internal": false
+  },
+  {
+   "title": "XCS224U (Spring 2023) Information Retrieval, Part 5: Datasets and Conclusion",
+   "url": "https://www.youtube.com/watch?v=Bqps-t-U9jw",
+   "kind": "video",
+   "cost": "free",
+   "internal": false
+  },
+  {
+   "title": "Back to Basics for RAG w/ Jo Bergum (Hamel Husain channel)",
+   "url": "https://www.youtube.com/watch?v=nc0BupOkrhI",
+   "kind": "video",
+   "cost": "free",
+   "internal": false
+  },
+  {
+   "title": "Beyond the Basics of Retrieval for Augmenting Generation (w/ Ben Clavie)",
+   "url": "https://www.youtube.com/watch?v=0nA5QG3087g",
+   "kind": "video",
+   "cost": "free",
+   "internal": false
+  },
+  {
+   "title": "CS230 (Autumn 2025) Lecture 8: Agents, Prompts, and RAG (free alternative to the internal time-box)",
+   "url": "https://www.youtube.com/watch?v=k1njvbBmfsw",
+   "kind": "video",
+   "cost": "free",
+   "internal": false
+  },
+  {
+   "title": "Chip Huyen, AI Engineering (O'Reilly 2025), ch. 5 and the RAG half of ch. 6",
+   "url": "https://github.com/chiphuyen/aie-book",
+   "kind": "book",
+   "cost": "paid",
+   "internal": false
+  },
+  {
+   "title": "Jurafsky and Martin, SLP3 draft (Aug 2026), ch. 11 Information Retrieval and RAG, sections 11.1-11.4",
+   "url": "https://web.stanford.edu/~jurafsky/slp3/11.pdf",
+   "kind": "book",
+   "cost": "free",
+   "internal": false
+  },
+  {
+   "title": "Lilian Weng, Prompt Engineering (2023)",
+   "url": "https://lilianweng.github.io/posts/2023-03-15-prompt-engineering/",
+   "kind": "article",
+   "cost": "free",
+   "internal": false
+  },
+  {
+   "title": "Anthropic, Introducing Contextual Retrieval (2024)",
+   "url": "https://www.anthropic.com/news/contextual-retrieval",
+   "kind": "article",
+   "cost": "free",
+   "internal": false
+  },
+  {
+   "title": "CS329Z A1 handout (PDF, pinned commit)",
+   "url": "https://github.com/cs329z/assignment1-harness/blob/95f4cb7bfe28a27a7cf5bcb1eccb1aaaf1385eb3/cs329z_assignment1_harness.pdf",
+   "kind": "assignment",
+   "cost": "free",
+   "internal": false
+  },
+  {
+   "title": "stanford-futuredata/ColBERT colbert/modeling/colbert.py at cc4f3dc (code reading)",
+   "url": "https://github.com/stanford-futuredata/ColBERT/blob/cc4f3dc91c0b45d2d08c251d9d95178285c65f1c/colbert/modeling/colbert.py",
+   "kind": "repo",
+   "cost": "free",
+   "internal": false
+  },
+  {
+   "title": "SciFact (BEIR packaging)",
+   "url": "https://public.ukp.informatik.tu-darmstadt.de/thakur/BEIR/datasets/scifact.zip",
+   "kind": "dataset",
+   "cost": "free",
+   "internal": false
+  },
+  {
+   "title": "BAAI/bge-small-en-v1.5",
+   "url": "https://huggingface.co/BAAI/bge-small-en-v1.5",
+   "kind": "tool",
+   "cost": "free",
+   "internal": false
+  },
+  {
+   "title": "answerdotai/answerai-colbert-small-v1",
+   "url": "https://huggingface.co/answerdotai/answerai-colbert-small-v1",
+   "kind": "tool",
+   "cost": "free",
+   "internal": false
+  },
+  {
+   "title": "sentence-transformers v6 MultiVectorEncoder (release blog)",
+   "url": "https://huggingface.co/blog/multi-vector-encoder",
+   "kind": "article",
+   "cost": "free",
+   "internal": false
+  },
+  {
+   "title": "Broadcast: PoA Talk, From RAGs to Riches: Retrieval Augmented Generation for Everyone",
+   "url": "https://broadcast.amazon.com/videos/1042782",
+   "kind": "internal-talk",
+   "cost": "internal",
+   "internal": true
+  },
+  {
+   "title": "Broadcast: Week 4 - Retrieval-Augmented Generation",
+   "url": "https://broadcast.amazon.com/videos/1968275",
+   "kind": "internal-talk",
+   "cost": "internal",
+   "internal": true
+  },
+  {
+   "title": "MLU Agentic AI: Retrieval-Augmented Generation (AGRAG)",
+   "url": "https://portal.mlu.aws.dev/courses/agrag/",
+   "kind": "internal-course",
+   "cost": "internal",
+   "internal": true
+  },
+  {
+   "title": "MLU Building Generative AI Applications on Amazon Bedrock (BUILD)",
+   "url": "https://portal.mlu.aws.dev/courses/build/",
+   "kind": "internal-course",
+   "cost": "internal",
+   "internal": true
+  }
+ ],
+ "glossary": [
+  {
+   "term": "Retrieval-augmented generation (RAG)",
+   "definition": "Answering by first retrieving passages from an index and then generating conditioned on them, with the retrieved passage treated as a hidden variable.",
+   "analogy": "An open-book exam where you choose which pages to bring."
+  },
+  {
+   "term": "In-context learning",
+   "definition": "Solving a task from instructions and examples placed in the prompt, with no weight updates.",
+   "analogy": "Learning a card game by watching three hands, not by reading the rules."
+  },
+  {
+   "term": "Contextual calibration",
+   "definition": "Dividing a prompted classifier's label probabilities by those it gives a content-free input such as N/A, which removes the prompt's built-in label bias.",
+   "analogy": "Zeroing a kitchen scale before weighing."
+  },
+  {
+   "term": "Chunking",
+   "definition": "Splitting long documents into overlapping windows of a fixed number of tokens so each fits the encoder and covers one topic.",
+   "analogy": "Cutting a long scroll into index cards that overlap at the edges."
+  },
+  {
+   "term": "BM25",
+   "definition": "A sparse ranking function that sums, over query terms, an inverse document frequency times a saturating, length-normalized term frequency.",
+   "analogy": "Rare words are clues, and the tenth mention of a clue is worth less than the first."
+  },
+  {
+   "term": "Inverse document frequency (idf)",
+   "definition": "A term weight that grows as fewer documents contain the term; BM25 uses ln(1 + (N - df + 0.5) / (df + 0.5)).",
+   "analogy": ""
+  },
+  {
+   "term": "Bi-encoder",
+   "definition": "A retriever that encodes queries and documents separately into vectors and scores them by a dot product, so the corpus can be encoded once.",
+   "analogy": "Comparing two one-line summaries written independently."
+  },
+  {
+   "term": "Cross-encoder",
+   "definition": "A model that reads the query and a document together and outputs a relevance score; accurate but one forward pass per candidate.",
+   "analogy": "Interviewing every candidate in person."
+  },
+  {
+   "term": "Late interaction",
+   "definition": "Scoring with per-token vectors computed separately for query and document and combined only at the end, as in ColBERT's sum of maximum similarities.",
+   "analogy": "Each item on a checklist looks for its best supporting line in the CV."
+  },
+  {
+   "term": "MaxSim",
+   "definition": "ColBERT's score: for each query token, the maximum dot product with any document token, summed over query tokens.",
+   "analogy": ""
+  },
+  {
+   "term": "InfoNCE",
+   "definition": "A contrastive loss that is cross-entropy over similarities, asking each query to pick its positive document out of the batch.",
+   "analogy": "Finding your own coat in a cloakroom full of similar coats."
+  },
+  {
+   "term": "In-batch negatives",
+   "definition": "Using the other queries' positive documents in a training batch as negatives, at no extra encoding cost.",
+   "analogy": ""
+  },
+  {
+   "term": "Hard negative",
+   "definition": "A document that looks relevant to a query but is not, used in training because it gives a large gradient.",
+   "analogy": "Practising on the questions you almost get right."
+  },
+  {
+   "term": "Reciprocal rank fusion (RRF)",
+   "definition": "Combining ranked lists by summing 1 / (k + rank) for each document over the lists, with k = 60 by default.",
+   "analogy": "A vote where every list ranks the candidates and agreement matters more than any one list's favourite."
+  },
+  {
+   "term": "Convex combination fusion",
+   "definition": "Mixing two retrievers' scores as alpha times one plus (1 - alpha) times the other after normalizing each per query.",
+   "analogy": ""
+  },
+  {
+   "term": "Binary quantization",
+   "definition": "Storing only the sign of each embedding dimension and comparing codes by Hamming distance, 32 times smaller than float32.",
+   "analogy": ""
+  },
+  {
+   "term": "Recall@k",
+   "definition": "The fraction of a query's relevant documents that appear in the top k results.",
+   "analogy": ""
+  },
+  {
+   "term": "nDCG@k",
+   "definition": "Discounted cumulative gain of the top k, divided by the best possible value, so that 1 means a perfect ranking.",
+   "analogy": ""
+  },
+  {
+   "term": "Paired bootstrap",
+   "definition": "Estimating the uncertainty of a difference between two systems by resampling the evaluation queries with replacement and recomputing the difference.",
+   "analogy": ""
+  }
+ ],
+ "interview": [
+  {
+   "kind": "coding",
+   "title": "BM25 weights and reciprocal rank fusion from blank functions",
+   "minutes": 30,
+   "cmd": "pytest weeks/w20 -k \"bm25 or rrf\""
+  },
+  {
+   "kind": "system-design",
+   "title": "A cited, permission-aware RAG assistant over 2 million internal documents",
+   "minutes": 45,
+   "cmd": "N/A"
+  },
+  {
+   "kind": "whiteboard",
+   "title": "Derive the RAG-Sequence retriever gradient (prior minus posterior)",
+   "minutes": 30,
+   "cmd": "N/A"
+  }
+ ],
+ "exam_topics": [
+  "Derive BM25's saturation and length normalization and explain the Lucene idf",
+  "Score a batch of queries with BM25 as a sparse matrix product",
+  "Write the InfoNCE loss with in-batch and hard negatives and derive its gradient",
+  "Compute ColBERT MaxSim with padding masks and estimate a multi-vector index's size",
+  "Derive P[sign bit differs] = theta / pi for random hyperplanes",
+  "Compare RRF and z-scored convex combination fusion, and explain the per-query normalization",
+  "Compute recall@k, MRR and nDCG by hand with BEIR conventions",
+  "Derive RAG-Sequence and RAG-Token and the retriever gradient prior minus posterior",
+  "Apply contextual calibration to a biased few-shot prompt",
+  "Design a paired bootstrap comparison of two retrieval systems"
+ ],
+ "gpu_cost_usd": 0,
+ "unverified": [
+  "sentence-transformers was not installed on the authoring machine (no installs allowed), so the build was calibrated with a pure-PyTorch reimplementation of the same checkpoints; it matches the bge-small model card's MTEB SciFact numbers to 3 decimals and ColBERT-small's card within 0.003 nDCG@10. The solved starter was run end to end against a test double with the same call signatures. The real library was never run. On review (2026-12-08) the starter's calls were checked against the v6.3.0 source: MultiVectorEncoder and SentenceTransformer accept revision=, encode_query and encode_document return a list of (n_tokens, dim) tensors on the model's device, and SentenceTransformer.encode still takes normalize_embeddings and convert_to_numpy",
+  "Per-module times of MLU AGRAG and BUILD: the portal gives only totals (about 5 h and 4 h), so the README uses a 2 h time-box",
+  "Durations of the two Broadcast talks (about 50-65 and 100-120 min) are estimates from their transcript word counts (9,400 and 17,600 words); the pages list none",
+  "No internal reading-group recording of the RAG, ColBERT or DPR papers was found (searched Broadcast and the MLU portal, 2026-12-08)",
+  "The split point of CS224N 2023 Lecture 10 between prompting and finetuning was not timed",
+  "YouTube oEmbed refused several of the video IDs (embedding restricted), so their titles and durations were confirmed from YouTube search results instead",
+  "Part E (LLM answers) has no calibrated target: it depends on the model the learner chooses"
+ ]
+}

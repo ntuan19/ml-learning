@@ -8,3 +8,4 @@ build.log
 weeks/*/build/out/
 solutions/weeks/*/build/out/
 solutions/exams/*/out/
+.reports/

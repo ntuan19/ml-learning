@@ -50,7 +50,8 @@ def numerical_jacobian(
 
     Args:
         f: maps an (n,) float64 array to an (m,) array or to a scalar (then m = 1).
-        x: (n,) float64 point. Must not be modified.
+        x: (n,) point. Must not be modified. Work in float64: an integer array
+            would round x + eps * e_j back to x and give a silent zero Jacobian.
         eps: step size.
     Returns:
         (m, n) float64 array, column j = (f(x + eps e_j) - f(x - eps e_j)) / (2 eps).
@@ -207,7 +208,9 @@ def ridge_path_svd(X: np.ndarray, y: np.ndarray, lambdas: np.ndarray) -> np.ndar
     raise NotImplementedError("Exercise 9: ridge_path_svd")
 
 
-
+# ---------------------------------------------------------------------------
+# Exercise 10: backward pass of a broadcasting matmul
+# ---------------------------------------------------------------------------
 def matmul_backward(
     A: np.ndarray, B: np.ndarray, grad_C: np.ndarray
 ) -> tuple[np.ndarray, np.ndarray]:

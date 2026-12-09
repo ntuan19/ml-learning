@@ -1,0 +1,342 @@
+{
+  "id": "h4",
+  "title": "CUDA basics",
+  "phase": "Hardware track",
+  "hours": {
+    "lectures": 9,
+    "reading_papers": 6,
+    "assignment_build": 15,
+    "exercises": 6,
+    "code_reading": 2,
+    "interview": 2,
+    "total": 40
+  },
+  "university": [
+    {
+      "course": "GPU Puzzles (Sasha Rush)",
+      "offering": "commit b3c4b237d7f0dc6d82055b753c8ea6e0cbb845eb",
+      "assignment": "All 14 puzzles (Map to Matrix Multiply)",
+      "url": "https://github.com/srush/GPU-Puzzles/tree/b3c4b237d7f0dc6d82055b753c8ea6e0cbb845eb",
+      "test_cmd": "problem.check() in each puzzle's notebook cell prints Passed Tests! (Colab T4)"
+    },
+    {
+      "course": "LeetGPU",
+      "offering": "challenge specs at AlphaGPU/leetgpu-challenges commit 3b2ec31a1e088d6b8ed81962fbfd85bb92151b63",
+      "assignment": "Vector Addition, Matrix Multiplication, Matrix Transpose, Reduction, Softmax",
+      "url": "https://leetgpu.com/challenges",
+      "test_cmd": "Submit on leetgpu.com: the site runs its own checker"
+    },
+    {
+      "course": "Stanford CS149",
+      "offering": "Fall 2025, commit 43bf47221f471ecd9e947ad26c6c658ecd2a2130 (stretch only)",
+      "assignment": "Assignment 3 Parts 1-2: SAXPY and exclusive scan / find repeats (stretch)",
+      "url": "https://github.com/stanford-cs149/asst3/tree/43bf47221f471ecd9e947ad26c6c658ecd2a2130",
+      "test_cmd": "N/A: stretch item, graded by the assignment's own scripts"
+    }
+  ],
+  "papers": [
+    {
+      "slug": "volta-microbench",
+      "title": "Dissecting the NVIDIA Volta GPU Architecture via Microbenchmarking",
+      "url": "https://arxiv.org/abs/1804.06826",
+      "kind": "deep"
+    }
+  ],
+  "resources": [
+    {
+      "title": "GPU MODE Lecture 1: How to profile CUDA kernels in PyTorch",
+      "url": "https://www.youtube.com/watch?v=LuhJEEJQgUM",
+      "kind": "video",
+      "cost": "free",
+      "internal": false
+    },
+    {
+      "title": "GPU MODE Lecture 2: Ch 1-3 PMPP book",
+      "url": "https://www.youtube.com/watch?v=NQ-0D5Ti2dc",
+      "kind": "video",
+      "cost": "free",
+      "internal": false
+    },
+    {
+      "title": "GPU MODE Lecture 3: Getting Started With CUDA for Python Programmers",
+      "url": "https://www.youtube.com/watch?v=4sgKnKbR-WE",
+      "kind": "video",
+      "cost": "free",
+      "internal": false
+    },
+    {
+      "title": "GPU MODE Lecture 4: Compute and Memory Basics",
+      "url": "https://www.youtube.com/watch?v=lTmYrKwjSOU",
+      "kind": "video",
+      "cost": "free",
+      "internal": false
+    },
+    {
+      "title": "GPU MODE Lecture 5: Going Further with CUDA for Python Programmers",
+      "url": "https://www.youtube.com/watch?v=wVsR-YhaHlM",
+      "kind": "video",
+      "cost": "free",
+      "internal": false
+    },
+    {
+      "title": "GPU MODE Lecture 8: CUDA Performance Checklist",
+      "url": "https://www.youtube.com/watch?v=SGhfUhlowB4",
+      "kind": "video",
+      "cost": "free",
+      "internal": false
+    },
+    {
+      "title": "GPU MODE Lecture 9: Reductions",
+      "url": "https://www.youtube.com/watch?v=09wntC6BT5o",
+      "kind": "video",
+      "cost": "free",
+      "internal": false
+    },
+    {
+      "title": "GPU MODE Lecture 16: On Hands Profiling (free alternative to the internal time-box)",
+      "url": "https://www.youtube.com/watch?v=SKV6kDk1s94",
+      "kind": "video",
+      "cost": "free",
+      "internal": false
+    },
+    {
+      "title": "GPU MODE Lecture 37: Introduction to SASS and GPU Microarchitecture (stretch)",
+      "url": "https://www.youtube.com/watch?v=we3i5VuoPWk",
+      "kind": "video",
+      "cost": "free",
+      "internal": false
+    },
+    {
+      "title": "GPU MODE lectures repository (slides and notebooks)",
+      "url": "https://github.com/gpu-mode/lectures/tree/09a09b68a691f979e1add2d5b0c6955b245bef42",
+      "kind": "repo",
+      "cost": "free",
+      "internal": false
+    },
+    {
+      "title": "Programming Massively Parallel Processors, 4th ed. (Hwu, Kirk, El Hajj), chapters 1-6",
+      "url": "https://shop.elsevier.com/books/programming-massively-parallel-processors/hwu/978-0-323-91231-0",
+      "kind": "book",
+      "cost": "paid",
+      "internal": false
+    },
+    {
+      "title": "CUDA Programming Guide v13.5 (free alternative to PMPP)",
+      "url": "https://docs.nvidia.com/cuda/cuda-programming-guide/",
+      "kind": "book",
+      "cost": "free",
+      "internal": false
+    },
+    {
+      "title": "CUDA Programming Guide 2.3: Writing SIMT Kernels",
+      "url": "https://docs.nvidia.com/cuda/cuda-programming-guide/02-basics/writing-cuda-kernels.html",
+      "kind": "article",
+      "cost": "free",
+      "internal": false
+    },
+    {
+      "title": "CUDA Programming Guide 3.2: Advanced Kernel Programming (independent thread scheduling)",
+      "url": "https://docs.nvidia.com/cuda/cuda-programming-guide/03-advanced/advanced-kernel-programming.html",
+      "kind": "article",
+      "cost": "free",
+      "internal": false
+    },
+    {
+      "title": "CUDA Programming Guide 5.4: C/C++ Language Extensions (warp shuffle functions)",
+      "url": "https://docs.nvidia.com/cuda/cuda-programming-guide/05-appendices/cpp-language-extensions.html",
+      "kind": "article",
+      "cost": "free",
+      "internal": false
+    },
+    {
+      "title": "CUDA Programming Guide 2.4: Writing Tile Kernels",
+      "url": "https://docs.nvidia.com/cuda/cuda-programming-guide/02-basics/writing-tile-kernels.html",
+      "kind": "article",
+      "cost": "free",
+      "internal": false
+    },
+    {
+      "title": "Harris, Optimizing Parallel Reduction in CUDA (slides)",
+      "url": "https://developer.download.nvidia.com/assets/cuda/files/reduction.pdf",
+      "kind": "article",
+      "cost": "free",
+      "internal": false
+    },
+    {
+      "title": "Boehm, How to Optimize a CUDA Matmul Kernel for cuBLAS-like Performance",
+      "url": "https://siboehm.com/articles/22/CUDA-MMM",
+      "kind": "article",
+      "cost": "free",
+      "internal": false
+    },
+    {
+      "title": "Jia et al., Dissecting the NVidia Turing T4 GPU via Microbenchmarking",
+      "url": "https://arxiv.org/abs/1903.07486",
+      "kind": "article",
+      "cost": "free",
+      "internal": false
+    },
+    {
+      "title": "GPU Puzzles (Sasha Rush)",
+      "url": "https://github.com/srush/GPU-Puzzles/tree/b3c4b237d7f0dc6d82055b753c8ea6e0cbb845eb",
+      "kind": "assignment",
+      "cost": "free",
+      "internal": false
+    },
+    {
+      "title": "LeetGPU challenges",
+      "url": "https://leetgpu.com/challenges",
+      "kind": "assignment",
+      "cost": "free",
+      "internal": false
+    },
+    {
+      "title": "Stanford CS149 Assignment 3: A Simple CUDA Renderer (stretch)",
+      "url": "https://github.com/stanford-cs149/asst3/tree/43bf47221f471ecd9e947ad26c6c658ecd2a2130",
+      "kind": "assignment",
+      "cost": "free",
+      "internal": false
+    },
+    {
+      "title": "NVIDIA cuda-samples reduction_kernel.cu (code reading)",
+      "url": "https://github.com/NVIDIA/cuda-samples/blob/0ec046d5e99d7214cc8e9fbac2cc1e66f3019878/cpp/2_Concepts_and_Techniques/reduction/reduction_kernel.cu",
+      "kind": "repo",
+      "cost": "free",
+      "internal": false
+    },
+    {
+      "title": "maxas SGEMM write-up (register banks and operand reuse on Maxwell)",
+      "url": "https://github.com/NervanaSystems/maxas/wiki/SGEMM",
+      "kind": "article",
+      "cost": "free",
+      "internal": false
+    },
+    {
+      "title": "CUDA Toolkit 13.5 Update 1 release notes",
+      "url": "https://docs.nvidia.com/cuda/cuda-toolkit-release-notes/index.html",
+      "kind": "article",
+      "cost": "free",
+      "internal": false
+    },
+    {
+      "title": "TFC NVIDIA Nsight Systems GPU Profiling, All Hands Meeting, 2023-05-09 (time-box)",
+      "url": "https://broadcast.amazon.com/videos/773285",
+      "kind": "internal-talk",
+      "cost": "internal",
+      "internal": true
+    }
+  ],
+  "glossary": [
+    {
+      "term": "Kernel",
+      "definition": "A function that runs on the GPU, launched once over a grid of threads that all execute the same code on different data.",
+      "analogy": "One instruction sheet handed to every spectator in a card stunt."
+    },
+    {
+      "term": "Thread block",
+      "definition": "A group of up to 1024 threads that run on one SM, can share shared memory and can wait for each other at __syncthreads().",
+      "analogy": "One section of the stadium, with its own whiteboard."
+    },
+    {
+      "term": "Grid",
+      "definition": "All the blocks of one kernel launch; blocks can't synchronize with each other inside a launch.",
+      "analogy": ""
+    },
+    {
+      "term": "Warp",
+      "definition": "32 threads with consecutive thread ids that the SM issues together; the unit of scheduling, divergence and coalescing.",
+      "analogy": "A row of 32 rowers who pull on the same stroke."
+    },
+    {
+      "term": "cdiv",
+      "definition": "Ceiling division (a + b - 1) // b, the number of blocks needed to cover a items; always computed in integers.",
+      "analogy": ""
+    },
+    {
+      "term": "Coalescing",
+      "definition": "When a warp's addresses fall in few aligned 32-byte sectors, so the memory system moves little more than the bytes actually used.",
+      "analogy": "A van that carries whole crates: fill each crate before you send it."
+    },
+    {
+      "term": "Shared memory bank conflict",
+      "definition": "Two or more lanes of a warp reading different words in the same one of 32 banks, which serializes the access; lanes reading the same word are a free broadcast.",
+      "analogy": "Shoppers queuing in the same checkout lane for different items."
+    },
+    {
+      "term": "Warp divergence",
+      "definition": "Lanes of one warp taking different branches, so the warp runs each path in turn with the other lanes masked off.",
+      "analogy": "A tour guide with one megaphone visiting both exhibits in turn."
+    },
+    {
+      "term": "Warp shuffle",
+      "definition": "An instruction such as __shfl_down_sync that reads another lane's register directly, without shared memory.",
+      "analogy": "Passing notes along a row of desks."
+    },
+    {
+      "term": "Independent thread scheduling",
+      "definition": "Since Volta each thread of a warp has its own program counter, so code may not assume lockstep execution and must use __syncwarp() or shuffles.",
+      "analogy": ""
+    },
+    {
+      "term": "Grid-stride loop",
+      "definition": "A loop in which each thread handles elements i, i + total_threads, i + 2 * total_threads and so on, so a fixed-size grid covers any input size.",
+      "analogy": ""
+    },
+    {
+      "term": "Tiling",
+      "definition": "Staging a block-sized tile of the inputs in shared memory so each global load is reused by many threads; for a T x T matmul tile it cuts global loads by a factor of T.",
+      "analogy": "A study group sharing one photocopy instead of each student going to the library."
+    },
+    {
+      "term": "Online softmax",
+      "definition": "Computing softmax statistics in one pass by carrying a running maximum m and a sum d rescaled by exp(m_old - m_new) whenever the maximum grows.",
+      "analogy": "Keeping a running total in your best currency so far and converting when a stronger one shows up."
+    },
+    {
+      "term": "Register bank conflict",
+      "definition": "An instruction whose source registers need more reads from one register-file bank than it can serve per cycle; on Volta, three sources in one of its two 64-bit banks.",
+      "analogy": ""
+    },
+    {
+      "term": "Microbenchmark",
+      "definition": "A tiny program that exercises exactly one hardware mechanism so that timing it reveals an undocumented parameter.",
+      "analogy": "Opening one tap at a time to learn a building's plumbing."
+    }
+  ],
+  "interview": [
+    {
+      "kind": "coding",
+      "title": "The reduce4 block reduction, bit-exact, from a blank function",
+      "minutes": 25,
+      "cmd": "pytest weeks/h4 -k block_reduce_sum"
+    },
+    {
+      "kind": "system-design",
+      "title": "Semantic search over 20M embeddings at 2,000 QPS on T4s: libraries vs custom kernels",
+      "minutes": 45,
+      "cmd": "N/A: model answer in weeks/h4/notes.md"
+    }
+  ],
+  "exam_topics": [
+    "Write the index math, grid size and guards for a 2-D launch and explain why threadIdx.x maps to the column",
+    "Count the 32-byte sectors of a strided warp access and derive the efficiency 1/min(s, 8)",
+    "Derive the bank-conflict degree gcd(s, 32) and explain padding a 32 x 32 tile to 33",
+    "Compare reduce0, reduce1 and reduce2: active warp-steps, divergence, bank conflicts",
+    "Explain why warp-synchronous code broke on Volta and fix it with __syncwarp or shuffles",
+    "Derive the global-load count and arithmetic intensity T/4 of the tiled matmul and justify both barriers",
+    "Derive the online-softmax merge rule, its identity element and its associativity",
+    "Apply the Volta register-bank rule to an FFMA sequence with reuse flags",
+    "Find a launch-geometry or warp-synchronization bug from its symptom"
+  ],
+  "gpu_cost_usd": 0,
+  "unverified": [
+    "Build targets were derived from published measurements (Harris's reduction slides, Boehm's A6000 matmul worklog, Jia et al. 2019 for the T4) and not calibrated on a GPU, because the authoring machine has no NVIDIA GPU",
+    "Exercise 10's two GPU tests, the build's starter and evaluate.py measured path were never run on a GPU; the kernels were checked with clang's CUDA syntax check and a CPU thread emulator, and the host binding code was not compiled",
+    "The GPU Puzzles Colab fixes (issues 34 and 48) come from the issue threads and were not re-tested in December 2026; the NUMBA_ENABLE_CUDASIM fallback was not tested either",
+    "LeetGPU's site renders with JavaScript, so challenge pages were checked through the public challenge-spec repository, not the live site; free-tier submission limits were not checked",
+    "PMPP 4th edition: chapter titles verified from the publisher's table of contents, but section and figure numbers were not, so the README cites chapters only",
+    "The Broadcast profiling talk's total length is not shown on its page; the 49:55 end of the presentation comes from the agenda in its description (TFC Announcements at 49:55), and the transcript has no timestamps",
+    "No internal reading-group recording of Jia et al. 2018 was found (searched 2026-12-08)",
+    "The date CUDA Tile first appeared in the CUDA Programming Guide was not checked; the guide says CUDA Tile C++ ships from Toolkit 13.3"
+  ]
+}

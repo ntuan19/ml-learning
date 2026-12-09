@@ -29,7 +29,7 @@
     {"title": "Tensor Puzzles (Sasha Rush)", "url": "https://github.com/srush/Tensor-Puzzles", "kind": "assignment", "cost": "free", "internal": false},
     {"title": "scikit-learn 1.9.1 sklearn/decomposition/_pca.py (code reading)", "url": "https://github.com/scikit-learn/scikit-learn/blob/866c0f51e7560ef0303cbcc5f159df5382ea9e3f/sklearn/decomposition/_pca.py#L481-L694", "kind": "repo", "cost": "free", "internal": false},
     {"title": "California Housing dataset (sklearn.datasets.fetch_california_housing)", "url": "https://scikit-learn.org/stable/modules/generated/sklearn.datasets.fetch_california_housing.html", "kind": "dataset", "cost": "free", "internal": false},
-    {"title": "MLU Mathematical Fundamentals for Machine Learning (MATH): lectures 1, 2 and the first two labs of lecture 4", "url": "https://portal.mlu.aws.dev/courses/technique-math/", "kind": "internal-course", "cost": "internal", "internal": true},
+    {"title": "MLU Mathematical Fundamentals for Machine Learning (MATH): lecture 1, plus the least-squares, PCA and gradient-descent material", "url": "https://portal.mlu.aws.dev/courses/technique-math/", "kind": "internal-course", "cost": "internal", "internal": true},
     {"title": "MLU MATH Lecture 1: Operations with matrices (recorded segment)", "url": "https://broadcast.amazon.com/videos/1343825", "kind": "internal-talk", "cost": "internal", "internal": true}
   ],
   "glossary": [
@@ -67,7 +67,7 @@
   "unverified": [
     "Per-lecture lengths of MLU MATH: the portal states about 20 hours in total and no per-lecture times, so the 2.25 h is a time-box rather than a measured length",
     "The duration of the Broadcast recording of MLU MATH Lecture 1 was not shown",
-    "MLU MATH module list taken from the course's lab notebooks, because the portal page lists no modules",
+    "MLU MATH lecture list and per-lecture contents: the portal gives only the total, the topics and the learning outcomes, and only the Lecture 1 recording (Operations with matrices) could be opened, so the README names topics rather than lecture numbers (rechecked 2026-12-08)",
     "CS229 Summer 2026 problem sets, including PS0, are distributed on Ed to enrolled students only and could not be opened",
     "No internal reading-group recording of Parr and Howard was found (searched 2026-12-08)"
   ]

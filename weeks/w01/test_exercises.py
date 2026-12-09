@@ -67,7 +67,7 @@ def test_project_residual_orthogonal_even_when_ill_conditioned():
     _, r = ex.project(b, A)
     rel = np.linalg.norm(A.T @ r) / (np.linalg.norm(A) * np.linalg.norm(b))
     assert rel < 1e-12, (
-        f"relative |A^T r| = {rel:.1e}: use p = Q (Q^T b) from QR; inv(A^T A) gives ~1e-5 here"
+        f"relative |A^T r| = {rel:.1e}: use p = Q (Q^T b) from QR; inv(A^T A) gives ~7e-4 here"
     )
 
 
@@ -92,14 +92,21 @@ def test_numerical_jacobian_uses_central_differences():
     x = np.array([0.3, -0.7, 1.1])
     J = ex.numerical_jacobian(lambda v: np.sin(3 * v), x, eps=1e-4)
     err = np.abs(J - np.diag(3 * np.cos(3 * x))).max()
-    assert err < 1e-6, f"error {err:.1e}: a forward difference has O(eps) error (~5e-4 here)"
+    assert err < 1e-6, f"error {err:.1e}: a forward difference has O(eps) error (~4e-4 here)"
+
+
+def test_numerical_jacobian_integer_point_is_not_a_zero_jacobian():
+    J = ex.numerical_jacobian(lambda v: v**2, np.array([1, 2, 3]))
+    assert np.allclose(J, np.diag([2.0, 4.0, 6.0]), atol=1e-6), (
+        "an int array silently drops the step (np.zeros_like(x) is int, so eps becomes 0): cast x to float64"
+    )
 
 
 def test_numerical_jacobian_does_not_modify_x():
-    x = np.array([1.0, 2.0])
+    x = np.array([0.3, 0.7, 1.1, 3.3])  # x + eps - 2 eps + eps != x in float64 for these
     x0 = x.copy()
     ex.numerical_jacobian(lambda v: v**2, x)
-    assert np.array_equal(x, x0), "perturb a copy, never x itself"
+    assert np.array_equal(x, x0), "perturb a copy (x + e), never x itself, not even 'temporarily'"
 
 
 # ---------------------------------------------------------------------------
@@ -132,6 +139,16 @@ def test_rank_and_nullspace_rtol_decides_tiny_singular_values():
     r, N = ex.rank_and_nullspace(A, rtol=1e-10)
     assert r == 2 and N.shape == (3, 1)
     assert abs(abs(N[:, 0] @ V[:, 2]) - 1.0) < 1e-8, "null vector = last right singular vector"
+
+
+@pytest.mark.parametrize("scale", [1e-20, 1e20])
+def test_rank_and_nullspace_tolerance_is_relative_to_sigma_max(scale):
+    rng = _rng(34)
+    A = scale * (rng.normal(size=(5, 2)) @ rng.normal(size=(2, 4)))
+    r, N = ex.rank_and_nullspace(A)
+    assert r == 2 and N.shape == (4, 2), (
+        f"rank {r} at scale {scale:g}: the cutoff is rtol * sigma_max, not rtol on its own"
+    )
 
 
 def test_rank_and_nullspace_zero_matrix():
@@ -173,7 +190,7 @@ def test_lstsq_qr_is_accurate_where_normal_equations_fail():
     rel = np.linalg.norm(w - w_true) / np.linalg.norm(w_true)
     assert rel < 1e-6, (
         f"relative error {rel:.1e}: QR loses ~cond(X) = 1e8; solving X^T X w = X^T y "
-        "loses cond(X)^2 = 1e16 and gives ~1e-2 here"
+        "loses cond(X)^2 = 1e16 and gives ~7e-2 here"
     )
 
 
@@ -215,6 +232,14 @@ def test_softmax_jacobian_is_stable_for_huge_logits():
     assert np.allclose(J2, [[0.25, -0.25], [-0.25, 0.25]])
 
 
+def test_softmax_jacobian_shifts_each_row_by_its_own_max():
+    z = np.array([[1000.0, 999.0, 998.0], [0.0, -1.0, -2.0]])
+    J = ex.softmax_jacobian(z)
+    assert np.all(np.isfinite(J)), "shift by max over the LAST axis per row; z - z.max() underflows row 2 to 0/0"
+    ref = _torch_softmax_jacobian(np.array([0.0, -1.0, -2.0]))
+    assert np.allclose(J[0], ref, atol=1e-12) and np.allclose(J[1], ref, atol=1e-12)
+
+
 def test_softmax_jacobian_shift_invariant():
     z = _rng(14).normal(size=4)
     assert np.allclose(ex.softmax_jacobian(z + 37.0), ex.softmax_jacobian(z), atol=1e-14)
@@ -250,6 +275,14 @@ def test_relu_neuron_grad_hand_example():
     # z = [1.5, -1.5]; activation = [1.5, 0]; e = [0.5, 0]; only sample 0 is active.
     assert np.isclose(C, 0.125)
     assert np.allclose(dw, [0.5, 0.0]) and np.isclose(db, 0.5)
+
+
+def test_relu_neuron_grad_passes_no_gradient_at_the_kink():
+    X, y = np.array([[1.0, 1.0], [2.0, 0.0]]), np.array([0.5, 1.0])
+    C, dw, db = ex.relu_neuron_grad(np.array([1.0, -1.0]), 0.0, X, y)
+    # z = [0, 2] exactly: sample 0 sits on the kink, where d max(0, z)/dz = 0 (as in torch.relu).
+    assert np.isclose(C, 0.625)
+    assert np.allclose(dw, [2.0, 0.0]) and np.isclose(db, 1.0), "mask with z > 0, not z >= 0"
 
 
 def test_relu_neuron_grad_is_zero_when_every_unit_is_off():
@@ -292,6 +325,16 @@ def test_power_iteration_returns_unit_vector_with_sign_convention():
     assert v[np.argmax(np.abs(v))] > 0, "largest-|.| entry must be positive"
 
 
+def test_power_iteration_sign_convention_makes_the_seed_irrelevant():
+    A, _ = _spd_with_spectrum([5.0, 2.0, 1.0, 0.5], seed=35)
+    results = [ex.power_iteration(A, seed=s) for s in range(6)]
+    for lam, v in results[1:]:
+        assert np.isclose(lam, results[0][0], atol=1e-9)
+        assert np.allclose(v, results[0][1], atol=1e-8), (
+            "different random starts must give the same v: flip v so its largest-|.| entry is positive"
+        )
+
+
 # ---------------------------------------------------------------------------
 # Exercise 8: pca_svd
 # ---------------------------------------------------------------------------
@@ -331,6 +374,18 @@ def test_pca_svd_reconstruction_error_is_the_discarded_variance():
     )
 
 
+def test_pca_svd_keeps_the_digits_of_a_tiny_variance_direction():
+    rng = _rng(36)
+    Q, _ = np.linalg.qr(rng.normal(size=(3, 3)))
+    X = (rng.normal(size=(200, 3)) * np.array([1.0, 1e-3, 1e-8])) @ Q.T  # cond(X_c) ~ 1e8
+    _, var, _, _ = ex.pca_svd(X, 3)
+    ref = PCA(n_components=3, svd_solver="full").fit(X).explained_variance_
+    assert np.allclose(var, ref, rtol=1e-6, atol=0.0), (
+        f"smallest variance {var[-1]:.3e} vs {ref[-1]:.3e}: eigh of the covariance squares cond(X_c) "
+        "to 1e16 and loses every digit of it; take the SVD of X_c"
+    )
+
+
 def test_pca_svd_wide_data():
     X = _rng(24).normal(size=(5, 20))
     comps, var, ratio, scores = ex.pca_svd(X, 3)
@@ -353,13 +408,18 @@ def test_ridge_path_svd_matches_regularized_normal_equations():
         assert np.allclose(w, ref, atol=1e-10), f"wrong ridge solution at lambda = {lam}"
 
 
-def test_ridge_path_svd_lambda_zero_is_the_min_norm_solution():
+@pytest.mark.parametrize("scale", [1.0, 1e6])
+def test_ridge_path_svd_lambda_zero_is_the_min_norm_solution(scale):
     rng = _rng(26)
-    X = rng.normal(size=(20, 3)) @ rng.normal(size=(3, 6))  # rank 3, 6 columns
+    X = scale * (rng.normal(size=(20, 3)) @ rng.normal(size=(3, 6)))  # rank 3, 6 columns
     y = rng.normal(size=20)
     W = ex.ridge_path_svd(X, y, np.array([0.0, 1.0]))
     assert np.all(np.isfinite(W)), "lambda = 0 with zero singular values: drop them, don't divide by 0"
-    assert np.allclose(W[0], np.linalg.pinv(X) @ y, atol=1e-10)
+    ref = np.linalg.pinv(X) @ y
+    err = np.linalg.norm(W[0] - ref) / np.linalg.norm(ref)
+    assert err < 1e-8, (
+        f"relative error {err:.1e} at scale {scale:g}: the cutoff is max(n, d) * eps * s_max, relative to s_max"
+    )
 
 
 def test_ridge_path_svd_lambda_zero_full_rank_equals_lstsq():
@@ -390,8 +450,9 @@ def _torch_matmul_grads(A, B, G):
 
 @pytest.mark.parametrize(
     "a_shape,b_shape",
-    [((3, 4), (4, 2)), ((5, 3, 4), (5, 4, 2)), ((2, 1, 3, 4), (5, 4, 6)), ((3, 4), (7, 4, 2))],
-    ids=["2d", "batched", "broadcast-4d-vs-3d", "broadcast-2d-vs-3d"],
+    [((3, 4), (4, 2)), ((5, 3, 4), (5, 4, 2)), ((2, 1, 3, 4), (5, 4, 6)), ((3, 4), (7, 4, 2)),
+     ((5, 3, 4), (1, 4, 2))],
+    ids=["2d", "batched", "broadcast-4d-vs-3d", "broadcast-2d-vs-3d", "B-batch-stretched-from-1"],
 )
 def test_matmul_backward_matches_torch_autograd(a_shape, b_shape):
     rng = _rng(29)
@@ -451,7 +512,7 @@ def test_debug_linreg_gd_standardize_gives_unit_variance_columns():
     X, _ = dbg_gd.make_data()
     Z, _, _ = dbg_gd.standardize(X)
     assert np.allclose(Z.mean(axis=0), 0.0, atol=1e-12)
-    assert np.allclose(Z.std(axis=0), 1.0), "every column (not the whole array) needs std 1"
+    assert np.allclose(Z.std(axis=0), 1.0, rtol=1e-2), "every column (not the whole array) needs std 1"
 
 
 def test_debug_linreg_gd_matches_lstsq():

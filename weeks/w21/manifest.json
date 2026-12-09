@@ -1,0 +1,328 @@
+{
+  "id": "w21",
+  "title": "Agents, tool use, MCP, context engineering",
+  "phase": "Phase 6: Applied and production",
+  "hours": {
+    "lectures": 9,
+    "reading_papers": 6,
+    "assignment_build": 15,
+    "exercises": 6,
+    "code_reading": 2,
+    "interview": 2,
+    "total": 40
+  },
+  "university": [
+    {
+      "course": "CMU 11-768 AI Agents",
+      "offering": "Fall 2026",
+      "assignment": "Assignment 1: Build an Agent Harness, Parts 1-2 (Part 3 is stretch)",
+      "url": "https://github.com/cmu-agents/assignment-1",
+      "test_cmd": "uv run pytest tests/test_agent.py tests/test_infrastructure.py tests/test_smoke.py"
+    },
+    {
+      "course": "Hugging Face Agents Course",
+      "offering": "self-paced",
+      "assignment": "Unit 1 as an optional swap; Unit 4 (GAIA final assignment) is stretch",
+      "url": "https://huggingface.co/learn/agents-course/unit1/introduction",
+      "test_cmd": "N/A"
+    }
+  ],
+  "papers": [
+    {
+      "slug": "react",
+      "title": "ReAct: Synergizing Reasoning and Acting in Language Models",
+      "url": "https://arxiv.org/abs/2210.03629",
+      "kind": "deep"
+    },
+    {
+      "slug": "toolformer",
+      "title": "Toolformer: Language Models Can Teach Themselves to Use Tools",
+      "url": "https://arxiv.org/abs/2302.04761",
+      "kind": "deep"
+    },
+    {
+      "slug": "swe-agent",
+      "title": "SWE-agent: Agent-Computer Interfaces Enable Automated Software Engineering",
+      "url": "https://arxiv.org/abs/2405.15793",
+      "kind": "skim"
+    }
+  ],
+  "resources": [
+    {
+      "title": "CMU 11-768 AI Agents (Fall 2026), course site",
+      "url": "https://www.cmu-agents.com/",
+      "kind": "course",
+      "cost": "free",
+      "internal": false
+    },
+    {
+      "title": "CMU 11-768 Lecture 1: What are Agents and How Do They Work?",
+      "url": "https://www.youtube.com/watch?v=UwfjzyLnvMg",
+      "kind": "video",
+      "cost": "free",
+      "internal": false
+    },
+    {
+      "title": "CMU 11-768 Lecture 2: Tool Use for Language Model Agents",
+      "url": "https://www.youtube.com/watch?v=jXChFB4JSyw",
+      "kind": "video",
+      "cost": "free",
+      "internal": false
+    },
+    {
+      "title": "CMU 11-768 Lecture 3: Long Context Modeling for Agents",
+      "url": "https://www.youtube.com/watch?v=AiwCCvFW1uE",
+      "kind": "video",
+      "cost": "free",
+      "internal": false
+    },
+    {
+      "title": "CMU 11-768 Lecture 4: Memory and Skills for Agents",
+      "url": "https://www.youtube.com/watch?v=6zigF2a-2Pw",
+      "kind": "video",
+      "cost": "free",
+      "internal": false
+    },
+    {
+      "title": "Berkeley CS294-196 LLM Agents (Fall 2024): Shunyu Yao, LLM Agents History and Overview",
+      "url": "https://www.youtube.com/watch?v=RM6ZArd2nVc",
+      "kind": "video",
+      "cost": "free",
+      "internal": false
+    },
+    {
+      "title": "Berkeley CS294-196 Agentic AI (Fall 2025): Dawn Song, Agentic AI Safety and Security",
+      "url": "https://www.youtube.com/watch?v=CvZDJxd4LKM",
+      "kind": "video",
+      "cost": "free",
+      "internal": false
+    },
+    {
+      "title": "Berkeley CS294-196 Agentic AI (Fall 2025): Clay Bavor, Practical Lessons from Deploying Real-World AI Agents",
+      "url": "https://www.youtube.com/watch?v=sfJM4LaiYsM",
+      "kind": "video",
+      "cost": "free",
+      "internal": false
+    },
+    {
+      "title": "CMU 11-768 Assignment 1: Build an Agent Harness",
+      "url": "https://github.com/cmu-agents/assignment-1",
+      "kind": "assignment",
+      "cost": "free",
+      "internal": false
+    },
+    {
+      "title": "Anthropic: Building effective agents",
+      "url": "https://www.anthropic.com/research/building-effective-agents",
+      "kind": "article",
+      "cost": "free",
+      "internal": false
+    },
+    {
+      "title": "Anthropic: Effective context engineering for AI agents",
+      "url": "https://www.anthropic.com/research/effective-context-engineering-for-ai-agents",
+      "kind": "article",
+      "cost": "free",
+      "internal": false
+    },
+    {
+      "title": "Model Context Protocol specification, revision 2026-07-28",
+      "url": "https://modelcontextprotocol.io/specification/2026-07-28",
+      "kind": "article",
+      "cost": "free",
+      "internal": false
+    },
+    {
+      "title": "Claude API docs: Prompt caching",
+      "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-caching",
+      "kind": "article",
+      "cost": "free",
+      "internal": false
+    },
+    {
+      "title": "Claude API docs: Context editing",
+      "url": "https://platform.claude.com/docs/en/build-with-claude/context-editing",
+      "kind": "article",
+      "cost": "free",
+      "internal": false
+    },
+    {
+      "title": "Hugging Face Agents Course",
+      "url": "https://huggingface.co/learn/agents-course/unit1/introduction",
+      "kind": "course",
+      "cost": "free",
+      "internal": false
+    },
+    {
+      "title": "mini-swe-agent default agent loop at commit 04d809c",
+      "url": "https://github.com/SWE-agent/mini-swe-agent/blob/04d809ceab9df28f9adaed044884180159172930/src/minisweagent/agents/default.py",
+      "kind": "repo",
+      "cost": "free",
+      "internal": false
+    },
+    {
+      "title": "HotpotQA (hotpotqa/hotpot_qa on Hugging Face, distractor dev split)",
+      "url": "https://huggingface.co/datasets/hotpotqa/hotpot_qa",
+      "kind": "dataset",
+      "cost": "free",
+      "internal": false
+    },
+    {
+      "title": "Ollama qwen3 models",
+      "url": "https://ollama.com/library/qwen3",
+      "kind": "tool",
+      "cost": "free",
+      "internal": false
+    },
+    {
+      "title": "Simon Willison: The lethal trifecta for AI agents",
+      "url": "https://simonwillison.net/2025/Jun/16/the-lethal-trifecta/",
+      "kind": "article",
+      "cost": "free",
+      "internal": false
+    },
+    {
+      "title": "MLU: Agentic AI Applications: From Concept to Code (AGAPP)",
+      "url": "https://portal.mlu.aws.dev/courses/agapp/",
+      "kind": "internal-course",
+      "cost": "internal",
+      "internal": true
+    },
+    {
+      "title": "MLU: Agentic AI: Context Management (AGCON)",
+      "url": "https://portal.mlu.aws.dev/courses/agcon/",
+      "kind": "internal-course",
+      "cost": "internal",
+      "internal": true
+    },
+    {
+      "title": "MLU: Agentic AI: Multi-Agent Collaboration (AGMAC)",
+      "url": "https://portal.mlu.aws.dev/courses/agmac/",
+      "kind": "internal-course",
+      "cost": "internal",
+      "internal": true
+    },
+    {
+      "title": "Broadcast: Tool Design & MCP Integration",
+      "url": "https://broadcast.amazon.com/videos/2155963",
+      "kind": "internal-talk",
+      "cost": "internal",
+      "internal": true
+    },
+    {
+      "title": "Broadcast: ReAct: Synergizing Reasoning and Acting in Language Models",
+      "url": "https://broadcast.amazon.com/videos/1738592",
+      "kind": "internal-talk",
+      "cost": "internal",
+      "internal": true
+    },
+    {
+      "title": "Broadcast: Augmented Language Modelling (REALM and Toolformer)",
+      "url": "https://broadcast.amazon.com/videos/908504",
+      "kind": "internal-talk",
+      "cost": "internal",
+      "internal": true
+    }
+  ],
+  "glossary": [
+    {
+      "term": "Agent",
+      "definition": "A language model in a loop that chooses tool calls from what it observes until it can answer.",
+      "analogy": "A person at a desk with a phone and a library card, allowed to make calls before answering."
+    },
+    {
+      "term": "Harness",
+      "definition": "The code around the model that validates and runs its tool calls, feeds results back, and enforces limits.",
+      "analogy": "The air-traffic controller to the model's pilot."
+    },
+    {
+      "term": "Workflow (LLM)",
+      "definition": "LLM calls along a path fixed in advance by code, as opposed to an agent that chooses its own path."
+    },
+    {
+      "term": "ReAct",
+      "definition": "Prompting a model to interleave free-text thoughts with tool actions and their observations."
+    },
+    {
+      "term": "Tool call",
+      "definition": "A structured request from the model to run a named tool with JSON arguments that match the tool's schema."
+    },
+    {
+      "term": "MCP (Model Context Protocol)",
+      "definition": "A JSON-RPC protocol through which applications discover and call tools, resources and prompts offered by servers.",
+      "analogy": "USB for tools."
+    },
+    {
+      "term": "stdio transport",
+      "definition": "Running an MCP server as a subprocess and exchanging one JSON message per line over its stdin and stdout."
+    },
+    {
+      "term": "Tool execution error",
+      "definition": "A tool failure reported as a normal result with isError true, so the model can read it and retry, unlike a protocol error."
+    },
+    {
+      "term": "Prompt caching",
+      "definition": "Reusing the provider's computation for a prompt prefix that is byte-identical to an earlier request, at a fraction of the input price."
+    },
+    {
+      "term": "Context editing",
+      "definition": "Removing or replacing parts of the transcript, such as old tool results, to keep the context small."
+    },
+    {
+      "term": "Compaction",
+      "definition": "Replacing an agent's old transcript with a model-written summary and continuing from it."
+    },
+    {
+      "term": "pass^k",
+      "definition": "The probability that all k independent attempts at a task succeed, a measure of an agent's reliability."
+    },
+    {
+      "term": "Prompt injection",
+      "definition": "Instructions hidden in content an agent reads (a page, an email) that hijack what it does."
+    },
+    {
+      "term": "Lethal trifecta",
+      "definition": "The combination of private data, untrusted content and external communication that lets injected instructions exfiltrate data."
+    }
+  ],
+  "interview": [
+    {
+      "kind": "coding",
+      "title": "An MCP 2026-07-28 server over stdio from a blank function",
+      "minutes": 25,
+      "cmd": "pytest weeks/w21 -k \"mcp_server or serve_stdio\""
+    },
+    {
+      "kind": "coding",
+      "title": "A JSON Schema argument validator with JSON semantics",
+      "minutes": 20,
+      "cmd": "pytest weeks/w21 -k validate_args"
+    },
+    {
+      "kind": "system-design",
+      "title": "A customer-support agent that issues refunds under policy, 50,000 conversations a day",
+      "minutes": 45,
+      "cmd": "N/A"
+    }
+  ],
+  "exam_topics": [
+    "Write the ReAct policy over the augmented action space and trace a two-hop trajectory",
+    "Derive the quadratic token cost of an agent loop and its prompt-cached price",
+    "Derive the break-even number of steps for clearing old tool results under prompt caching",
+    "Derive the Toolformer filtering criterion and explain the minimum in L-minus",
+    "Prove that C(c,k)/C(n,k) is an unbiased estimator of pass^k and show that (c/n)^k is biased",
+    "Classify agent failures as protocol errors or tool execution errors in MCP",
+    "Design a tool set that breaks the lethal trifecta"
+  ],
+  "gpu_cost_usd": 0,
+  "unverified": [
+    "MLU AGAPP lists no per-module or per-lab times; the 2.5 h time-box is a judgment from its stated total of about 4 h",
+    "Broadcast shows no duration for 'Tool Design & MCP Integration', the ReAct presentation (about 30 min by transcript length) or 'Augmented Language Modelling' (about 80 min by transcript length)",
+    "The build's exact-match target (0.30) is cited from Search-R1 Table 2 (one-shot RAG, Qwen2.5-7B, a different corpus and retriever), not measured: the authoring machine has no local LLM and model downloads over 500 MB were not allowed",
+    "No LLM agent run was measured; support recall@8 >= 0.80 is calibrated only against two measured non-LLM baselines (0.720 and 0.740 on the first 100 dev questions) and the evaluator was tested with a scripted fake model",
+    "The starter's agent loop was not run against Ollama or qwen3:8b on the authoring machine",
+    "CMU 11-768 Assignment 1's tests were not run locally (installing uv and its dependencies was not allowed); the Part 1-2 gate command was derived from the repo's test files and pyproject at commit 67498d8, and its billable Modal and LLM runs and their cost for non-enrolled learners were not checked",
+    "YouTube durations were read from YouTube's playlist and search pages, not from an API",
+    "Anthropic's November 2026 post on agent memory was left out of the state-of-the-art section because its numbers could not be confirmed from the page itself"
+  ]
+}

@@ -78,7 +78,7 @@ The paper has no experiments: its results are derivations. Notice four things.
 
 ## 🏢 Internal pairing
 
-None found (searched 2026-12-08 on Broadcast and the MLU portal for the paper's title, its authors, "matrix calculus" and "backpropagation"). The nearest internal material is the first two labs of Lecture 4 of MLU [*Mathematical Fundamentals for Machine Learning*](https://portal.mlu.aws.dev/courses/technique-math/) 🏢 (automatic differentiation in PyTorch, then gradient descent), already in Week 1's 🏢 time-box.
+None found (searched 2026-12-08 on Broadcast and the MLU portal for the paper's title, its authors, "matrix calculus" and "backpropagation"). The nearest internal material is the gradient and gradient-descent labs of MLU [*Mathematical Fundamentals for Machine Learning*](https://portal.mlu.aws.dev/courses/technique-math/) 🏢 (its stated outcome: compute derivatives and gradients and implement gradient descent in PyTorch and NumPy), already in Week 1's 🏢 time-box.
 
 ## Since then (as of December 2026)
 

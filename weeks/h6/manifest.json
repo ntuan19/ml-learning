@@ -1,0 +1,413 @@
+{
+  "id": "h6",
+  "title": "Triton and FlashAttention in depth",
+  "phase": "Hardware track",
+  "hours": {
+    "lectures": 9,
+    "reading_papers": 6,
+    "assignment_build": 15,
+    "exercises": 6,
+    "code_reading": 2,
+    "interview": 2,
+    "total": 40
+  },
+  "university": [
+    {
+      "course": "Triton Puzzles (Sasha Rush, Tejas Ramesh, Keren Zhou)",
+      "offering": "commit 4d794abed02292081500ebf4b1e35cd5fc5fb019",
+      "assignment": "All 12 puzzles (Constant Add to Quantized Matrix Mult)",
+      "url": "https://github.com/srush/Triton-Puzzles/tree/4d794abed02292081500ebf4b1e35cd5fc5fb019",
+      "test_cmd": "Each puzzle's test cell prints Correct! (Colab CPU runtime, Triton interpreter)"
+    },
+    {
+      "course": "KernelBench (Ouyang et al., 2025)",
+      "offering": "commit 423217d9fda91e0c2d67e4a43bf62f96f6d104f1",
+      "assignment": "Level 1 problems 23 (Softmax) and 40 (LayerNorm) with backend=triton; level 1 problem 97 and level 3 problem 43 are stretch",
+      "url": "https://github.com/ScalingIntelligence/KernelBench/tree/423217d9fda91e0c2d67e4a43bf62f96f6d104f1",
+      "test_cmd": "uv run python scripts/run_and_check.py ref_origin=kernelbench dataset_src=local level=1 problem_id=23 kernel_src_path=<your file> backend=triton eval_mode=modal gpu=L40S"
+    },
+    {
+      "course": "CS336",
+      "offering": "Spring 2026 (repo commit ca8bc81a59b70516f7ebb2da4808daade877c736)",
+      "assignment": "A2 Systems section 4.2.3, the optional FlashAttention-2 backward pass in Triton (this week's build), with the section 4.2.2 forward from Week 10",
+      "url": "https://github.com/stanford-cs336/assignment2-systems",
+      "test_cmd": "uv run pytest -k test_flash"
+    }
+  ],
+  "papers": [
+    {
+      "slug": "flashattention-2",
+      "title": "FlashAttention-2: Faster Attention with Better Parallelism and Work Partitioning",
+      "url": "https://arxiv.org/abs/2307.08691",
+      "kind": "deep"
+    },
+    {
+      "slug": "flashattention-3",
+      "title": "FlashAttention-3: Fast and Accurate Attention with Asynchrony and Low-precision",
+      "url": "https://arxiv.org/abs/2407.08608",
+      "kind": "deep"
+    },
+    {
+      "slug": "triton-mapl",
+      "title": "Triton: An Intermediate Language and Compiler for Tiled Neural Network Computations",
+      "url": "https://www.eecs.harvard.edu/~htk/publication/2019-mapl-tillet-kung-cox.pdf",
+      "kind": "skim"
+    }
+  ],
+  "resources": [
+    {
+      "title": "GPU MODE Lecture 14: Practitioners Guide to Triton",
+      "url": "https://www.youtube.com/watch?v=DdTsX6DQk24",
+      "kind": "video",
+      "cost": "free",
+      "internal": false
+    },
+    {
+      "title": "GPU MODE Lecture 29: Triton Internals",
+      "url": "https://www.youtube.com/watch?v=njgow_zaJMw",
+      "kind": "video",
+      "cost": "free",
+      "internal": false
+    },
+    {
+      "title": "GPU MODE Lecture 12: Flash Attention",
+      "url": "https://www.youtube.com/watch?v=zEuwuCTEf_0",
+      "kind": "video",
+      "cost": "free",
+      "internal": false
+    },
+    {
+      "title": "Optimizing attention for modern hardware - Tri Dao",
+      "url": "https://www.youtube.com/watch?v=cPwt1Y10gjI",
+      "kind": "video",
+      "cost": "free",
+      "internal": false
+    },
+    {
+      "title": "GPU MODE Lecture 36: CUTLASS and Flash Attention 3",
+      "url": "https://www.youtube.com/watch?v=JwUcZwPOCpA",
+      "kind": "video",
+      "cost": "free",
+      "internal": false
+    },
+    {
+      "title": "FlashAttention-4 by Ted Zadouri x GPU MODE",
+      "url": "https://www.youtube.com/watch?v=kPKKvBqQoFI",
+      "kind": "video",
+      "cost": "free",
+      "internal": false
+    },
+    {
+      "title": "Phil Tillet and Thomas Raoux: Triton Today and Beyond",
+      "url": "https://www.youtube.com/watch?v=FgesnWaMoZ4",
+      "kind": "video",
+      "cost": "free",
+      "internal": false
+    },
+    {
+      "title": "GPU MODE Lecture 80: How FlashAttention 4 Works (free alternative to the internal time-box)",
+      "url": "https://www.youtube.com/watch?v=VPslgC9piIw",
+      "kind": "video",
+      "cost": "free",
+      "internal": false
+    },
+    {
+      "title": "GPU MODE Lecture 18: Fusing Kernels (stretch)",
+      "url": "https://www.youtube.com/watch?v=m6BSREnQ84U",
+      "kind": "video",
+      "cost": "free",
+      "internal": false
+    },
+    {
+      "title": "GPU MODE Lecture 124: Helion High-Level Kernel Programming Meets Agents and Megakernels (stretch)",
+      "url": "https://www.youtube.com/watch?v=5WoxAhvhJuU",
+      "kind": "video",
+      "cost": "free",
+      "internal": false
+    },
+    {
+      "title": "GPU MODE lecture slides and code at 09a09b6",
+      "url": "https://github.com/gpu-mode/lectures/tree/09a09b68a691f979e1add2d5b0c6955b245bef42",
+      "kind": "repo",
+      "cost": "free",
+      "internal": false
+    },
+    {
+      "title": "Triton Puzzles at 4d794ab",
+      "url": "https://github.com/srush/Triton-Puzzles/tree/4d794abed02292081500ebf4b1e35cd5fc5fb019",
+      "kind": "assignment",
+      "cost": "free",
+      "internal": false
+    },
+    {
+      "title": "Triton Puzzles in Colab at 4d794ab",
+      "url": "https://colab.research.google.com/github/srush/Triton-Puzzles/blob/4d794abed02292081500ebf4b1e35cd5fc5fb019/Triton-Puzzles.ipynb",
+      "kind": "assignment",
+      "cost": "free",
+      "internal": false
+    },
+    {
+      "title": "KernelBench at 423217d",
+      "url": "https://github.com/ScalingIntelligence/KernelBench/tree/423217d9fda91e0c2d67e4a43bf62f96f6d104f1",
+      "kind": "assignment",
+      "cost": "free",
+      "internal": false
+    },
+    {
+      "title": "KernelBench: Can LLMs Write Efficient GPU Kernels? (Ouyang et al., 2025)",
+      "url": "https://arxiv.org/abs/2502.10517",
+      "kind": "article",
+      "cost": "free",
+      "internal": false
+    },
+    {
+      "title": "CS336 Assignment 2 handout (Systems), section 4.2.3",
+      "url": "https://github.com/stanford-cs336/assignment2-systems/blob/ca8bc81a59b70516f7ebb2da4808daade877c736/cs336_assignment2_systems.pdf",
+      "kind": "assignment",
+      "cost": "free",
+      "internal": false
+    },
+    {
+      "title": "FlashAttention-4: Algorithm and Kernel Pipelining Co-Design for Asymmetric Hardware Scaling (sections 3.1.1, 3.1.3, 3.1.4, 3.2.4, 3.3)",
+      "url": "https://arxiv.org/abs/2603.05451",
+      "kind": "article",
+      "cost": "free",
+      "internal": false
+    },
+    {
+      "title": "Triton tutorial: Fused Softmax",
+      "url": "https://triton-lang.org/main/getting-started/tutorials/02-fused-softmax.html",
+      "kind": "article",
+      "cost": "free",
+      "internal": false
+    },
+    {
+      "title": "Triton tutorial: Matrix Multiplication (L2 Cache Optimizations)",
+      "url": "https://triton-lang.org/main/getting-started/tutorials/03-matrix-multiplication.html",
+      "kind": "article",
+      "cost": "free",
+      "internal": false
+    },
+    {
+      "title": "Triton python/tutorials/06-fused-attention.py at v3.9.0 (code reading)",
+      "url": "https://github.com/triton-lang/triton/blob/b7ddcf86c095de79527ba3098503e73158bb94bd/python/tutorials/06-fused-attention.py",
+      "kind": "repo",
+      "cost": "free",
+      "internal": false
+    },
+    {
+      "title": "flash-attn tests/test_flash_attn.py: the 2x / 3x error rule (build target T1)",
+      "url": "https://github.com/Dao-AILab/flash-attention/blob/d4b584161c398b2c7076829bb8753505b274f9f9/tests/test_flash_attn.py#L1120-L1133",
+      "kind": "repo",
+      "cost": "free",
+      "internal": false
+    },
+    {
+      "title": "Triton v3.9.0 release notes",
+      "url": "https://github.com/triton-lang/triton/releases/tag/v3.9.0",
+      "kind": "article",
+      "cost": "free",
+      "internal": false
+    },
+    {
+      "title": "flash-attn-4 on PyPI (4.0.0b42, 2026-12-02)",
+      "url": "https://pypi.org/project/flash-attn-4/",
+      "kind": "tool",
+      "cost": "free",
+      "internal": false
+    },
+    {
+      "title": "Efficient FlashAttention on Blackwell via Fixed-Shift Softmax and Persistent Scheduling (2026)",
+      "url": "https://arxiv.org/abs/2610.02229",
+      "kind": "article",
+      "cost": "free",
+      "internal": false
+    },
+    {
+      "title": "ZYFA: FP8 FlashAttention on AMD MI355X (2026)",
+      "url": "https://arxiv.org/abs/2611.07496",
+      "kind": "article",
+      "cost": "free",
+      "internal": false
+    },
+    {
+      "title": "Hardware-Aware FP4 FlashAttention-4 (2026)",
+      "url": "https://arxiv.org/abs/2609.04105",
+      "kind": "article",
+      "cost": "free",
+      "internal": false
+    },
+    {
+      "title": "Helion (PyTorch kernel DSL), release 1.6.1",
+      "url": "https://github.com/pytorch/helion",
+      "kind": "repo",
+      "cost": "free",
+      "internal": false
+    },
+    {
+      "title": "Modal pricing (Starter plan: $30/month included compute; L4 $0.000206/s, L40S $0.000553/s; checked 2026-12-08)",
+      "url": "https://modal.com/pricing",
+      "kind": "tool",
+      "cost": "free",
+      "internal": false
+    },
+    {
+      "title": "Modal guide: images (pip_install, add_local_dir)",
+      "url": "https://modal.com/docs/guide/images",
+      "kind": "tool",
+      "cost": "free",
+      "internal": false
+    },
+    {
+      "title": "Lambda GPU pricing (1x A6000 $1.09/h, 1x A10 $1.29/h; checked 2026-12-08)",
+      "url": "https://lambda.com/pricing",
+      "kind": "tool",
+      "cost": "paid",
+      "internal": false
+    },
+    {
+      "title": "Nvidia Hopper Architecture (internal time-box)",
+      "url": "https://broadcast.amazon.com/videos/694005",
+      "kind": "internal-talk",
+      "cost": "internal",
+      "internal": true
+    },
+    {
+      "title": "Flash attention and its application in lmi_dist, vllm, lightLLM (internal time-box)",
+      "url": "https://broadcast.amazon.com/videos/916049",
+      "kind": "internal-talk",
+      "cost": "internal",
+      "internal": true
+    },
+    {
+      "title": "OpenAI Triton Compiler (stretch)",
+      "url": "https://broadcast.amazon.com/videos/726661",
+      "kind": "internal-talk",
+      "cost": "internal",
+      "internal": true
+    }
+  ],
+  "glossary": [
+    {
+      "term": "Triton program",
+      "definition": "One instance of a @triton.jit kernel, identified by tl.program_id, that computes a whole tile of the output; the compiler decides how the threads inside it share the work.",
+      "analogy": "A work crew assigned a whole room, not a single brick."
+    },
+    {
+      "term": "Masked load",
+      "definition": "tl.load with a boolean mask and an `other` value, used for tiles that hang over the edge of a tensor; the `other` value is real data to the code that follows.",
+      "analogy": "Padding a short row of seats with cardboard cut-outs: they still get counted unless you say they're empty."
+    },
+    {
+      "term": "Logsumexp (L)",
+      "definition": "L = m + log(l) per query row, the one statistic FlashAttention-2 saves for the backward pass, from which P = exp(S - L) is rebuilt exactly.",
+      "analogy": "Keeping the receipt total instead of every item: enough to check any single item's share later."
+    },
+    {
+      "term": "Tile skipping",
+      "definition": "Never visiting score tiles that a causal or window mask hides completely, and applying the mask only on tiles the boundary crosses.",
+      "analogy": "Skipping the floors of a building that are known to be empty, and checking door by door only on the floor that is half full."
+    },
+    {
+      "term": "Deterministic backward",
+      "definition": "A backward pass where every output tile has exactly one writer (no atomic adds), so gradients are bitwise identical run to run; FA2-style it costs 7 matmuls per tile instead of 5.",
+      "analogy": "One cashier per till, so the day's totals always add up in the same order."
+    },
+    {
+      "term": "Grouped-query attention (GQA)",
+      "definition": "Several query heads share one key/value head; the backward must sum dK and dV over the query heads of each group.",
+      "analogy": "Several students sharing one textbook: wear and tear on it adds up from all of them."
+    },
+    {
+      "term": "Warp specialization",
+      "definition": "Giving different warps different jobs, such as producer warps that only issue asynchronous loads and consumer warps that only compute (FlashAttention-3).",
+      "analogy": "Runners who fetch ingredients and cooks who only cook."
+    },
+    {
+      "term": "Ping-pong scheduling",
+      "definition": "Two consumer warpgroups take turns, so one group's softmax runs while the other group's matmuls do, hiding the slow exponentials.",
+      "analogy": "Two cooks sharing one stove: one plates while the other fries."
+    },
+    {
+      "term": "Incoherent processing",
+      "definition": "Multiplying Q and K by the same random orthogonal matrix (random signs times a Hadamard matrix) before FP8 rounding; QK^T is unchanged but outliers are spread across all coordinates.",
+      "analogy": "Stirring a drink so the sugar isn't all at the bottom."
+    },
+    {
+      "term": "E4M3",
+      "definition": "The 8-bit float format with 4 exponent and 3 mantissa bits, a largest finite value of 448 and a relative rounding error of at most 1/16.",
+      "analogy": "A ruler with only eight marks between each doubling."
+    },
+    {
+      "term": "Block quantization",
+      "definition": "Giving each block of a tensor its own scale (max |block| / 448 for E4M3) instead of one scale for the whole tensor.",
+      "analogy": "Setting the volume per song rather than once for the whole playlist."
+    },
+    {
+      "term": "Lazy rescaling",
+      "definition": "FlashAttention-4's rule of updating the running max only when it grows by more than a threshold (8 in base 2); the result is still exact because the reference value cancels.",
+      "analogy": "Only re-zeroing the scale when the reading moves a lot."
+    },
+    {
+      "term": "LPT scheduling",
+      "definition": "Longest processing time first: hand out the most expensive tiles first, so no worker is left with a long tile at the end.",
+      "analogy": "Packing the big boxes into the van before the small ones."
+    },
+    {
+      "term": "fast_p",
+      "definition": "KernelBench's metric: the fraction of problems whose kernel is correct and more than p times faster than the PyTorch reference.",
+      "analogy": null
+    },
+    {
+      "term": "TRITON_INTERPRET=1",
+      "definition": "An environment variable that runs Triton kernels on the CPU with NumPy, so you can debug them with print and without a GPU.",
+      "analogy": null
+    }
+  ],
+  "interview": [
+    {
+      "kind": "coding",
+      "title": "The deterministic FlashAttention backward from a blank function",
+      "minutes": 45,
+      "cmd": "pytest weeks/h6 -k flash_backward"
+    },
+    {
+      "kind": "coding",
+      "title": "The FlashAttention-2 forward with tile skipping (if time is left)",
+      "minutes": 30,
+      "cmd": "pytest weeks/h6 -k flash_forward"
+    },
+    {
+      "kind": "whiteboard",
+      "title": "Derive dS = P * (dP - D), count backward matmuls (5 vs 7), and the H100 exponential bottleneck",
+      "minutes": 15,
+      "cmd": "N/A: answers in weeks/h6/notes.md"
+    },
+    {
+      "kind": "system-design",
+      "title": "Attention kernels, numerics and scheduling for a 30B GQA model at 128k context on H100s and B200s, with reproducible gradients for RL",
+      "minutes": 45,
+      "cmd": "N/A: model answer in weeks/h6/notes.md"
+    }
+  ],
+  "exam_topics": [
+    "Count attention FLOPs (forward, backward, causal) by the FA2 convention and convert a kernel time to TFLOPs/s",
+    "Derive the online softmax with deferred normalization and show that saving L = m + log l is enough for the backward",
+    "Derive D = rowsum(dO * O) and the FA2 backward; count matmuls with atomics (5) and without (7)",
+    "Count visited and masked tiles for causal attention with T blocks per side, and explain bottom-right alignment",
+    "Explain Triton's L2-grouped launch order and compute blocks loaded for a small grid",
+    "Explain why exponentials bottleneck FA3 on the H100 (989 vs 3.9 TFLOPS) and how ping-pong scheduling hides them",
+    "Show that a Hadamard rotation leaves QK^T unchanged and explain why it helps FP8 accuracy; compare per-tensor and per-block scales",
+    "Explain FA4's software exp2 (range reduction plus polynomial), lazy rescaling with threshold 8, and LPT tile scheduling"
+  ],
+  "gpu_cost_usd": 0,
+  "unverified": [
+    "No NVIDIA GPU and no Triton install on the authoring machine: the Triton solution in solutions/weeks/h6/build/starter.py and the 7 GPU tests were never run (only py_compile); the kernels were written against the CPU NumPy reference (Exercises 9-10), which is fully tested",
+    "Build targets were not calibrated on a GPU: T1 is flash-attn's own test rule, T2 is derived from FA2 section 4.1's FA2-vs-Triton ratios with a 25% margin chosen by the author, T3 is an exact byte count (4.06x) with headroom, T4 is exact",
+    "TRITON_INTERPRET=1 usage for the starter and the Modal and Lambda recipes in BUILD.md were not executed; the Modal APIs used (Image.pip_install, add_local_dir with ignore, App(image=...), gpu=\"L4\") were checked against Modal's documentation only",
+    "Broadcast shows no length for the three internal talks; 33, 37 and 28 minutes are estimates from transcript word counts",
+    "YouTube descriptions could not be fetched; video titles and lengths come from YouTube search listings and oEmbed, and the README describes each video by its title and the GPU MODE lecture materials",
+    "KernelBench evaluation on Modal and the Triton Puzzles notebook on a December 2026 Colab runtime were not run",
+    "Whether Modal's monthly credit covers this week depends on what earlier weeks used; the Lambda A6000 is the fallback"
+  ]
+}

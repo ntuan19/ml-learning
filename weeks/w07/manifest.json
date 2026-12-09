@@ -1,0 +1,88 @@
+{
+  "id": "w07",
+  "title": "Attention and Transformers",
+  "phase": "Phase 2: Sequence models",
+  "hours": {"lectures": 6, "reading_papers": 4, "assignment_build": 22, "exercises": 4, "code_reading": 2, "interview": 2, "total": 40},
+  "university": [
+    {"course": "CS224n", "offering": "Winter 2026", "assignment": "A3 Self-Attention and Transformers: Q1, Q2 (written), Q3a GPT-2 style decoder, Q3b training; Q3c bonus is stretch", "url": "https://web.stanford.edu/class/cs224n/assignments_w26/a3.pdf", "test_cmd": "cd tests && pytest"},
+    {"course": "CS231n", "offering": "Spring 2026", "assignment": "A3 Q1 Image Captioning with Transformers, including the ViT on CIFAR-10; Q2-Q4 are stretch", "url": "https://cs231n.github.io/assignments2026/assignment3/", "test_cmd": "N/A: Colab notebook Transformer_Captioning.ipynb; every rel_error check under its stated threshold, overfit loss below 0.05, ViT test accuracy above 0.45"}
+  ],
+  "papers": [
+    {"slug": "bahdanau-attention", "title": "Neural Machine Translation by Jointly Learning to Align and Translate", "url": "https://arxiv.org/abs/1409.0473", "kind": "deep"},
+    {"slug": "transformer", "title": "Attention Is All You Need", "url": "https://arxiv.org/abs/1706.03762", "kind": "deep"},
+    {"slug": "xiong-layernorm", "title": "On Layer Normalization in the Transformer Architecture", "url": "https://arxiv.org/abs/2002.04745", "kind": "skim"}
+  ],
+  "resources": [
+    {"title": "CS224n Spring 2024 YouTube playlist", "url": "https://www.youtube.com/playlist?list=PLoROMvodv4rOaMFbaqxPDoLWjDaRAdP9D", "kind": "video", "cost": "free", "internal": false},
+    {"title": "CS224n Lecture 8: Self-Attention and Transformers (2023 recording in the Spring 2024 playlist)", "url": "https://www.youtube.com/watch?v=LWMzyfvuehA", "kind": "video", "cost": "free", "internal": false},
+    {"title": "CS224n Spring 2024 Lecture 7: Attention, Final Projects and LLM Intro", "url": "https://www.youtube.com/watch?v=J7ruSOIzhrE", "kind": "video", "cost": "free", "internal": false},
+    {"title": "CS224n Lecture 9: Pretraining (2023 recording in the Spring 2024 playlist)", "url": "https://www.youtube.com/watch?v=DGfCRXuNA2w", "kind": "video", "cost": "free", "internal": false},
+    {"title": "Karpathy, Let's build GPT: from scratch, in code, spelled out", "url": "https://www.youtube.com/watch?v=kCc8FmEb1nY", "kind": "video", "cost": "free", "internal": false},
+    {"title": "Karpathy, Neural Networks: Zero to Hero playlist", "url": "https://www.youtube.com/playlist?list=PLAqhIrjkxbuWI23v9cThsA9GvCAUhRvKZ", "kind": "video", "cost": "free", "internal": false},
+    {"title": "CS231n Spring 2025 Lecture 8: Attention and Transformers (optional swap)", "url": "https://www.youtube.com/watch?v=RQowiOF_FvQ", "kind": "video", "cost": "free", "internal": false},
+    {"title": "CS231n Spring 2025 YouTube playlist", "url": "https://www.youtube.com/playlist?list=PLoROMvodv4rOmsNzYBMe0gJY2XS8AQg16", "kind": "video", "cost": "free", "internal": false},
+    {"title": "CS224n Winter 2026 course page", "url": "https://web.stanford.edu/class/cs224n/", "kind": "course", "cost": "free", "internal": false},
+    {"title": "CS224n Winter 2026 slides: Transformers", "url": "https://web.stanford.edu/class/cs224n/slides_w26/cs224n-2026-lecture05-transformers.pdf", "kind": "article", "cost": "free", "internal": false},
+    {"title": "CS224n Winter 2026 slides: Pretraining (Scaling, Systems, Data)", "url": "https://web.stanford.edu/class/cs224n/slides_w26/cs224n-2026-lecture07-pretraining.pdf", "kind": "article", "cost": "free", "internal": false},
+    {"title": "CS224n Winter 2026 A3 starter code", "url": "https://web.stanford.edu/class/cs224n/assignments_w26/a3.zip", "kind": "assignment", "cost": "free", "internal": false},
+    {"title": "CS231n Spring 2026 A3 starter code", "url": "https://cs231n.github.io/assignments/2026/assignment3.zip", "kind": "assignment", "cost": "free", "internal": false},
+    {"title": "CS224n Note 10: Self-Attention and Transformers (Hewitt, Winter 2023 draft), sections 2.1-2.5 and 3.1-3.4", "url": "https://web.stanford.edu/class/cs224n/readings/cs224n-self-attention-transformers-2023_draft.pdf", "kind": "article", "cost": "free", "internal": false},
+    {"title": "CS224n Winter 2026 A4: LLM Evals (stretch, needs a Google Cloud project)", "url": "https://web.stanford.edu/class/cs224n/assignments_w26/a4.pdf", "kind": "assignment", "cost": "free", "internal": false},
+    {"title": "CS224n Winter 2025 A4: Self-Attention, Transformers, and Pretraining (stretch)", "url": "https://web.stanford.edu/class/archive/cs/cs224n/cs224n.1254/assignments_w25/a4.pdf", "kind": "assignment", "cost": "free", "internal": false},
+    {"title": "CS224n Winter 2025 A3: Neural Machine Translation (stretch)", "url": "https://web.stanford.edu/class/archive/cs/cs224n/cs224n.1254/assignments_w25/a3.pdf", "kind": "assignment", "cost": "free", "internal": false},
+    {"title": "nanoGPT model.py at commit 3adf61e (code reading)", "url": "https://github.com/karpathy/nanoGPT/blob/3adf61e154c3fe3fca428ad6bc3818b27a3b8291/model.py", "kind": "repo", "cost": "free", "internal": false},
+    {"title": "Tiny Shakespeare (char-rnn data)", "url": "https://raw.githubusercontent.com/karpathy/char-rnn/master/data/tinyshakespeare/input.txt", "kind": "dataset", "cost": "free", "internal": false},
+    {"title": "FlashAttention (Dao et al. 2022), stretch reading", "url": "https://arxiv.org/abs/2205.14135", "kind": "article", "cost": "free", "internal": false},
+    {"title": "Broadcast: Transformer Architecture Fundamentals Explained (optional, stretch)", "url": "https://broadcast.amazon.com/videos/1869834", "kind": "internal-talk", "cost": "internal", "internal": true},
+    {"title": "Broadcast: Attention is all you need, a paper walkthrough (paper-guide pairing)", "url": "https://broadcast.amazon.com/videos/1998793", "kind": "internal-talk", "cost": "internal", "internal": true}
+  ],
+  "glossary": [
+    {"term": "Attention", "definition": "A differentiable lookup: each query scores every key, the scores become a probability distribution by softmax, and the output is the matching weighted average of the values.", "analogy": "A dictionary that returns a blend of every entry, weighted by how well each key matches your question."},
+    {"term": "Additive (Bahdanau) attention", "definition": "Attention whose score is a small neural network, v^T tanh(W s + U h), of the decoder state and each encoder annotation.", "analogy": "Reopening the source sentence at every word you translate."},
+    {"term": "Scaled dot-product attention", "definition": "softmax(Q K^T / sqrt(d_k)) V; the scaling keeps the scores at unit variance so the softmax doesn't saturate.", "analogy": ""},
+    {"term": "Self-attention", "definition": "Attention in which the queries, keys and values all come from the same sequence.", "analogy": "Every word in a sentence reading every other word."},
+    {"term": "Cross-attention", "definition": "Attention in which the queries come from one sequence (the decoder) and the keys and values from another (the encoder output).", "analogy": ""},
+    {"term": "Multi-head attention", "definition": "Several attention operations in parallel, each on its own learned projection of width d_model / h, concatenated and projected back.", "analogy": "A committee of readers, each with a different color of highlighter."},
+    {"term": "Causal mask", "definition": "A mask that lets position i attend only to positions at or before i, so a language model can't see the token it must predict.", "analogy": "Reading a book without peeking at the next page."},
+    {"term": "Padding mask", "definition": "A mask that stops every query from attending to padding keys in a batch of unequal-length sequences.", "analogy": ""},
+    {"term": "Positional encoding", "definition": "A vector added to each token embedding to tell an otherwise order-blind attention layer where the token sits; sinusoidal codes turn an offset into a fixed rotation.", "analogy": "Clock hands turning at different speeds that together tell the time."},
+    {"term": "Residual stream", "definition": "The running hidden state that every sublayer reads and adds its output to, x + F(x), giving gradients an identity path through the network.", "analogy": "A shared whiteboard that each layer writes notes on but never erases."},
+    {"term": "Pre-LN and Post-LN", "definition": "Where LayerNorm sits in a block: Post-LN normalizes after the residual add, LN(x + F(x)); Pre-LN normalizes the sublayer input, x + F(LN(x)), and trains without warmup.", "analogy": ""},
+    {"term": "Label smoothing", "definition": "Training against (1 - eps) times the one-hot target plus eps spread uniformly over the vocabulary, which caps the model's confidence.", "analogy": ""},
+    {"term": "Beam search", "definition": "Decoding that keeps the k most probable prefixes at every step instead of only the single best token.", "analogy": "Exploring a few promising paths at once instead of always taking the steepest one."},
+    {"term": "KV cache", "definition": "The stored keys and values of every past token in every layer, so generating a new token only computes that token's projections.", "analogy": "Keeping your notes on the pages you have already read."},
+    {"term": "Online softmax", "definition": "Computing a softmax-weighted sum in one streaming pass by keeping a running maximum, a running denominator and a running output, rescaled whenever the maximum grows.", "analogy": "Rescaling your savings whenever the exchange rate jumps."},
+    {"term": "FlashAttention", "definition": "An exact attention kernel that processes key blocks in on-chip memory with the online softmax and never writes the full score matrix to GPU main memory.", "analogy": ""},
+    {"term": "Weight tying", "definition": "Using the token-embedding matrix also as the output layer's weights.", "analogy": ""}
+  ],
+  "interview": [
+    {"kind": "coding", "title": "FlashAttention forward pass (online softmax) from a blank function", "minutes": 30, "cmd": "pytest weeks/w07 -k flash_attention"},
+    {"kind": "coding", "title": "Masked scaled dot-product attention from a blank function", "minutes": 20, "cmd": "pytest weeks/w07 -k sdpa"},
+    {"kind": "system-design", "title": "A translation service for customer product reviews in six languages", "minutes": 45, "cmd": "N/A: model answer outline in weeks/w07/notes.md"}
+  ],
+  "exam_topics": [
+    "Derive the 1/sqrt(d_k) scaling from the variance of a dot product and explain softmax saturation",
+    "Give every tensor shape in multi-head attention and count its parameters and FLOPs",
+    "Prove that self-attention without positions is permutation-equivariant",
+    "Prove that a sinusoidal positional encoding at p + k is a fixed rotation of the encoding at p",
+    "Derive the attention backward pass, including D = rowsum(dO * O), and show that key gradients sum to zero",
+    "Derive the online softmax recurrence and prove it exact by induction",
+    "Explain top-left versus bottom-right causal masks for a KV cache and compute the cache size per token",
+    "Count a Transformer block's parameters (12 d^2 + 13 d) and FLOPs per token (6N + 12 L T d)",
+    "Explain Post-LN versus Pre-LN and why Post-LN needs a learning-rate warmup",
+    "Explain why label smoothing raises perplexity but can raise BLEU",
+    "Find a missing causal mask and a cache position-offset bug from their symptoms"
+  ],
+  "gpu_cost_usd": 0,
+  "unverified": [
+    "Free Colab T4 training time for the build: not measured; nanoGPT's README gives about 3 minutes on one A100, and the reference run measured 0.67 s per iteration on an M3 Pro for the first 1,000 iterations, slower later because other jobs shared the GPU",
+    "The reference baseline was stopped at iteration 1,500 of the 5,000-iteration schedule (recomputed validation loss 1.4706); the full 5,000-iteration run and the four full-budget ablations were not run, so the handout gives no ablation numbers",
+    "A schedule that ends at --max_iters 1500 was not measured; the handout tells the learner to check their own baseline if they choose it",
+    "Durations of the two Broadcast talks: the pages show none; estimated from transcript length (about 9,500 and 7,800 words)",
+    "Broadcast paper review of Bahdanau et al. (PR-055) and the talk on the history of attention: no transcript or duration could be opened, so they were left out",
+    "No MLU course on Transformers or NLP exists in the current catalog (searched 2026-12-08); a wiki listing of an audio-only Transformers session could not be verified and was left out",
+    "CS231n A3 Q1 was not run end to end here (it needs Colab and the COCO download); its thresholds are copied from the notebook",
+    "CS224n W26 A3 tests were read but not run here",
+    "CS224n Winter 2026 lecture videos are for enrolled students only, so the Spring 2024 playlist (with 2023 recordings of lectures 8 and 9) is used; the content of lectures 7 and 9 is described from their titles and the course's suggested readings"
+  ]
+}

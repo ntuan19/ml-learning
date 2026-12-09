@@ -1,0 +1,460 @@
+{
+  "id": "w02",
+  "title": "Probability, statistics, maximum likelihood",
+  "phase": "Phase 1: Foundations",
+  "hours": {
+    "lectures": 9,
+    "reading_papers": 6,
+    "assignment_build": 15,
+    "exercises": 6,
+    "code_reading": 2,
+    "interview": 2,
+    "total": 40
+  },
+  "university": [
+    {
+      "course": "MIT 18.05 Introduction to Probability and Statistics",
+      "offering": "Spring 2022 (OCW, with the Open Learning Library problem checker)",
+      "assignment": "PS6 problems 1 and 3; PS7 problem 6; PS8 problem 3; PS10 problem 5",
+      "url": "https://ocw.mit.edu/courses/18-05-introduction-to-probability-and-statistics-spring-2022/pages/problem-sets/",
+      "test_cmd": "N/A: answers are checked in MIT's online problem checker, linked from the problem-sets page"
+    },
+    {
+      "course": "CS229",
+      "offering": "public main notes (Ng, Ma)",
+      "assignment": "Main notes sections 1.3, 2.1, 2.3, 2.4, 3.1-3.2, 4.1-4.2, 9.4",
+      "url": "https://cs229.stanford.edu/main_notes.pdf",
+      "test_cmd": "N/A: reading, no autograded assignment is public"
+    },
+    {
+      "course": "CS229",
+      "offering": "public review notes",
+      "assignment": "Review of Probability Theory: sections 1, 2.1-2.3, 2.6, 3.1-3.6",
+      "url": "https://cs229.stanford.edu/section/cs229-prob.pdf",
+      "test_cmd": "N/A: reading, no autograded assignment is public"
+    }
+  ],
+  "papers": [
+    {
+      "slug": "domingos-useful-things",
+      "title": "A Few Useful Things to Know About Machine Learning",
+      "url": "https://homes.cs.washington.edu/~pedrod/papers/cacm12.pdf",
+      "kind": "deep"
+    },
+    {
+      "slug": "efron-bootstrap",
+      "title": "Bootstrap Methods: Another Look at the Jackknife",
+      "url": "https://doi.org/10.1214/aos/1176344552",
+      "kind": "skim"
+    }
+  ],
+  "resources": [
+    {
+      "title": "Stanford CS229 Autumn 2018 lectures (playlist)",
+      "url": "https://www.youtube.com/playlist?list=PLoROMvodv4rMiGQp3WXShtMGgzqpfVfbU",
+      "kind": "video",
+      "cost": "free",
+      "internal": false
+    },
+    {
+      "title": "CS229 Autumn 2018 Lecture 3: Locally weighted and logistic regression",
+      "url": "https://www.youtube.com/watch?v=het9HFqo1TQ",
+      "kind": "video",
+      "cost": "free",
+      "internal": false
+    },
+    {
+      "title": "CS229 Autumn 2018 Lecture 4: Perceptron and generalized linear models",
+      "url": "https://www.youtube.com/watch?v=iZTeva0WSTQ",
+      "kind": "video",
+      "cost": "free",
+      "internal": false
+    },
+    {
+      "title": "CS229 Autumn 2018 Lecture 5: GDA and naive Bayes",
+      "url": "https://www.youtube.com/watch?v=nt63k3bfXS0",
+      "kind": "video",
+      "cost": "free",
+      "internal": false
+    },
+    {
+      "title": "CS229 Summer 2019 Lecture 3: Probability and statistics",
+      "url": "https://www.youtube.com/watch?v=Mi8wnYc1m04",
+      "kind": "video",
+      "cost": "free",
+      "internal": false
+    },
+    {
+      "title": "CS229 Spring 2026 Lecture 4: Exponential family, GLMs, classification (alternative)",
+      "url": "https://www.youtube.com/watch?v=8gVi4Rk21Eg",
+      "kind": "video",
+      "cost": "free",
+      "internal": false
+    },
+    {
+      "title": "CS229 Spring 2026 Lecture 5: Gaussian discriminant analysis (alternative)",
+      "url": "https://www.youtube.com/watch?v=zRdE8A4UZes",
+      "kind": "video",
+      "cost": "free",
+      "internal": false
+    },
+    {
+      "title": "3Blue1Brown: Bayes theorem, the geometry of changing beliefs",
+      "url": "https://www.youtube.com/watch?v=HZGCoVF3YvM",
+      "kind": "video",
+      "cost": "free",
+      "internal": false
+    },
+    {
+      "title": "3Blue1Brown: The medical test paradox, and redesigning Bayes' rule",
+      "url": "https://www.youtube.com/watch?v=lG4VkPoG3ko",
+      "kind": "video",
+      "cost": "free",
+      "internal": false
+    },
+    {
+      "title": "3Blue1Brown: Binomial distributions (Probabilities of probabilities, part 1)",
+      "url": "https://www.youtube.com/watch?v=8idr1WZ1A7Q",
+      "kind": "video",
+      "cost": "free",
+      "internal": false
+    },
+    {
+      "title": "3Blue1Brown: But what is the Central Limit Theorem?",
+      "url": "https://www.youtube.com/watch?v=zeJD6dqJ5lo",
+      "kind": "video",
+      "cost": "free",
+      "internal": false
+    },
+    {
+      "title": "3Blue1Brown: A pretty reason why Gaussian + Gaussian = Gaussian",
+      "url": "https://www.youtube.com/watch?v=d_qvLDhkg00",
+      "kind": "video",
+      "cost": "free",
+      "internal": false
+    },
+    {
+      "title": "CMU 36-705 Lecture 23 notes: Multiple testing (free alternative to the internal time-box)",
+      "url": "https://www.stat.cmu.edu/~siva/teaching/705/lec23.pdf",
+      "kind": "article",
+      "cost": "free",
+      "internal": false
+    },
+    {
+      "title": "CMU 36-705 Lecture 26 notes: Confidence intervals and the bootstrap (free alternative to the internal time-box)",
+      "url": "https://www.stat.cmu.edu/~siva/teaching/705/lec26.pdf",
+      "kind": "article",
+      "cost": "free",
+      "internal": false
+    },
+    {
+      "title": "MIT 18.05 Spring 2022 problem sets, solutions and checkers",
+      "url": "https://ocw.mit.edu/courses/18-05-introduction-to-probability-and-statistics-spring-2022/pages/problem-sets/",
+      "kind": "assignment",
+      "cost": "free",
+      "internal": false
+    },
+    {
+      "title": "CS229 main notes",
+      "url": "https://cs229.stanford.edu/main_notes.pdf",
+      "kind": "article",
+      "cost": "free",
+      "internal": false
+    },
+    {
+      "title": "CS229 Review of Probability Theory (Maleki, Do)",
+      "url": "https://cs229.stanford.edu/section/cs229-prob.pdf",
+      "kind": "article",
+      "cost": "free",
+      "internal": false
+    },
+    {
+      "title": "Mathematics for Machine Learning (Deisenroth, Faisal, Ong), sections 6.5, 6.6, 8.3",
+      "url": "https://mml-book.github.io/book/mml-book.pdf",
+      "kind": "book",
+      "cost": "free",
+      "internal": false
+    },
+    {
+      "title": "scikit-learn 1.9.1 sklearn/naive_bayes.py (code reading)",
+      "url": "https://github.com/scikit-learn/scikit-learn/blob/866c0f51e7560ef0303cbcc5f159df5382ea9e3f/sklearn/naive_bayes.py#L811-L937",
+      "kind": "repo",
+      "cost": "free",
+      "internal": false
+    },
+    {
+      "title": "Titanic dataset on OpenML (sklearn.datasets.fetch_openml('titanic', version=1))",
+      "url": "https://www.openml.org/d/40945",
+      "kind": "dataset",
+      "cost": "free",
+      "internal": false
+    },
+    {
+      "title": "Kaggle Titanic competition (stretch)",
+      "url": "https://www.kaggle.com/c/titanic",
+      "kind": "dataset",
+      "cost": "free",
+      "internal": false
+    },
+    {
+      "title": "CMU 36-705 Lecture 19 notes: Asymptotic normality of the MLE (stretch)",
+      "url": "https://www.stat.cmu.edu/~siva/teaching/705/lec19.pdf",
+      "kind": "article",
+      "cost": "free",
+      "internal": false
+    },
+    {
+      "title": "CMU 36-705 Lecture 27 notes: More on the bootstrap (stretch)",
+      "url": "https://www.stat.cmu.edu/~siva/teaching/705/lec27.pdf",
+      "kind": "article",
+      "cost": "free",
+      "internal": false
+    },
+    {
+      "title": "3Blue1Brown: Why pi is in the normal distribution (stretch)",
+      "url": "https://www.youtube.com/watch?v=cy8r7WSuT1I",
+      "kind": "video",
+      "cost": "free",
+      "internal": false
+    },
+    {
+      "title": "3Blue1Brown: Why probability of 0 does not mean impossible (stretch)",
+      "url": "https://www.youtube.com/watch?v=ZA4JkHKZM50",
+      "kind": "video",
+      "cost": "free",
+      "internal": false
+    },
+    {
+      "title": "Johari, Pekelis, Walsh: Always Valid Inference (stretch)",
+      "url": "https://arxiv.org/abs/1512.04922",
+      "kind": "article",
+      "cost": "free",
+      "internal": false
+    },
+    {
+      "title": "Guo et al.: On Calibration of Modern Neural Networks (stretch)",
+      "url": "https://arxiv.org/abs/1706.04599",
+      "kind": "article",
+      "cost": "free",
+      "internal": false
+    },
+    {
+      "title": "MLU Mathematical Fundamentals for Machine Learning (MATH): labs of lectures 3, 4 and 5",
+      "url": "https://portal.mlu.aws.dev/courses/technique-math/",
+      "kind": "internal-course",
+      "cost": "internal",
+      "internal": true
+    },
+    {
+      "title": "Broadcast: Statistics for BIEs - A/B Testing (stretch)",
+      "url": "https://broadcast.amazon.com/videos/283924",
+      "kind": "internal-talk",
+      "cost": "internal",
+      "internal": true
+    },
+    {
+      "title": "Broadcast: [Session-2] Weblab: Statistics, In-flight experiments, APT vocabulary (stretch)",
+      "url": "https://broadcast.amazon.com/videos/2143547",
+      "kind": "internal-talk",
+      "cost": "internal",
+      "internal": true
+    }
+  ],
+  "glossary": [
+    {
+      "term": "Likelihood",
+      "definition": "The probability (or density) of the observed data viewed as a function of the parameters, with the data held fixed.",
+      "analogy": "How well each suspect's story explains the evidence."
+    },
+    {
+      "term": "Maximum likelihood estimate (MLE)",
+      "definition": "The parameter value that maximizes the likelihood; equivalently, the one that minimizes the KL divergence from the data distribution to the model.",
+      "analogy": "The suspect whose story makes the evidence least surprising."
+    },
+    {
+      "term": "Score",
+      "definition": "The gradient of the log-likelihood of one observation with respect to the parameters; it has mean zero at the true parameter.",
+      "analogy": ""
+    },
+    {
+      "term": "Fisher information",
+      "definition": "The covariance of the score, equal to minus the expected Hessian of the log-likelihood; its inverse divided by n is the asymptotic covariance of the MLE.",
+      "analogy": "How steep the walls are around the bottom of the valley you are trying to locate."
+    },
+    {
+      "term": "Standard error",
+      "definition": "The standard deviation of an estimator across repeated samples; for an MLE, the square root of a diagonal entry of the inverse observed information.",
+      "analogy": ""
+    },
+    {
+      "term": "Wald interval",
+      "definition": "An estimate plus or minus z times its standard error, justified by the asymptotic normality of the MLE; it can fail badly near parameter boundaries.",
+      "analogy": ""
+    },
+    {
+      "term": "Prior and posterior",
+      "definition": "The distribution over parameters before seeing data, and the one after, related by Bayes' rule: posterior proportional to likelihood times prior.",
+      "analogy": "Imaginary observations added to the real ones before you count."
+    },
+    {
+      "term": "MAP estimate",
+      "definition": "The mode of the posterior: the parameter maximizing log-likelihood plus log-prior; ridge regression is MAP with a Gaussian prior.",
+      "analogy": ""
+    },
+    {
+      "term": "Conjugate prior",
+      "definition": "A prior whose posterior stays in the same family, so updating reduces to adding counts or precisions (Beta-Bernoulli, Dirichlet-multinomial, normal-normal).",
+      "analogy": ""
+    },
+    {
+      "term": "Laplace smoothing",
+      "definition": "Adding one pseudo-count to every category before normalizing; the MAP estimate under a Dirichlet(2, ..., 2) prior, so unseen categories get nonzero probability.",
+      "analogy": ""
+    },
+    {
+      "term": "Exponential family",
+      "definition": "Distributions of the form b(y) exp(eta T(y) - a(eta)), whose log-partition function a gives the mean and variance as its derivatives.",
+      "analogy": "A socket standard: any distribution with this plug works with the same training code."
+    },
+    {
+      "term": "Generalized linear model (GLM)",
+      "definition": "A model that sets an exponential family's natural parameter to w^T x; logistic, linear and softmax regression are GLMs, all with gradient X^T(prediction - target).",
+      "analogy": ""
+    },
+    {
+      "term": "Iteratively reweighted least squares (IRLS)",
+      "definition": "Newton's method for a GLM written as a sequence of weighted least-squares fits with weights p(1 - p) and a working response.",
+      "analogy": ""
+    },
+    {
+      "term": "Separation",
+      "definition": "When some hyperplane splits the classes perfectly, so the logistic likelihood keeps increasing as the weights grow and no finite MLE exists.",
+      "analogy": ""
+    },
+    {
+      "term": "Gaussian discriminant analysis (GDA)",
+      "definition": "A generative classifier with Gaussian classes sharing one covariance; its posterior is exactly a logistic function of x.",
+      "analogy": "Learning what each country looks like instead of memorizing the border."
+    },
+    {
+      "term": "Naive Bayes",
+      "definition": "A generative classifier that assumes features are independent given the class; with word counts it is a linear classifier trained by counting.",
+      "analogy": ""
+    },
+    {
+      "term": "Log-sum-exp",
+      "definition": "log of a sum of exponentials, computed as the max plus the log of the sum of shifted exponentials so that nothing overflows or underflows.",
+      "analogy": ""
+    },
+    {
+      "term": "p-value",
+      "definition": "The probability, assuming the null hypothesis, of a test statistic at least as extreme as the one observed; not the probability that the null is true.",
+      "analogy": "How hard the evidence is to explain if the defendant is innocent."
+    },
+    {
+      "term": "Statistical power",
+      "definition": "The probability that a test detects an effect of a given size; one minus the type II error rate.",
+      "analogy": ""
+    },
+    {
+      "term": "Welch's t-test",
+      "definition": "A two-sample test of equal means that does not assume equal variances, with Welch-Satterthwaite degrees of freedom.",
+      "analogy": ""
+    },
+    {
+      "term": "Family-wise error rate (FWER)",
+      "definition": "The probability of at least one false positive among many tests; Bonferroni controls it by testing each at alpha/m.",
+      "analogy": "Buy enough lottery tickets and someone wins."
+    },
+    {
+      "term": "False discovery rate (FDR)",
+      "definition": "The expected fraction of false positives among the rejected hypotheses; the Benjamini-Hochberg step-up procedure controls it.",
+      "analogy": ""
+    },
+    {
+      "term": "Peeking",
+      "definition": "Checking a test repeatedly and stopping at the first significant result, which inflates the false-positive rate far above alpha.",
+      "analogy": "Opening the oven every minute and declaring the cake done the first time it looks brown."
+    },
+    {
+      "term": "Pocock boundary",
+      "definition": "One constant z threshold used at every interim look, chosen so that the chance of ever crossing it under the null is alpha.",
+      "analogy": ""
+    },
+    {
+      "term": "Bootstrap",
+      "definition": "Estimating the sampling distribution of a statistic by recomputing it on samples drawn with replacement from the data.",
+      "analogy": "Studying your catch by redrawing fish from your own bucket when you can't go back to the lake."
+    },
+    {
+      "term": "BCa interval",
+      "definition": "A bootstrap interval whose quantile levels are adjusted for median bias (z0) and skewness (the jackknife acceleration a).",
+      "analogy": ""
+    },
+    {
+      "term": "Calibration",
+      "definition": "Agreement between predicted probabilities and observed frequencies: of all cases predicted at 70%, about 70% are positive.",
+      "analogy": "A forecaster whose 70% days rain 70% of the time."
+    },
+    {
+      "term": "Expected calibration error (ECE)",
+      "definition": "The average gap between mean prediction and observed rate across probability bins, weighted by the share of predictions in each bin.",
+      "analogy": ""
+    },
+    {
+      "term": "Brier score",
+      "definition": "The mean squared difference between predicted probabilities and 0/1 outcomes; a proper scoring rule.",
+      "analogy": ""
+    },
+    {
+      "term": "Coverage",
+      "definition": "The probability that an interval procedure contains the true parameter; a 95% interval should cover 95% of the time.",
+      "analogy": ""
+    }
+  ],
+  "interview": [
+    {
+      "kind": "coding",
+      "title": "Logistic regression by Newton's method with standard errors, from blank functions",
+      "minutes": 25,
+      "cmd": "pytest weeks/w02 -k \"newton or logistic_nll\""
+    },
+    {
+      "kind": "coding",
+      "title": "Benjamini-Hochberg with adjusted p-values from a blank function",
+      "minutes": 15,
+      "cmd": "pytest weeks/w02 -k bh_"
+    }
+  ],
+  "exam_topics": [
+    "Derive the Bernoulli and Gaussian MLEs and explain why the Gaussian variance MLE divides by n",
+    "Derive the Gamma profile score and Newton's method for the shape",
+    "Define Fisher information and derive Wald intervals; explain why SEs need the diagonal of the inverse Hessian",
+    "Derive the Beta-Bernoulli and Dirichlet posteriors, MAP and posterior mean; show ridge is MAP with a Gaussian prior",
+    "Write the Bernoulli as an exponential family and derive the GLM gradient",
+    "Derive the logistic NLL, gradient and Hessian, and show Newton's method is IRLS",
+    "Explain separation and why no logistic MLE exists",
+    "Derive the logistic posterior of GDA with a shared covariance",
+    "Explain multinomial naive Bayes, Laplace smoothing and log-space normalization",
+    "Derive the two-proportion sample-size formula",
+    "Explain peeking and the Pocock boundary, with Z_k = S_k / sqrt(k)",
+    "Explain FWER, FDR, Bonferroni and Benjamini-Hochberg",
+    "Explain the bootstrap, percentile and BCa intervals",
+    "Define calibration, ECE and the Brier score, and compare Wald, Wilson and Jeffreys binomial intervals",
+    "Find a silent bug from its symptom: peeking boundary and standard errors"
+  ],
+  "gpu_cost_usd": 0,
+  "unverified": [
+    "Per-lecture lengths of MLU MATH: the portal states about 20 hours in total and lists no modules, so the 1.5 h is a time-box; the lab list comes from the course's lab notebook file names",
+    "The two Broadcast talks show no duration; about 1 h each is estimated from transcript word counts, so they are listed only as stretch",
+    "CS229 Spring 2026 Lectures 4 and 5: titles and lengths verified, but the videos have no chapters or captions, so their contents were not checked; the chapter-verified Autumn 2018 lectures are starred instead",
+    "CS229 problem sets are distributed to enrolled students through Ed and could not be opened; MIT 18.05 problem sets with the public checker are used instead",
+    "The MIT 18.05 problem-checker pages on the Open Learning Library were not opened one by one; their links come from the OCW problem-sets page",
+    "No internal reading-group recording of Domingos 2012 was found (searched 2026-12-08); Broadcast has a Domingos book talk whose length could not be confirmed, so it is not listed",
+    "Project Euclid blocks automated access, so the Annals of Statistics version of Efron 1979 was not opened; the skim card cites the section numbers of the 1977 Stanford technical report No. 32",
+    "Domingos gives no hypothesis-space size for his half-a-million-examples claim; the paper guide's reconstruction is ours",
+    "3Blue1Brown video lengths come from YouTube search results rather than a playlist page",
+    "The Stanford Digital Repository page of the Efron technical report (purl.stanford.edu/rt125xb5465) returns 200 in a browser and in curl, but fails Python's certificate verification, so it is given as plain text rather than a checked link",
+    "In-lecture start times quoted for CS229 Autumn 2018 Lectures 3 and 4 (21:00, 46:00, 65:00; 14:00, 35:00, 68:00) come from the author's chapter check; the 2026-12-08 review confirmed the video IDs, titles and lengths but could not reopen the chapter lists"
+  ]
+}

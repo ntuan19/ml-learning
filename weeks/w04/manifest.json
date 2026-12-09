@@ -1,0 +1,340 @@
+{
+  "id": "w04",
+  "title": "Backprop from scratch",
+  "phase": "Phase 1: Foundations",
+  "hours": {
+    "lectures": 6,
+    "reading_papers": 4,
+    "assignment_build": 22,
+    "exercises": 4,
+    "code_reading": 2,
+    "interview": 2,
+    "total": 40
+  },
+  "university": [
+    {
+      "course": "CS231n",
+      "offering": "Spring 2026",
+      "assignment": "Assignment 1, all five questions: kNN, softmax, two-layer net, image features, fully connected nets with SGD+momentum, RMSProp and Adam",
+      "url": "https://cs231n.github.io/assignments2026/assignment1/",
+      "test_cmd": "N/A: no pytest suite; run each notebook (knn, softmax, two_layer_net, features, FullyConnectedNets) top to bottom and pass its gradient checks and accuracy thresholds"
+    }
+  ],
+  "papers": [
+    {
+      "slug": "glorot-init",
+      "title": "Understanding the difficulty of training deep feedforward neural networks",
+      "url": "https://proceedings.mlr.press/v9/glorot10a.html",
+      "kind": "deep"
+    },
+    {
+      "slug": "he-init",
+      "title": "Delving Deep into Rectifiers: Surpassing Human-Level Performance on ImageNet Classification",
+      "url": "https://arxiv.org/abs/1502.01852",
+      "kind": "deep"
+    },
+    {
+      "slug": "rumelhart-backprop",
+      "title": "Learning representations by back-propagating errors",
+      "url": "https://www.nature.com/articles/323533a0",
+      "kind": "skim"
+    }
+  ],
+  "resources": [
+    {
+      "title": "Karpathy, The spelled-out intro to neural networks and backpropagation: building micrograd",
+      "url": "https://www.youtube.com/watch?v=VMj-3S1tku0",
+      "kind": "video",
+      "cost": "free",
+      "internal": false
+    },
+    {
+      "title": "Karpathy, Neural Networks: Zero to Hero",
+      "url": "https://karpathy.ai/zero-to-hero.html",
+      "kind": "course",
+      "cost": "free",
+      "internal": false
+    },
+    {
+      "title": "karpathy/micrograd",
+      "url": "https://github.com/karpathy/micrograd",
+      "kind": "repo",
+      "cost": "free",
+      "internal": false
+    },
+    {
+      "title": "Karpathy, microgpt (gist)",
+      "url": "https://gist.github.com/karpathy/8627fe009c40f57531cb18360106ce95",
+      "kind": "repo",
+      "cost": "free",
+      "internal": false
+    },
+    {
+      "title": "Stanford CS231n Spring 2025 lectures (playlist)",
+      "url": "https://www.youtube.com/playlist?list=PLoROMvodv4rOmsNzYBMe0gJY2XS8AQg16",
+      "kind": "video",
+      "cost": "free",
+      "internal": false
+    },
+    {
+      "title": "CS231n Spring 2025 Lecture 4: Neural Networks and Backpropagation",
+      "url": "https://www.youtube.com/watch?v=25zD5qJHYsk",
+      "kind": "video",
+      "cost": "free",
+      "internal": false
+    },
+    {
+      "title": "CS231n Spring 2025 Lecture 3: Regularization and Optimization",
+      "url": "https://www.youtube.com/watch?v=dyNGd06MWn4",
+      "kind": "video",
+      "cost": "free",
+      "internal": false
+    },
+    {
+      "title": "Karpathy, makemore Part 1, from 1:02:57 (the neural network approach)",
+      "url": "https://www.youtube.com/watch?v=PaCmpygFfXo&t=3777s",
+      "kind": "video",
+      "cost": "free",
+      "internal": false
+    },
+    {
+      "title": "CS231n Assignment 1 (Spring 2026) starter code",
+      "url": "https://cs231n.github.io/assignments/2026/assignment1.zip",
+      "kind": "assignment",
+      "cost": "free",
+      "internal": false
+    },
+    {
+      "title": "Understanding Deep Learning (Prince), v5.0.3, chapter 7 sections 7.1-7.5",
+      "url": "https://github.com/udlbook/udlbook/releases/download/v5.0.3/UnderstandingDeepLearning_02_09_26_C.pdf",
+      "kind": "book",
+      "cost": "free",
+      "internal": false
+    },
+    {
+      "title": "CS231n notes: Backpropagation, Intuitions",
+      "url": "https://cs231n.github.io/optimization-2/",
+      "kind": "article",
+      "cost": "free",
+      "internal": false
+    },
+    {
+      "title": "CS231n notes: Neural Networks Part 3 (gradient checks)",
+      "url": "https://cs231n.github.io/neural-networks-3/",
+      "kind": "article",
+      "cost": "free",
+      "internal": false
+    },
+    {
+      "title": "CS231n handout: Derivatives, backpropagation, and vectorization",
+      "url": "https://cs231n.stanford.edu/handouts/derivatives.pdf",
+      "kind": "article",
+      "cost": "free",
+      "internal": false
+    },
+    {
+      "title": "CS231n handout: Backpropagation for a linear layer",
+      "url": "https://cs231n.stanford.edu/handouts/linear-backprop.pdf",
+      "kind": "article",
+      "cost": "free",
+      "internal": false
+    },
+    {
+      "title": "Rumelhart, Hinton and Williams 1986 (free scan)",
+      "url": "https://www.cs.toronto.edu/~hinton/absps/naturebp.pdf",
+      "kind": "article",
+      "cost": "free",
+      "internal": false
+    },
+    {
+      "title": "PyTorch v2.15.0 torch/nn/init.py (code reading)",
+      "url": "https://github.com/pytorch/pytorch/blob/31a77fc9c0a7c6fff15a1ff58c743f53b1a9d457/torch/nn/init.py#L173-L245",
+      "kind": "repo",
+      "cost": "free",
+      "internal": false
+    },
+    {
+      "title": "PyTorch v2.15.0 torch/nn/modules/linear.py reset_parameters (code reading)",
+      "url": "https://github.com/pytorch/pytorch/blob/31a77fc9c0a7c6fff15a1ff58c743f53b1a9d457/torch/nn/modules/linear.py#L117-L128",
+      "kind": "repo",
+      "cost": "free",
+      "internal": false
+    },
+    {
+      "title": "MNIST (PyTorch team's S3 mirror, MD5-checked by the build)",
+      "url": "https://ossci-datasets.s3.amazonaws.com/mnist/t10k-labels-idx1-ubyte.gz",
+      "kind": "dataset",
+      "cost": "free",
+      "internal": false
+    },
+    {
+      "title": "UDL chapter 7 notebooks",
+      "url": "https://github.com/udlbook/udlbook/tree/main/Notebooks/Chap07",
+      "kind": "repo",
+      "cost": "free",
+      "internal": false
+    },
+    {
+      "title": "MLU-Explain: Neural Networks",
+      "url": "https://mlu-explain.github.io/neural-networks/",
+      "kind": "article",
+      "cost": "free",
+      "internal": false
+    },
+    {
+      "title": "CS231n notes: Linear classification (refresher for Lecture 2)",
+      "url": "https://cs231n.github.io/linear-classify/",
+      "kind": "article",
+      "cost": "free",
+      "internal": false
+    },
+    {
+      "title": "CS231n Spring 2025 Lecture 1: Introduction (stretch)",
+      "url": "https://www.youtube.com/watch?v=2fq9wYslV0A",
+      "kind": "video",
+      "cost": "free",
+      "internal": false
+    },
+    {
+      "title": "CS231n Spring 2025 Lecture 2: Image Classification with Linear Classifiers (stretch)",
+      "url": "https://www.youtube.com/watch?v=pdqofxJeBN8",
+      "kind": "video",
+      "cost": "free",
+      "internal": false
+    },
+    {
+      "title": "3Blue1Brown, Neural networks, chapters 1-4 (stretch)",
+      "url": "https://www.youtube.com/playlist?list=PLZHQObOWTQDNU6R1_67000Dx_ZCJB-3pi",
+      "kind": "video",
+      "cost": "free",
+      "internal": false
+    },
+    {
+      "title": "Baydin et al., Automatic differentiation in machine learning: a survey (stretch)",
+      "url": "https://arxiv.org/abs/1502.05767",
+      "kind": "article",
+      "cost": "free",
+      "internal": false
+    },
+    {
+      "title": "Broadcast: Artificial Neural Networks (introductory lecture)",
+      "url": "https://broadcast.amazon.com/videos/682948",
+      "kind": "internal-talk",
+      "cost": "internal",
+      "internal": true
+    }
+  ],
+  "glossary": [
+    {
+      "term": "Computation graph",
+      "definition": "A directed acyclic graph recording every primitive operation of a forward pass, with each node's inputs as its parents.",
+      "analogy": "A recipe written down step by step, so you can trace any mistake back to the step that caused it."
+    },
+    {
+      "term": "Adjoint",
+      "definition": "The derivative of the final scalar loss with respect to an intermediate value, stored in the shape of that value (what .grad holds).",
+      "analogy": "How much of the bill each item on the receipt is responsible for."
+    },
+    {
+      "term": "Reverse-mode automatic differentiation",
+      "definition": "Computing every input's gradient in one backward sweep over the recorded graph, by chaining vector-Jacobian products from the output back.",
+      "analogy": "Walking the receipt once from the total instead of repricing each item."
+    },
+    {
+      "term": "Forward-mode automatic differentiation",
+      "definition": "Carrying a derivative along with each value during the forward pass; one pass gives the derivative along one input direction (a Jacobian-vector product).",
+      "analogy": ""
+    },
+    {
+      "term": "Topological order",
+      "definition": "An ordering of a graph's nodes in which every node comes after all of its parents; reversed, it lets backprop finish each node's gradient before using it.",
+      "analogy": "Getting dressed: socks before shoes."
+    },
+    {
+      "term": "Gradient accumulation",
+      "definition": "Adding, not overwriting, each contribution to a gradient, both for a value used several times in one graph and for leaves across several backward calls.",
+      "analogy": ""
+    },
+    {
+      "term": "Unbroadcast",
+      "definition": "Summing a gradient over the axes that broadcasting added or stretched, so it has the shape of the original input.",
+      "analogy": "A value copied to every row collects the bill from every row."
+    },
+    {
+      "term": "Scatter-add",
+      "definition": "Adding each row of a gradient into the table row its index points to, summing over repeated indices; the backward pass of an embedding lookup.",
+      "analogy": ""
+    },
+    {
+      "term": "Label smoothing",
+      "definition": "Training against the target distribution (1 - eps) one-hot + eps / C instead of the one-hot vector, which keeps the logits finite.",
+      "analogy": "Telling a student the answer is almost certainly B, so they never become absolutely certain."
+    },
+    {
+      "term": "Fan-in and fan-out",
+      "definition": "The number of inputs each output unit of a layer sums over, and the number of outputs each input feeds; for a conv they include the kernel area.",
+      "analogy": ""
+    },
+    {
+      "term": "Glorot (Xavier) initialization",
+      "definition": "Weights with variance 2 / (fan_in + fan_out), which keeps forward and backward variance roughly constant for tanh-like layers near zero.",
+      "analogy": ""
+    },
+    {
+      "term": "He (Kaiming) initialization",
+      "definition": "Weights with variance 2 / fan_in (or 2 / fan_out), which makes up for ReLU passing on only half of the second moment.",
+      "analogy": "Each pump in a leaky pipeline pushing twice as hard to make up for losing half its flow."
+    },
+    {
+      "term": "Gain",
+      "definition": "The factor PyTorch multiplies 1 / sqrt(fan) by for a given nonlinearity: sqrt(2) for ReLU, 5/3 for tanh, 1 for linear.",
+      "analogy": ""
+    },
+    {
+      "term": "Activation checkpointing",
+      "definition": "Keeping only some layers' activations during the forward pass and recomputing the rest during backward, trading about one extra forward pass for O(sqrt(L)) activation memory.",
+      "analogy": "Dropping a breadcrumb every few steps and re-walking each stretch on the way back."
+    },
+    {
+      "term": "Gradient check",
+      "definition": "Comparing an analytic gradient with central differences (f(x + h) - f(x - h)) / 2h in float64, using the relative error.",
+      "analogy": ""
+    }
+  ],
+  "interview": [
+    {
+      "kind": "coding",
+      "title": "Scalar autograd engine (Value) from a blank class",
+      "minutes": 30,
+      "cmd": "pytest weeks/w04 -k value"
+    },
+    {
+      "kind": "coding",
+      "title": "Cross-entropy with ignore_index and label smoothing, forward and backward",
+      "minutes": 15,
+      "cmd": "pytest weeks/w04 -k cross_entropy"
+    }
+  ],
+  "exam_topics": [
+    "Run reverse-mode differentiation by hand on a graph with a reused node and explain the sum in the chain rule",
+    "Explain why backprop needs a reverse topological order and implement it without recursion",
+    "Compare the cost of forward-mode and reverse-mode differentiation for a scalar loss",
+    "Derive the softmax vector-Jacobian product without forming the Jacobian",
+    "Derive the cross-entropy gradient p - q with label smoothing and ignore_index",
+    "Derive the backward passes of broadcasting, matmul and an embedding lookup",
+    "Write the matrix-form backward pass of an MLP and count its FLOPs (about 6 per parameter per example)",
+    "Derive Glorot's 2 / (n_in + n_out) and He's 2 / n from the variance of one layer",
+    "Predict the per-layer variance factor of any initialization under ReLU, including PyTorch's nn.Linear default",
+    "Derive the sqrt(L) activation-checkpointing rule and its compute cost",
+    "Gradient-check a layer correctly: central differences, float64, relative error, kinks"
+  ],
+  "gpu_cost_usd": 0,
+  "unverified": [
+    "Broadcast 'Artificial Neural Networks' (videos/682948): the page shows no duration; about 2 h is an estimate from its transcript length, so the README offers only a 1 h time-box",
+    "No internal reading-group recording of Glorot and Bengio 2010 was found (searched 2026-12-08)",
+    "The MLU catalog has no deep-learning-fundamentals course beyond the Week 1 MATH material (searched 2026-12-08)",
+    "CS231n Spring 2026 lecture videos are on Canvas for enrolled students only; the README uses the public Spring 2025 recordings",
+    "CS231n A1 submission (Gradescope) is for enrolled students only; the notebooks' own checks are the gate",
+    "The He et al. paper-review recording on Broadcast has no transcript or length, so the He guide no longer mentions it (checked 2026-12-08)"
+  ]
+}

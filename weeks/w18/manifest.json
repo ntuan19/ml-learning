@@ -1,0 +1,83 @@
+{
+  "id": "w18",
+  "title": "Diffusion and flow matching",
+  "phase": "Phase 5: Beyond text",
+  "hours": {"lectures": 9, "reading_papers": 6, "assignment_build": 15, "exercises": 6, "code_reading": 2, "interview": 2, "total": 40},
+  "university": [
+    {"course": "MIT 6.S184 Generative AI with Stochastic Differential Equations", "offering": "IAP 2026", "assignment": "Lab 1 Simulating ODEs and SDEs; Lab 2 Flow Matching and Score Matching; Lab 3 Parts 2-3 classifier-free guidance and a Diffusion Transformer on MNIST (Parts 4-5 VAE and latent diffusion are stretch)", "url": "https://github.com/eje24/iap-diffusion-labs/tree/0a9f2e35fae086510d9d507f024abdcf4511ec74", "test_cmd": "N/A: Jupyter notebooks with no grading asserts; each lab must run top to bottom and produce the plots it asks for"},
+    {"course": "CS231n", "offering": "Spring 2026", "assignment": "A3 Q3 Denoising Diffusion Probabilistic Models (DDPM.ipynb: q_sample, noise/start conversions, U-Net, p_losses, p_sample, classifier-free guidance)", "url": "https://cs231n.github.io/assignments2026/assignment3/", "test_cmd": "N/A: Colab notebook DDPM.ipynb; every rel_error check under its stated threshold"}
+  ],
+  "papers": [
+    {"slug": "ddpm", "title": "Denoising Diffusion Probabilistic Models", "url": "https://arxiv.org/abs/2006.11239", "kind": "deep"},
+    {"slug": "flow-matching", "title": "Flow Matching for Generative Modeling", "url": "https://arxiv.org/abs/2210.02747", "kind": "deep"},
+    {"slug": "dit", "title": "Scalable Diffusion Models with Transformers", "url": "https://arxiv.org/abs/2212.09748", "kind": "skim"},
+    {"slug": "latent-diffusion", "title": "High-Resolution Image Synthesis with Latent Diffusion Models", "url": "https://arxiv.org/abs/2112.10752", "kind": "skim"}
+  ],
+  "resources": [
+    {"title": "MIT 6.S184 IAP 2026 lecture playlist", "url": "https://www.youtube.com/playlist?list=PL57nT7tSGAAXwjhDYcxEycx5W7YoSrZyt", "kind": "video", "cost": "free", "internal": false},
+    {"title": "MIT 6.S184 Lecture 1: Flow and Diffusion Models", "url": "https://www.youtube.com/watch?v=9eJQQVrUUoI", "kind": "video", "cost": "free", "internal": false},
+    {"title": "MIT 6.S184 Lecture 2: Flow Matching", "url": "https://www.youtube.com/watch?v=PNkMKWW8Khw", "kind": "video", "cost": "free", "internal": false},
+    {"title": "MIT 6.S184 Lecture 3A: Score Functions", "url": "https://www.youtube.com/watch?v=ngC3QnYSVNM", "kind": "video", "cost": "free", "internal": false},
+    {"title": "MIT 6.S184 Lecture 3B: Classifier-free Guidance", "url": "https://www.youtube.com/watch?v=8oWZ1bHwyRI", "kind": "video", "cost": "free", "internal": false},
+    {"title": "MIT 6.S184 Lecture 4: Latent Spaces, Neural networks", "url": "https://www.youtube.com/watch?v=g0MB1CCBmsI", "kind": "video", "cost": "free", "internal": false},
+    {"title": "MIT 6.S184 Lecture 5: Discrete Diffusion Models (free alternative to the internal time-box)", "url": "https://www.youtube.com/watch?v=d0kmyEJN2hI", "kind": "video", "cost": "free", "internal": false},
+    {"title": "CS231n Spring 2025 Lecture 14: Generative Models 2", "url": "https://www.youtube.com/watch?v=Edr4uZFh4EE", "kind": "video", "cost": "free", "internal": false},
+    {"title": "CS231n Spring 2025 Lecture 13: Generative Models 1 (stretch)", "url": "https://www.youtube.com/watch?v=zbHXQRUNlH0", "kind": "video", "cost": "free", "internal": false},
+    {"title": "MIT 6.S184 IAP 2026 course page", "url": "https://diffusion.csail.mit.edu/2026/index.html", "kind": "course", "cost": "free", "internal": false},
+    {"title": "An Introduction to Flow Matching and Diffusion Models (MIT 6.S184 lecture notes, Holderrieth and Erives)", "url": "https://diffusion.csail.mit.edu/2026/docs/lecture_notes.pdf", "kind": "book", "cost": "free", "internal": false},
+    {"title": "MIT 6.S184 labs (iap-diffusion-labs, branch 2026, pinned)", "url": "https://github.com/eje24/iap-diffusion-labs/tree/0a9f2e35fae086510d9d507f024abdcf4511ec74", "kind": "assignment", "cost": "free", "internal": false},
+    {"title": "CS231n Spring 2026 Assignment 3", "url": "https://cs231n.github.io/assignments2026/assignment3/", "kind": "assignment", "cost": "free", "internal": false},
+    {"title": "TorchCFM (conditional-flow-matching) CIFAR-10 example, pinned", "url": "https://github.com/atong01/conditional-flow-matching/tree/df912a8417e345a1aa2a141644963919e37c9a3a/examples/images/cifar10", "kind": "repo", "cost": "free", "internal": false},
+    {"title": "Improving and generalizing flow-based generative models with minibatch optimal transport (Tong et al., source of the build target)", "url": "https://arxiv.org/abs/2302.00482", "kind": "article", "cost": "free", "internal": false},
+    {"title": "clean-fid, pinned", "url": "https://github.com/GaParmar/clean-fid/tree/e88c4d6269a4bbf04c04deeb578475b57719acee", "kind": "tool", "cost": "free", "internal": false},
+    {"title": "diffusers scheduling_flow_match_euler_discrete.py at v0.43.0 (code reading)", "url": "https://github.com/huggingface/diffusers/blob/423ab90580b2847998591669b8326f47b6d14d8b/src/diffusers/schedulers/scheduling_flow_match_euler_discrete.py", "kind": "repo", "cost": "free", "internal": false},
+    {"title": "CIFAR-10 dataset", "url": "https://www.cs.toronto.edu/~kriz/cifar.html", "kind": "dataset", "cost": "free", "internal": false},
+    {"title": "British Science Time: Scalable Diffusion Models with Transformers (recording)", "url": "https://broadcast.amazon.com/videos/1157425", "kind": "internal-talk", "cost": "internal", "internal": true},
+    {"title": "AIM123: Diffusion Transformers on Trainium and Inferentia (recording)", "url": "https://broadcast.amazon.com/videos/1519787", "kind": "internal-talk", "cost": "internal", "internal": true},
+    {"title": "PoA Talk: Generative AI Using Diffusion Models (recording, stretch)", "url": "https://broadcast.amazon.com/videos/824040", "kind": "internal-talk", "cost": "internal", "internal": true},
+    {"title": "Weekly Research Reading Group: RL for diffusion and flow models (recording, stretch)", "url": "https://broadcast.amazon.com/videos/1864245", "kind": "internal-talk", "cost": "internal", "internal": true},
+    {"title": "Amazon Nova Canvas and Reel 101 Workshop (recording, stretch)", "url": "https://broadcast.amazon.com/videos/1461468", "kind": "internal-talk", "cost": "internal", "internal": true},
+    {"title": "Image and Video Generation with Large Language Model for Amazon AGI (recording, stretch)", "url": "https://broadcast.amazon.com/videos/1321979", "kind": "internal-talk", "cost": "internal", "internal": true}
+  ],
+  "glossary": [
+    {"term": "Diffusion model", "definition": "A generative model trained to undo a gradual noising process, so that it can turn pure noise into data step by step.", "analogy": "Learning to restore photos by practicing on photos faded by known amounts."},
+    {"term": "Forward process", "definition": "The fixed procedure that adds Gaussian noise to data over many steps; in DDPM any step can be sampled in closed form from the clean image.", "analogy": "A photo left in the sun, fading on a known schedule."},
+    {"term": "Noise schedule", "definition": "The sequence of noise variances (beta_t) that sets how fast the forward process destroys the signal.", "analogy": "The dimmer curve that decides how quickly the lights go down."},
+    {"term": "Score", "definition": "The gradient of the log density, which points toward where data are more likely; a noise predictor estimates it up to a scale.", "analogy": "A compass that always points uphill on a map of how likely each image is."},
+    {"term": "Flow matching", "definition": "Training a velocity field that carries noise to data by regressing it on simple per-example velocities, with no simulation during training.", "analogy": "Fitting a city traffic map from individual commuters' straight-line trips."},
+    {"term": "Conditional flow matching (CFM)", "definition": "The practical flow-matching loss that regresses on the velocity of a path toward one data point; it has the same gradient as the intractable marginal loss.", "analogy": "Averaging many noisy answers gives the right answer, so you can train on the noisy ones."},
+    {"term": "Rectified flow", "definition": "Flow matching with straight-line paths between noise and data (sigma_min = 0), the form used by most 2026 image and video models.", "analogy": "Every grain of sand walks in a straight line to its place in the statue."},
+    {"term": "Probability path", "definition": "A family of distributions p_t that moves from the noise distribution at t = 0 to the data distribution at t = 1.", "analogy": "A time-lapse of a crowd re-forming from a scattered mob into a parade."},
+    {"term": "NFE (number of function evaluations)", "definition": "How many times the sampler calls the network per generated sample; the main cost of diffusion and flow sampling.", "analogy": "How many times you stop to ask for directions on a trip."},
+    {"term": "Classifier-free guidance", "definition": "Sampling with the conditional prediction pushed away from the unconditional one by a factor w, trading diversity for fidelity to the prompt.", "analogy": "Turning up the contrast between 'a dog' and 'any picture'."},
+    {"term": "FID (Frechet Inception Distance)", "definition": "The Frechet distance between Gaussians fitted to Inception features of real and generated images; lower is better, and it depends on sample count and reference set.", "analogy": "Comparing two crowds by their average and spread rather than person by person."},
+    {"term": "Latent diffusion", "definition": "Running the diffusion or flow model in the compressed latent space of a pretrained autoencoder instead of on pixels.", "analogy": "Planning a painting as a sketch first and letting an assistant fill in the brushwork."}
+  ],
+  "interview": [
+    {"kind": "coding", "title": "The exact marginal velocity of a dataset, stable near t = 1, from a blank function", "minutes": 25, "cmd": "pytest weeks/w18 -k marginal_velocity"},
+    {"kind": "coding", "title": "The DDPM posterior q(x_{t-1} | x_t, x_0) from a blank function, then derive its variance out loud", "minutes": 20, "cmd": "pytest weeks/w18 -k q_posterior"},
+    {"kind": "system-design", "title": "A product-image generation service: 1M images a day, p95 under 5 s, brand-safe", "minutes": 45, "cmd": "N/A: model answer outline in weeks/w18/notes.md"}
+  ],
+  "exam_topics": [
+    "Derive q(x_t | x_0) and the posterior q(x_{t-1} | x_t, x_0) for DDPM",
+    "Show how the variational bound reduces to the simplified noise-prediction loss",
+    "Prove that the conditional flow-matching loss has the same gradient as the flow-matching loss",
+    "Convert between noise, clean-data, velocity and score predictions for a Gaussian path",
+    "Derive the SDE extension trick from the Fokker-Planck equation",
+    "Explain why one Euler step from noise returns the data mean, and how NFE trades against quality",
+    "Compute the Frechet distance stably and explain the sample-size and reference-set biases of FID",
+    "Explain timestep shifting and logit-normal time sampling in rectified-flow transformers"
+  ],
+  "gpu_cost_usd": 0,
+  "unverified": [
+    "The build target (FID-50k <= 4.8) is cited, not calibrated: Tong et al. 2023 Table 5 report 4.461 for I-CFM with Euler 100, and the course machine (about 83 GFLOPS on two CPU threads) would need over a week for 50,000 x 100 network evaluations. The 0.34 margin is a judgment call based on the paper's own figure-versus-table spread (about 0.1) and clean-fid's reported run-to-run spread",
+    "That the released TorchCFM checkpoint cfm_cifar10_weights_step_400000.pt reproduces 4.461 was not checked; the repo README says the weights are released for reproducing the paper's results",
+    "evaluate.py's clean-fid feature path (Inception download, reference statistics, GPU) was not run locally; its validation, PASS/FAIL logic and Frechet distance were tested on dummy files with a stubbed FID function, and the starter's reproduce command was smoke-tested on CPU with a stand-in network instead of the real checkpoint",
+    "GPU times are estimates from FLOP counts (about 12 GFLOP per forward pass for the TorchCFM U-Net, from a count on a U-Net of the same shape; 62 PFLOP for Part A; about 33 PFLOP for Part B's 30,000 steps) with assumed utilizations; none were measured on a T4",
+    "The effect of the --fp16 sampling option on FID was not measured",
+    "torch.load(..., weights_only=True) on the TorchCFM checkpoint was not tried; PyTorch 2.6 and later use weights_only=True by default, which TorchCFM's own compute_fid.py relies on in a current environment",
+    "Broadcast pages show no running times; the talk lengths (about 40, 50, 50, 55, 30 and 13 minutes) are estimated from transcript length",
+    "MLU's course catalog was searched on 2026-12-08 and lists no diffusion or flow-matching course; retired MLU courses were not checked",
+    "Lecture content descriptions for MIT 6.S184 Lectures 1-5 and CS231n Lectures 13-14 are based on their titles, the course schedule and the MIT lecture notes, not on watching the full recordings"
+  ]
+}

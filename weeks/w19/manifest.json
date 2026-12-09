@@ -1,0 +1,84 @@
+{
+  "id": "w19",
+  "title": "ViT, CLIP and vision-language models",
+  "phase": "Phase 5: Beyond text",
+  "hours": {"lectures": 9, "reading_papers": 6, "assignment_build": 15, "exercises": 6, "code_reading": 2, "interview": 2, "total": 40},
+  "university": [
+    {"course": "CS231n", "offering": "Spring 2026", "assignment": "A3 Q2 Self-Supervised Learning for Image Classification (Self_Supervised_Learning.ipynb: SimCLR augmentation and CIFAR10Pair, contrastive loss naive and vectorized, train loop, linear probe with and without pretraining)", "url": "https://cs231n.github.io/assignments2026/assignment3/", "test_cmd": "N/A: Colab notebook; every 'Maximum error' check under 1e-07, test_sim_matrix passes, pretrained best top-1 accuracy at least 70% and above the baseline"},
+    {"course": "CS231n", "offering": "Spring 2026", "assignment": "A3 Q4 CLIP and Dino (CLIP_DINO.ipynb: get_similarity_no_loop, clip_zero_shot_classifier, CLIPImageRetriever, DINO attention maps, DINOSegmentation)", "url": "https://cs231n.github.io/assignments2026/assignment3/", "test_cmd": "N/A: Colab notebook; similarity relative error under 1e-5, expected zero-shot and retrieval outputs, DINO segmentation mean IoU above 0.45 (first frame), 0.50 (last frame) and 0.55 (all frames)"}
+  ],
+  "papers": [
+    {"slug": "vit", "title": "An Image is Worth 16x16 Words: Transformers for Image Recognition at Scale", "url": "https://arxiv.org/abs/2010.11929", "kind": "deep"},
+    {"slug": "clip", "title": "Learning Transferable Visual Models From Natural Language Supervision", "url": "https://arxiv.org/abs/2103.00020", "kind": "deep"},
+    {"slug": "siglip", "title": "Sigmoid Loss for Language Image Pre-Training", "url": "https://arxiv.org/abs/2303.15343", "kind": "skim"},
+    {"slug": "llava", "title": "Visual Instruction Tuning", "url": "https://arxiv.org/abs/2304.08485", "kind": "skim"},
+    {"slug": "lfm3", "title": "LFM3 Technical Report", "url": "https://arxiv.org/abs/2612.00514", "kind": "skim"}
+  ],
+  "resources": [
+    {"title": "CS231n Spring 2025 lecture playlist", "url": "https://www.youtube.com/playlist?list=PLoROMvodv4rOmsNzYBMe0gJY2XS8AQg16", "kind": "video", "cost": "free", "internal": false},
+    {"title": "CS231n Spring 2025 Lecture 8: Attention and Transformers", "url": "https://www.youtube.com/watch?v=RQowiOF_FvQ", "kind": "video", "cost": "free", "internal": false},
+    {"title": "CS231n Spring 2025 Lecture 12: Self-Supervised Learning", "url": "https://www.youtube.com/watch?v=4howBU7THbM", "kind": "video", "cost": "free", "internal": false},
+    {"title": "CS231n Spring 2025 Lecture 16: Vision and Language", "url": "https://www.youtube.com/watch?v=mQOK0Mfyrkk", "kind": "video", "cost": "free", "internal": false},
+    {"title": "Yannic Kilcher: An Image is Worth 16x16 Words (Paper Explained)", "url": "https://www.youtube.com/watch?v=TrdevFK_am4", "kind": "video", "cost": "free", "internal": false},
+    {"title": "Yannic Kilcher: OpenAI CLIP: ConnectingText and Images (Paper Explained)", "url": "https://www.youtube.com/watch?v=T9XSU0pKX2E", "kind": "video", "cost": "free", "internal": false},
+    {"title": "Umar Jamil: Coding a Multimodal (Vision) Language Model from scratch in PyTorch (selected chapters)", "url": "https://www.youtube.com/watch?v=vAmKB7iPkWw", "kind": "video", "cost": "free", "internal": false},
+    {"title": "Alec Radford, OpenAI: CLIP (free alternative to the internal time-box)", "url": "https://www.youtube.com/watch?v=3X3EY2Fgp3g", "kind": "video", "cost": "free", "internal": false},
+    {"title": "CS231n Spring 2026 Assignment 3 handout", "url": "https://cs231n.github.io/assignments2026/assignment3/", "kind": "assignment", "cost": "free", "internal": false},
+    {"title": "CS231n Spring 2026 Assignment 3 starter code", "url": "https://cs231n.github.io/assignments/2026/assignment3.zip", "kind": "assignment", "cost": "free", "internal": false},
+    {"title": "open_clip src/open_clip/loss.py at 24e9429 (code reading)", "url": "https://github.com/mlfoundations/open_clip/blob/24e9429471da1ceb45352c6ffd1596d8deb23dd7/src/open_clip/loss.py", "kind": "repo", "cost": "free", "internal": false},
+    {"title": "Oxford-IIIT Pet dataset (timm parquet mirror with the official splits)", "url": "https://huggingface.co/datasets/timm/oxford-iiit-pet", "kind": "dataset", "cost": "free", "internal": false},
+    {"title": "COCO 2017 dataset (val2017 images and captions)", "url": "https://cocodataset.org/#download", "kind": "dataset", "cost": "free", "internal": false},
+    {"title": "CLIP ViT-B/32 checkpoint (openai/clip-vit-base-patch32)", "url": "https://huggingface.co/openai/clip-vit-base-patch32", "kind": "tool", "cost": "free", "internal": false},
+    {"title": "SmolLM2-135M checkpoint", "url": "https://huggingface.co/HuggingFaceTB/SmolLM2-135M", "kind": "tool", "cost": "free", "internal": false},
+    {"title": "Improved Baselines with Visual Instruction Tuning (LLaVA-1.5)", "url": "https://arxiv.org/abs/2310.03744", "kind": "article", "cost": "free", "internal": false},
+    {"title": "Clipstral: Image, Video, and Multilingual Text Embedder", "url": "https://arxiv.org/abs/2611.40240", "kind": "article", "cost": "free", "internal": false},
+    {"title": "What Does the Visual Encoder Buy? Visual Information Gain in Encoder-Free Multimodal Pretraining", "url": "https://arxiv.org/abs/2611.26917", "kind": "article", "cost": "free", "internal": false},
+    {"title": "SigMI: Sigmoid Contrastive Models Estimate Pointwise Mutual Information", "url": "https://arxiv.org/abs/2612.00292", "kind": "article", "cost": "free", "internal": false},
+    {"title": "Token Pruning Needs a Protected Sink Token: Coherent Spatial Aggregation in Vision Transformers", "url": "https://arxiv.org/abs/2611.31025", "kind": "article", "cost": "free", "internal": false},
+    {"title": "Generative AI Reading Group Session 39: Qwen-VL, Qwen2-VL (recording)", "url": "https://broadcast.amazon.com/videos/2254554", "kind": "internal-talk", "cost": "internal", "internal": true},
+    {"title": "PARS ML Reading Group: Learning Transferable Visual Models From Natural Language Supervision (recording)", "url": "https://broadcast.amazon.com/videos/285999", "kind": "internal-talk", "cost": "internal", "internal": true},
+    {"title": "Reading group: An Image is Worth 16x16 Words (recording, stretch)", "url": "https://broadcast.amazon.com/videos/302339", "kind": "internal-talk", "cost": "internal", "internal": true}
+  ],
+  "glossary": [
+    {"term": "Vision Transformer (ViT)", "definition": "A transformer encoder applied to a sequence of flattened image patches plus a learned class token and position embeddings.", "analogy": "Reading a comic strip panel by panel, each panel a word."},
+    {"term": "Patch embedding", "definition": "The learned linear map from each flattened P x P patch to the model width; identical to a convolution with kernel size and stride P.", "analogy": "Stamping the same stencil on every tile of a mosaic."},
+    {"term": "Class token", "definition": "A learned vector prepended to the patch sequence whose final state is used as the whole image's representation.", "analogy": "A note-taker who sits in on every conversation and writes the summary."},
+    {"term": "Inductive bias", "definition": "Assumptions built into an architecture, such as locality and translation equivariance in CNNs, that help on small data and matter less with lots of data.", "analogy": "Training wheels: they help a beginner and get in the way of a racer."},
+    {"term": "Contrastive learning", "definition": "Training embeddings by pulling matching pairs together and pushing non-matching pairs in the same batch apart.", "analogy": "A matching quiz: each photo must find its own caption among many."},
+    {"term": "InfoNCE", "definition": "A cross-entropy loss that classifies the positive pair among N candidates; minimizing it maximizes a lower bound on mutual information.", "analogy": "Picking your friend's voice out of a crowded room."},
+    {"term": "Temperature (logit scale)", "definition": "The learned factor that multiplies cosine similarities before the softmax or sigmoid, controlling how sharp the predictions are; CLIP clips it at 100.", "analogy": "The contrast knob on a photo."},
+    {"term": "Zero-shot classification", "definition": "Classifying images into classes never trained on, by comparing image embeddings with text embeddings of prompts that name the classes.", "analogy": "Recognizing an animal from a description in a field guide without ever seeing a photo of it."},
+    {"term": "Prompt ensembling", "definition": "Averaging the normalized text embeddings of several prompt templates per class, then renormalizing, to build a more accurate zero-shot classifier.", "analogy": "Asking several people to describe the same thing and averaging their descriptions."},
+    {"term": "Sigmoid loss (SigLIP)", "definition": "A contrastive loss that treats every image-text pair as an independent binary classification, so it needs no batch-wide normalization and can be computed in blocks.", "analogy": "Grading true-or-false questions instead of ranking the whole class."},
+    {"term": "Vision-language model (VLM)", "definition": "A language model that also reads images, usually through a vision encoder whose outputs are projected into the LM's token-embedding space.", "analogy": "A writer with a translator who describes the pictures."},
+    {"term": "Projector (connector)", "definition": "The small linear layer or MLP that maps vision-encoder features to language-model embeddings in a LLaVA-style VLM.", "analogy": "An interpreter dubbing a film into the audience's language."},
+    {"term": "Image tokens", "definition": "The projected patch features spliced into the LM input in place of an image placeholder; they get attention but no loss.", "analogy": "Pictures pasted into the text of a letter."},
+    {"term": "Mean attention distance", "definition": "The attention-weighted average pixel distance between a query patch and the patches it attends to, ViT's analogue of a receptive field.", "analogy": "How far each reader's eyes wander from the word they're on."}
+  ],
+  "interview": [
+    {"kind": "coding", "title": "The CLIP loss and its gradient with no autograd, from a blank function", "minutes": 25, "cmd": "pytest weeks/w19 -k clip_loss_backward"},
+    {"kind": "coding", "title": "Splice image tokens into a padded batch with masks and labels, from a blank function", "minutes": 20, "cmd": "pytest weeks/w19 -k build_vlm_inputs"},
+    {"kind": "system-design", "title": "Multimodal product search over 200M images: p95 under 150 ms, fresh within an hour, plus photo Q&A", "minutes": 45, "cmd": "N/A: model answer outline in weeks/w19/notes.md"}
+  ],
+  "exam_topics": [
+    "Write ViT's patch embedding as a strided convolution and count a ViT's parameters and forward FLOPs",
+    "Explain how position embeddings are resized for higher-resolution fine-tuning",
+    "Derive the gradient of CLIP's symmetric InfoNCE loss through the temperature and L2 normalization",
+    "Explain why CLIP learns and clips its temperature",
+    "Derive SigLIP's sigmoid loss and gradient, justify its bias initialization, and explain why it shards without a global normalizer",
+    "Build a zero-shot classifier with prompt ensembling and explain why it is logistic regression",
+    "Describe how a LLaVA-style VLM splices image tokens into the LM input and masks the labels",
+    "Explain ViT's data requirements in terms of inductive bias, and what mean attention distance measures"
+  ],
+  "gpu_cost_usd": 0,
+  "unverified": [
+    "The build targets are cited, not calibrated: CLIP Tables 11 and 10 report 87.0 (zero-shot) and 90.0 (linear probe) for ViT-B/32 on Oxford-IIIT Pets, and the OpenCLIP benchmark table lists 0.8700 zero-shot; no reference run was made because the course machine may not download checkpoints. The margins (1.0 and 1.5 points) are a judgment call",
+    "The Part B targets (recall@1 >= 0.20 among 10 candidates, a positive NLL gap) are a significance bar, not calibrated against a reference run of the projector",
+    "Starter run times on a T4 (about 5, 3 and 15 minutes) are estimates, not measurements; the solved starter was only smoke-tested on CPU with stand-in models",
+    "Hugging Face CLIP preprocessing matching OpenAI's closely enough to land within a point of the paper was not checked",
+    "Lecture content descriptions for CS231n Lectures 8, 12 and 16 are based on their titles and the course topics, not on watching the full recordings; their lengths (66, 75 and 70 min) were checked",
+    "Broadcast pages show no running times; the talk lengths (about 45, 30 and 30 minutes, at 130-160 words per minute) are estimated from transcript length",
+    "MLU's course catalog was not searched for this week",
+    "The Umar Jamil chapter times come from the video description; the selected chapters were not watched"
+  ]
+}

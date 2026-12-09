@@ -1,0 +1,398 @@
+{
+  "id": "w16",
+  "title": "RL for reasoning: GRPO and verifiable rewards",
+  "phase": "Phase 4: Post-training",
+  "hours": {
+    "lectures": 6,
+    "reading_papers": 4,
+    "assignment_build": 22,
+    "exercises": 4,
+    "code_reading": 2,
+    "interview": 2,
+    "total": 40
+  },
+  "university": [
+    {
+      "course": "CS336",
+      "offering": "Spring 2026 (handout v26.0.0, commit c2734a26308710949fe13226960a1e8cece94b7e)",
+      "assignment": "A5 Alignment and Reasoning RL, in full: code and tests (sections 4.2, 5, 6) and all written problems",
+      "url": "https://github.com/stanford-cs336/assignment5-alignment",
+      "test_cmd": "uv run pytest tests/test_grpo.py"
+    },
+    {
+      "course": "CS336",
+      "offering": "Spring 2026 (handout v26.0.0, commit c2734a26308710949fe13226960a1e8cece94b7e)",
+      "assignment": "A5 section 3.4 prompting_baselines and section 4.3 grpo_experiments_standard_on_policy (the build), with a reduced section 5.4 variants study",
+      "url": "https://github.com/stanford-cs336/assignment5-alignment",
+      "test_cmd": "N/A: GPU experiments graded by weeks/w16/build/evaluate.py"
+    }
+  ],
+  "papers": [
+    {
+      "slug": "deepseekmath-grpo",
+      "title": "DeepSeekMath: Pushing the Limits of Mathematical Reasoning in Open Language Models",
+      "url": "https://arxiv.org/abs/2402.03300",
+      "kind": "deep"
+    },
+    {
+      "slug": "deepseek-r1",
+      "title": "DeepSeek-R1: Incentivizing Reasoning Capability in LLMs via Reinforcement Learning",
+      "url": "https://arxiv.org/abs/2501.12948",
+      "kind": "deep"
+    },
+    {
+      "slug": "dapo",
+      "title": "DAPO: An Open-Source LLM Reinforcement Learning System at Scale",
+      "url": "https://arxiv.org/abs/2503.14476",
+      "kind": "deep"
+    },
+    {
+      "slug": "dr-grpo",
+      "title": "Understanding R1-Zero-Like Training: A Critical Perspective",
+      "url": "https://arxiv.org/abs/2503.20783",
+      "kind": "skim"
+    },
+    {
+      "slug": "gspo",
+      "title": "Group Sequence Policy Optimization",
+      "url": "https://arxiv.org/abs/2507.18071",
+      "kind": "skim"
+    }
+  ],
+  "resources": [
+    {
+      "title": "CS336 Spring 2026 lecture playlist",
+      "url": "https://www.youtube.com/playlist?list=PLoROMvodv4rMqXOcazWaTUHhq-yembLCV",
+      "kind": "video",
+      "cost": "free",
+      "internal": false
+    },
+    {
+      "title": "CS336 Lecture 16: Post-Training - RLVR",
+      "url": "https://www.youtube.com/watch?v=dIFAi87Ws4E",
+      "kind": "video",
+      "cost": "free",
+      "internal": false
+    },
+    {
+      "title": "RLHF Book course playlist (Nathan Lambert)",
+      "url": "https://www.youtube.com/playlist?list=PLL1tdVxB1CpVpEtMHxwuR4uI4Lxjw00_y",
+      "kind": "video",
+      "cost": "free",
+      "internal": false
+    },
+    {
+      "title": "RLHF Book course Lecture 3: Understanding Policy Gradient Algorithms for RL on LLMs",
+      "url": "https://www.youtube.com/watch?v=K_Sj_-1BUMM",
+      "kind": "video",
+      "cost": "free",
+      "internal": false
+    },
+    {
+      "title": "RLHF Book course Lecture 5: The Rise of Reasoning Models",
+      "url": "https://www.youtube.com/watch?v=o4AB5xHIDdM",
+      "kind": "video",
+      "cost": "free",
+      "internal": false
+    },
+    {
+      "title": "RLHF Book course: The State of Frontier Post-Training Recipes (with Finbarr Timbers)",
+      "url": "https://www.youtube.com/watch?v=sbXEPxIazqY",
+      "kind": "video",
+      "cost": "free",
+      "internal": false
+    },
+    {
+      "title": "RLHF Book course Lecture 7: On-Policy Distillation & Using Synthetic Data in Post-Training",
+      "url": "https://www.youtube.com/watch?v=6nyJ8y8ghsE",
+      "kind": "video",
+      "cost": "free",
+      "internal": false
+    },
+    {
+      "title": "RLHF Book course Lecture 12: How Evaluation Has Evolved with Frontier Model Progress",
+      "url": "https://www.youtube.com/watch?v=dFafQmClYq4",
+      "kind": "video",
+      "cost": "free",
+      "internal": false
+    },
+    {
+      "title": "RLHF Book course Q&A 2: Mastering the Derivations",
+      "url": "https://www.youtube.com/watch?v=gB-bYUECpzE",
+      "kind": "video",
+      "cost": "free",
+      "internal": false
+    },
+    {
+      "title": "RLHF Book course Q&A 3: Post-Training Recipe Questions Answered",
+      "url": "https://www.youtube.com/watch?v=6StK9ttLNbQ",
+      "kind": "video",
+      "cost": "free",
+      "internal": false
+    },
+    {
+      "title": "CS336 course page (Spring 2026)",
+      "url": "https://cs336.stanford.edu/",
+      "kind": "course",
+      "cost": "free",
+      "internal": false
+    },
+    {
+      "title": "CS336 A5 handout (Spring 2026, pinned)",
+      "url": "https://github.com/stanford-cs336/assignment5-alignment/blob/c2734a26308710949fe13226960a1e8cece94b7e/cs336_spring2026_assignment5_alignment.pdf",
+      "kind": "assignment",
+      "cost": "free",
+      "internal": false
+    },
+    {
+      "title": "CS336 A5 repository",
+      "url": "https://github.com/stanford-cs336/assignment5-alignment",
+      "kind": "repo",
+      "cost": "free",
+      "internal": false
+    },
+    {
+      "title": "Schulman, Approximating KL Divergence",
+      "url": "http://joschu.net/blog/kl-approx.html",
+      "kind": "article",
+      "cost": "free",
+      "internal": false
+    },
+    {
+      "title": "RLHF Book ch. 6 Reinforcement Learning",
+      "url": "https://rlhfbook.com/c/06-policy-gradients",
+      "kind": "book",
+      "cost": "free",
+      "internal": false
+    },
+    {
+      "title": "RLHF Book ch. 7 Reasoning and Inference-Time Scaling",
+      "url": "https://rlhfbook.com/c/07-reasoning",
+      "kind": "book",
+      "cost": "free",
+      "internal": false
+    },
+    {
+      "title": "verl core_algos.py at v0.10.0",
+      "url": "https://github.com/verl-project/verl/blob/769b3e600203af5257caad7b7cdb4588b75e4e2e/verl/trainer/ppo/core_algos.py",
+      "kind": "repo",
+      "cost": "free",
+      "internal": false
+    },
+    {
+      "title": "Lambda on-demand GPU pricing",
+      "url": "https://lambda.com/pricing",
+      "kind": "tool",
+      "cost": "paid",
+      "internal": false
+    },
+    {
+      "title": "RunPod pricing",
+      "url": "https://www.runpod.io/pricing",
+      "kind": "tool",
+      "cost": "paid",
+      "internal": false
+    },
+    {
+      "title": "Developing and Optimizing the Nova 2.0 Foundation Models with Reinforcement Learning",
+      "url": "https://broadcast.amazon.com/videos/1805263",
+      "kind": "internal-talk",
+      "cost": "internal",
+      "internal": true
+    },
+    {
+      "title": "SageMaker Reading Group Feb 21, 2025: DeepSeek V3/R1 (post-training)",
+      "url": "https://broadcast.amazon.com/videos/1443629",
+      "kind": "internal-talk",
+      "cost": "internal",
+      "internal": true
+    },
+    {
+      "title": "Yue et al. 2025, Does RL Really Incentivize Reasoning Capacity Beyond the Base Model?",
+      "url": "https://arxiv.org/abs/2504.13837",
+      "kind": "article",
+      "cost": "free",
+      "internal": false
+    },
+    {
+      "title": "Wang et al. 2025, Beyond the 80/20 Rule: High-Entropy Minority Tokens",
+      "url": "https://arxiv.org/abs/2506.01939",
+      "kind": "article",
+      "cost": "free",
+      "internal": false
+    },
+    {
+      "title": "Ahmadian et al. 2024, Back to Basics: Revisiting REINFORCE (RLOO)",
+      "url": "https://arxiv.org/abs/2402.14740",
+      "kind": "article",
+      "cost": "free",
+      "internal": false
+    },
+    {
+      "title": "Chen et al. 2021, Evaluating LLMs Trained on Code (pass@k)",
+      "url": "https://arxiv.org/abs/2107.03374",
+      "kind": "article",
+      "cost": "free",
+      "internal": false
+    },
+    {
+      "title": "verl v0.10.0 release notes",
+      "url": "https://github.com/verl-project/verl/releases/tag/v0.10.0",
+      "kind": "article",
+      "cost": "free",
+      "internal": false
+    },
+    {
+      "title": "MiniMax Forge V2.0 blog",
+      "url": "https://huggingface.co/blog/MiniMaxAI/forge-v2",
+      "kind": "article",
+      "cost": "free",
+      "internal": false
+    },
+    {
+      "title": "What Standard Evaluation Misses in Small-Model RLVR",
+      "url": "https://arxiv.org/abs/2612.04560",
+      "kind": "article",
+      "cost": "free",
+      "internal": false
+    },
+    {
+      "title": "CARAT: Contrast-Aware Token-Normalized Rollout Allocation for GRPO",
+      "url": "https://arxiv.org/abs/2612.05757",
+      "kind": "article",
+      "cost": "free",
+      "internal": false
+    },
+    {
+      "title": "Beyond Routing Flips: MoE RL train-inference mismatch",
+      "url": "https://arxiv.org/abs/2612.02954",
+      "kind": "article",
+      "cost": "free",
+      "internal": false
+    }
+  ],
+  "glossary": [
+    {
+      "term": "RLVR",
+      "definition": "Reinforcement learning with verifiable rewards: RL where a program, not a learned model, checks the answer and returns the reward.",
+      "analogy": "An exam graded with an answer key."
+    },
+    {
+      "term": "Verifier",
+      "definition": "The rule-based grader that scores a response, for example by parsing the final answer and comparing it with the ground truth.",
+      "analogy": "The answer key plus the person who reads your handwriting."
+    },
+    {
+      "term": "GRPO",
+      "definition": "Group Relative Policy Optimization: a PPO-style objective without a value model, whose advantage is each response's reward normalized by the mean and std of a group of responses to the same prompt.",
+      "analogy": "Grading on a curve."
+    },
+    {
+      "term": "Group-normalized advantage",
+      "definition": "(r_i - mean of the group's rewards) / std of the group's rewards, shared by every token of response i.",
+      "analogy": "How many standard deviations above your classmates you scored."
+    },
+    {
+      "term": "RLOO",
+      "definition": "REINFORCE leave-one-out: each response's baseline is the mean reward of the other responses to the same prompt, which keeps the gradient unbiased.",
+      "analogy": "Comparing you with the class average computed without your own score."
+    },
+    {
+      "term": "KL estimator k3",
+      "definition": "r - 1 - log r with r = pi_ref / pi_theta at a sampled token: an unbiased, always non-negative single-sample estimate of KL(pi_theta || pi_ref).",
+      "analogy": "A thermometer that never reads below zero but still averages to the right temperature."
+    },
+    {
+      "term": "Clip-higher",
+      "definition": "DAPO's asymmetric PPO clip with a larger upper range (0.28) than lower range (0.2), so unlikely tokens can grow and entropy doesn't collapse.",
+      "analogy": "Letting the rookies try new plays more often than you let veterans drop old ones."
+    },
+    {
+      "term": "Dynamic sampling",
+      "definition": "Discarding prompt groups whose responses are all correct or all wrong (zero advantage) and sampling more until the batch is full of informative groups.",
+      "analogy": "Only scrimmaging against teams you sometimes beat."
+    },
+    {
+      "term": "Token-level loss",
+      "definition": "Averaging the policy loss over all tokens of all responses in a group or batch, instead of averaging per response first, so long responses carry proportionally more weight.",
+      "analogy": "Grading every minute played rather than every game."
+    },
+    {
+      "term": "Length bias",
+      "definition": "The tendency of per-response loss averaging to penalize long wrong answers less per token, which lets wrong answers grow longer during RL.",
+      "analogy": "A fine per page that shrinks the longer the essay gets."
+    },
+    {
+      "term": "Overlong reward shaping",
+      "definition": "A length penalty that ramps from 0 to -1 over the last L_cache tokens before the generation limit, instead of scoring truncated answers simply as wrong.",
+      "analogy": "Docking points for running over time rather than failing anyone the clock stopped."
+    },
+    {
+      "term": "pass@k",
+      "definition": "The probability that at least one of k sampled answers is correct, estimated without bias as 1 - C(n-c, k) / C(n, k) from n samples with c correct.",
+      "analogy": "The chance that at least one of k darts hits the board."
+    },
+    {
+      "term": "Entropy collapse",
+      "definition": "The policy's per-token entropy falling so fast during RL that all samples in a group agree, advantages vanish and exploration stops.",
+      "analogy": "A class where everyone copies the same answer."
+    },
+    {
+      "term": "GSPO",
+      "definition": "Group Sequence Policy Optimization: GRPO with a length-normalized sequence-level importance ratio and clipping instead of per-token ratios.",
+      "analogy": "Judging the whole essay's change, not each word's."
+    },
+    {
+      "term": "Train-inference mismatch",
+      "definition": "The difference between the log-probs the rollout engine (for example vLLM) used to sample tokens and the log-probs the training forward pass computes for the same tokens.",
+      "analogy": "Two scales that weigh the same parcel slightly differently."
+    }
+  ],
+  "interview": [
+    {
+      "kind": "coding",
+      "title": "On-policy GRPO training loop on a toy verifiable task from a blank function",
+      "minutes": 25,
+      "cmd": "pytest weeks/w16 -k grpo_toy"
+    },
+    {
+      "kind": "coding",
+      "title": "DAPO clip-higher token-level loss and the three KL estimators from blank functions",
+      "minutes": 20,
+      "cmd": "pytest weeks/w16 -k \"dapo_clip or dapo_token or dapo_padding or kl_estimator or k3_gradient\""
+    },
+    {
+      "kind": "system-design",
+      "title": "RL with an execution-based verifier to improve a 7B text-to-SQL model",
+      "minutes": 45,
+      "cmd": "N/A"
+    }
+  ],
+  "exam_topics": [
+    "Write the GRPO objective and its group-normalized advantage, and explain why no value model is needed",
+    "Prove that the group-mean baseline scales the expected policy gradient by (G-1)/G and that leave-one-out is unbiased",
+    "Define the k1, k2 and k3 KL estimators, their bias and sign, and the gradient each gives when used as a loss",
+    "Explain the response-level length bias of per-response averaging and how DAPO's token-level loss and Dr. GRPO's constant normalizer change it",
+    "Explain why the upper PPO clip limits exploration of low-probability tokens and what clip-higher does",
+    "Compute the fraction of zero-advantage groups for a given accuracy and group size, and explain dynamic sampling",
+    "Apply DAPO's soft overlong punishment to a given response length",
+    "Derive the unbiased pass@k estimator and its stable product form, and explain why the plug-in estimate is biased",
+    "Explain what dividing GRPO advantages by the group std does to easy and hard prompts",
+    "Compare token-level and sequence-level (GSPO) importance ratios and their clip ranges",
+    "Design a verifiable reward that cannot be gamed by answer stuffing or pathological outputs"
+  ],
+  "gpu_cost_usd": 39.45,
+  "unverified": [
+    "The build was not run: this machine has no GPU or vLLM. The 25% target is the CS336 A5 handout's (section 4.3), not calibrated here, and the handout publishes no reference accuracy curve or zero-shot baseline number",
+    "The runtime of about 15 minutes per 200-step run on 2xB200 is inferred from the handout's 2 B200-hour budget for 4 seeds, not measured",
+    "The speed of H100 or A100 relative to B200 for this workload was not verified, so no H100 or A100 cost estimate is given",
+    "RunPod Community Cloud prices sit behind a JavaScript toggle and were not read; only Secure Cloud prices are quoted",
+    "Modal's free monthly credit and B200 price come from the CS336 course page (prices as of March 2026), not from Modal's pricing page",
+    "The spec's anchors 'MATH baseline, SFT, expert iteration' describe the Spring 2025 A5; the Spring 2026 handout (used here) has GSM8K only, no SFT problem, and rejection fine-tuning (which the handout also calls expert iteration) as a section 5.2 variant, not a separate part",
+    "MLU course REASN (a spec lead) was not searched or opened, so it is not listed",
+    "Broadcast shows no durations: the Nova 2.0 talk's 15 minutes is estimated from its transcript length, and the SageMaker DeepSeek V3/R1 reading group's length is unknown",
+    "The section 6.2 heading of the A5 handout did not extract from the PDF; its subsections 6.2.1 and 6.2.2 were read",
+    "DeepSeek-R1-Zero's clip range epsilon and DeepSeekMath's epsilon are not stated in the papers",
+    "The truncated importance sampling blog (Yao et al., Notion) could not be opened, so it is not cited"
+  ]
+}

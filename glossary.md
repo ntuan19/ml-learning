@@ -1,121 +1,540 @@
 # 📖 Plain-English Glossary
 
-Each term has a one-line definition and an analogy (**think of it as…**). Terms are grouped in the order you'll meet them.
+Each term has a one-line definition, an analogy where a good one exists (**think of it as…**), and the week where it is taught. Terms are grouped by phase, in the order you'll meet them. If a term comes back in later weeks, those are listed too. Built from every week's manifest and the original glossary, with near-duplicates merged (for example *KV cache* is one entry, taught in Week 7 and revisited in Weeks 11, 23 and H1).
 
 ---
 
-## 1. Core ML (Weeks 1–3)
+## 1. Phase 1: Foundations (w01–w05)
 
-| Term | Plain English | Think of it as… |
-|---|---|---|
-| **Model** | A function with adjustable knobs that turns inputs into predictions | A recipe whose ingredient amounts you tune |
-| **Parameters / weights** | The adjustable knobs, learned from data | The ingredient amounts |
-| **Training** | Adjusting the weights so predictions improve | Tasting and adjusting the recipe over and over |
-| **Feature / label** | An input column / the answer you want to predict | Clues / the answer to the riddle |
-| **Loss** | One number saying how wrong the model is | Your score in golf: lower is better |
-| **Gradient** | The direction that increases the loss fastest. Go the opposite way. | The slope under your feet on a foggy hill |
-| **Gradient descent** | Repeatedly step a little way downhill on the loss | Walking down a hill in fog by feeling the slope |
-| **Learning rate** | How big each downhill step is | Stride length: too big and you overshoot, too small and it takes forever |
-| **Overfitting** | Memorizing the training data instead of learning the pattern | A student who memorized past exams but can't solve new problems |
-| **Underfitting** | The model is too simple to capture the pattern | Fitting a straight line to a curve |
-| **Bias vs. variance** | Error from being too simple vs. too sensitive to the particular data | An archer who always misses left vs. one whose arrows scatter everywhere |
-| **Train / validation / test split** | Data you learn from / tune on / report the final score on | Homework / practice exam / the real exam |
-| **Cross-validation** | Rotating which part of the data is used for validation, then averaging | Taking several practice exams instead of one |
-| **Data leakage** | Information about the answer sneaks into the training inputs | Peeking at the answer key |
-| **Precision / recall** | Of the items flagged, how many were right / of all the right items, how many were found | A fishing net that catches only fish (precision) vs. catches every fish (recall) |
-| **Logistic regression** | A linear model plus a sigmoid, which outputs a probability | A weighted vote squashed into the range 0–1 |
-| **Decision tree / gradient boosting** | Yes/no questions arranged in a tree / many small trees, each fixing the previous ones' mistakes | 20 Questions / a team of specialists who each fix the last one's errors |
+| Term | Plain English | Think of it as… | Taught in |
+|---|---|---|---|
+| **Gradient** | The direction that increases the loss fastest. Go the opposite way. | The slope under your feet on a foggy hill | [w01](weeks/w01/README.md) |
+| **Gradient descent** | Repeatedly step a little way downhill on the loss | Walking down a hill in fog by feeling the slope | [w01](weeks/w01/README.md) |
+| **Linear transformation** | A function that maps sums to sums and scaled vectors to scaled vectors; every one is multiplication by a matrix whose columns are where the basis vectors land. | A machine that moves the whole grid of space at once, keeping grid lines straight and evenly spaced. | [w01](weeks/w01/README.md) |
+| **Rank** | The number of independent directions a matrix can output, equal to the number of its nonzero singular values. | How many dimensions survive the machine. | [w01](weeks/w01/README.md) |
+| **Null space** | The set of inputs a matrix sends to zero; its dimension is the number of columns minus the rank. | The directions the machine crushes flat. | [w01](weeks/w01/README.md) |
+| **Projection** | The closest point to a vector inside a subspace, found by making the leftover residual perpendicular to the subspace. | The shadow a stick casts on the floor at noon. | [w01](weeks/w01/README.md) |
+| **Condition number** | The ratio of a matrix's largest to smallest singular value; it bounds how much relative errors grow, and a solver loses about log10 of it in digits. | How long and narrow the valley is that gradient descent has to walk down. | [w01](weeks/w01/README.md) |
+| **Singular value decomposition (SVD)** | The factorization A = U Sigma V^T of any matrix into a rotation, a stretch along the axes, and another rotation. | Rotate, stretch, rotate. | [w01](weeks/w01/README.md) |
+| **Eckart-Young theorem** | The best rank-k approximation of a matrix keeps its k largest singular values and drops the rest; the squared error is the sum of the dropped squares. | Compressing a photo by keeping only its strongest patterns. | [w01](weeks/w01/README.md) |
+| **Jacobian** | The matrix of all first partial derivatives of a vector function, one row per output and one column per input. | An exchange-rate table: how much each output moves per unit of each input. | [w01](weeks/w01/README.md) |
+| **Numerator layout** | The convention in which a Jacobian has one row per output, so the derivative of a scalar with respect to a vector is a row vector; code usually stores the transpose, shaped like the input. | – | [w01](weeks/w01/README.md) |
+| **Vector-Jacobian product (VJP)** | The product of an upstream gradient with a Jacobian, which backpropagation computes without ever forming the Jacobian. | Asking only how one particular mix of outputs changes, instead of building the whole exchange-rate table. | [w01](weeks/w01/README.md) (also [h2](weeks/h2/README.md)) |
+| **Normal equations** | X^T X w = X^T y, the condition that the least-squares residual is perpendicular to every column of X. | – | [w01](weeks/w01/README.md) |
+| **Newton's method** | An optimizer that jumps to the minimum of the local second-order Taylor model, w - H^{-1} grad; it solves any quadratic in one step. | Gradient descent with a perfect map of the valley's shape. | [w01](weeks/w01/README.md) |
+| **Principal component analysis (PCA)** | Finding the orthogonal directions of greatest variance in centered data, which are its top right singular vectors. | Turning a cloud of points until you look along its longest axis. | [w01](weeks/w01/README.md) |
+| **Broadcasting** | NumPy's rule for combining arrays of different shapes: align from the right, and stretch any dimension of size 1 without copying. | – | [w01](weeks/w01/README.md) |
+| **Model** | A function with adjustable knobs that turns inputs into predictions | A recipe whose ingredient amounts you tune | [w02](weeks/w02/README.md) |
+| **Parameters / weights** | The adjustable knobs, learned from data | The ingredient amounts | [w02](weeks/w02/README.md) |
+| **Training** | Adjusting the weights so predictions improve | Tasting and adjusting the recipe over and over | [w02](weeks/w02/README.md) |
+| **Feature / label** | An input column / the answer you want to predict | Clues / the answer to the riddle | [w02](weeks/w02/README.md) |
+| **Loss** | One number saying how wrong the model is | Your score in golf: lower is better | [w02](weeks/w02/README.md) |
+| **Logistic regression** | A linear model plus a sigmoid, which outputs a probability | A weighted vote squashed into the range 0–1 | [w02](weeks/w02/README.md) |
+| **Likelihood** | The probability (or density) of the observed data viewed as a function of the parameters, with the data held fixed. | How well each suspect's story explains the evidence. | [w02](weeks/w02/README.md) |
+| **Maximum likelihood estimate (MLE)** | The parameter value that maximizes the likelihood; equivalently, the one that minimizes the KL divergence from the data distribution to the model. | The suspect whose story makes the evidence least surprising. | [w02](weeks/w02/README.md) |
+| **Score (statistics)** | The gradient of the log-likelihood of one observation with respect to the parameters; it has mean zero at the true parameter. | – | [w02](weeks/w02/README.md) |
+| **Fisher information** | The covariance of the score, equal to minus the expected Hessian of the log-likelihood; its inverse divided by n is the asymptotic covariance of the MLE. | How steep the walls are around the bottom of the valley you are trying to locate. | [w02](weeks/w02/README.md) |
+| **Standard error** | The standard deviation of an estimator across repeated samples; for an MLE, the square root of a diagonal entry of the inverse observed information. | The poll's plus-or-minus. | [w02](weeks/w02/README.md) (also [w22](weeks/w22/README.md)) |
+| **Wald interval** | An estimate plus or minus z times its standard error, justified by the asymptotic normality of the MLE; it can fail badly near parameter boundaries. | – | [w02](weeks/w02/README.md) |
+| **Prior and posterior** | The distribution over parameters before seeing data, and the one after, related by Bayes' rule: posterior proportional to likelihood times prior. | Imaginary observations added to the real ones before you count. | [w02](weeks/w02/README.md) |
+| **MAP estimate** | The mode of the posterior: the parameter maximizing log-likelihood plus log-prior; ridge regression is MAP with a Gaussian prior. | – | [w02](weeks/w02/README.md) |
+| **Conjugate prior** | A prior whose posterior stays in the same family, so updating reduces to adding counts or precisions (Beta-Bernoulli, Dirichlet-multinomial, normal-normal). | – | [w02](weeks/w02/README.md) |
+| **Laplace smoothing** | Adding one pseudo-count to every category before normalizing; the MAP estimate under a Dirichlet(2, ..., 2) prior, so unseen categories get nonzero probability. | – | [w02](weeks/w02/README.md) |
+| **Exponential family** | Distributions of the form b(y) exp(eta T(y) - a(eta)), whose log-partition function a gives the mean and variance as its derivatives. | A socket standard: any distribution with this plug works with the same training code. | [w02](weeks/w02/README.md) |
+| **Generalized linear model (GLM)** | A model that sets an exponential family's natural parameter to w^T x; logistic, linear and softmax regression are GLMs, all with gradient X^T(prediction - target). | – | [w02](weeks/w02/README.md) |
+| **Iteratively reweighted least squares (IRLS)** | Newton's method for a GLM written as a sequence of weighted least-squares fits with weights p(1 - p) and a working response. | – | [w02](weeks/w02/README.md) |
+| **Separation** | When some hyperplane splits the classes perfectly, so the logistic likelihood keeps increasing as the weights grow and no finite MLE exists. | – | [w02](weeks/w02/README.md) |
+| **Gaussian discriminant analysis (GDA)** | A generative classifier with Gaussian classes sharing one covariance; its posterior is exactly a logistic function of x. | Learning what each country looks like instead of memorizing the border. | [w02](weeks/w02/README.md) |
+| **Naive Bayes** | A generative classifier that assumes features are independent given the class; with word counts it is a linear classifier trained by counting. | – | [w02](weeks/w02/README.md) |
+| **Log-sum-exp** | log of a sum of exponentials, computed as the max plus the log of the sum of shifted exponentials so that nothing overflows or underflows. | Keeping the receipt total instead of every item: enough to check any single item's share later. | [w02](weeks/w02/README.md) (also [w03](weeks/w03/README.md), [w10](weeks/w10/README.md), [h6](weeks/h6/README.md)) |
+| **p-value** | The probability, assuming the null hypothesis, of a test statistic at least as extreme as the one observed; not the probability that the null is true. | How hard the evidence is to explain if the defendant is innocent. | [w02](weeks/w02/README.md) |
+| **Statistical power** | The probability that a test detects an effect of a given size; one minus the type II error rate. | – | [w02](weeks/w02/README.md) |
+| **Welch's t-test** | A two-sample test of equal means that does not assume equal variances, with Welch-Satterthwaite degrees of freedom. | – | [w02](weeks/w02/README.md) |
+| **Family-wise error rate (FWER)** | The probability of at least one false positive among many tests; Bonferroni controls it by testing each at alpha/m. | Buy enough lottery tickets and someone wins. | [w02](weeks/w02/README.md) |
+| **False discovery rate (FDR)** | The expected fraction of false positives among the rejected hypotheses; the Benjamini-Hochberg step-up procedure controls it. | – | [w02](weeks/w02/README.md) |
+| **Peeking** | Checking a test repeatedly and stopping at the first significant result, which inflates the false-positive rate far above alpha. | Opening the oven every minute and declaring the cake done the first time it looks brown. | [w02](weeks/w02/README.md) |
+| **Pocock boundary** | One constant z threshold used at every interim look, chosen so that the chance of ever crossing it under the null is alpha. | – | [w02](weeks/w02/README.md) |
+| **Bootstrap** | Estimating the sampling distribution of a statistic by recomputing it on samples drawn with replacement from the data. | Studying your catch by redrawing fish from your own bucket when you can't go back to the lake. | [w02](weeks/w02/README.md) |
+| **BCa interval** | A bootstrap interval whose quantile levels are adjusted for median bias (z0) and skewness (the jackknife acceleration a). | – | [w02](weeks/w02/README.md) |
+| **Calibration** | Agreement between predicted probabilities and observed frequencies: of all cases predicted at 70%, about 70% are positive. | A forecaster whose 70% days rain 70% of the time. | [w02](weeks/w02/README.md) |
+| **Expected calibration error (ECE)** | The average gap between mean prediction and observed rate across probability bins, weighted by the share of predictions in each bin. | – | [w02](weeks/w02/README.md) |
+| **Brier score** | The mean squared difference between predicted probabilities and 0/1 outcomes; a proper scoring rule. | – | [w02](weeks/w02/README.md) |
+| **Coverage** | The probability that an interval procedure contains the true parameter; a 95% interval should cover 95% of the time. | – | [w02](weeks/w02/README.md) |
+| **Overfitting** | Memorizing the training data instead of learning the pattern | A student who memorized past exams but can't solve new problems | [w03](weeks/w03/README.md) |
+| **Underfitting** | The model is too simple to capture the pattern | Fitting a straight line to a curve | [w03](weeks/w03/README.md) |
+| **Bias vs. variance** | Error from being too simple vs. too sensitive to the particular data | An archer who always misses left vs. one whose arrows scatter everywhere | [w03](weeks/w03/README.md) |
+| **Train / validation / test split** | Data you learn from / tune on / report the final score on | Homework / practice exam / the real exam | [w03](weeks/w03/README.md) |
+| **Cross-validation** | Rotating which part of the data is used for validation, then averaging | Taking several practice exams instead of one | [w03](weeks/w03/README.md) |
+| **Data leakage** | Information about the answer sneaks into the training inputs | Peeking at the answer key | [w03](weeks/w03/README.md) |
+| **Precision / recall** | Of the items flagged, how many were right / of all the right items, how many were found | A fishing net that catches only fish (precision) vs. catches every fish (recall) | [w03](weeks/w03/README.md) |
+| **Decision tree / gradient boosting** | Yes/no questions arranged in a tree / many small trees, each fixing the previous ones' mistakes | 20 Questions / a team of specialists who each fix the last one's errors | [w03](weeks/w03/README.md) |
+| **Target encoding** | Replacing a category by the (smoothed) mean target of its rows; it must be computed out of fold to avoid leaking each row's own label. | – | [w03](weeks/w03/README.md) |
+| **Kernel (SVM)** | A function k(x, z) equal to a dot product of feature maps, phi(x) . phi(z), so a linear method in feature space can run without ever building the features; valid exactly when every kernel matrix is positive semidefinite. | A concierge who tells you how similar two guests are without opening their files. | [w03](weeks/w03/README.md) |
+| **Representer theorem** | For a loss plus an L2 penalty, the optimal weights are a combination of the training points' feature vectors, so the model is a weighted sum of kernels centered at the training points. | – | [w03](weeks/w03/README.md) |
+| **Support vector machine** | A maximum-margin classifier fit with the hinge loss; only the training points on or inside the margin (the support vectors) determine it. | The widest empty street between two neighborhoods, held in place by the houses on its edges. | [w03](weeks/w03/README.md) |
+| **KKT conditions** | The optimality conditions of a constrained problem; for the SVM they say each point is either outside the margin with zero multiplier, exactly on it, or inside it with the multiplier at C. | – | [w03](weeks/w03/README.md) |
+| **SMO** | Sequential minimal optimization: solving the SVM dual by repeatedly optimizing two multipliers at a time in closed form, which keeps the equality constraint satisfied. | – | [w03](weeks/w03/README.md) |
+| **CART** | Classification and regression trees grown greedily by choosing, at each node, the feature and threshold that most reduce squared error (regression) or impurity (classification). | Twenty questions with your data. | [w03](weeks/w03/README.md) |
+| **Random forest** | An average of many deep trees, each grown on a bootstrap sample with a random subset of features considered at each split, which lowers variance by decorrelating the trees. | – | [w03](weeks/w03/README.md) |
+| **XGBoost gain** | The drop in the second-order regularized objective from splitting a leaf: one half of G_L^2/(H_L+lambda) + G_R^2/(H_R+lambda) - G^2/(H+lambda), minus gamma. | – | [w03](weeks/w03/README.md) |
+| **Shrinkage** | Scaling every new tree in boosting by a learning rate below one, trading more rounds for better generalization. | – | [w03](weeks/w03/README.md) |
+| **k-means++** | Seeding k-means by picking each new center with probability proportional to its squared distance from the nearest center already chosen. | – | [w03](weeks/w03/README.md) |
+| **EM algorithm** | Maximizing a likelihood with hidden variables by alternating an E-step (compute the posterior over the hidden variables) and an M-step (refit the parameters to it); the likelihood never decreases. | Guess who belongs where, refit, guess again. | [w03](weeks/w03/README.md) |
+| **ROC AUC** | The probability that a random positive scores above a random negative (ties count one half), equal to the area under the ROC curve. | – | [w03](weeks/w03/README.md) |
+| **Double descent** | Test error that peaks at the interpolation threshold, where a model first fits its training data exactly, and then falls again as capacity keeps growing. | A rope through fixed rings: with barely enough rope it zigzags, with plenty you can choose a gentle path. | [w03](weeks/w03/README.md) |
+| **Minimum-norm solution** | Among all weight vectors that fit the training data equally well, the one with the smallest Euclidean norm, given by the pseudo-inverse and reached by gradient descent from zero. | – | [w03](weeks/w03/README.md) |
+| **Learning rate** | How big each downhill step is | Stride length: too big and you overshoot, too small and it takes forever | [w04](weeks/w04/README.md) |
+| **Neuron / layer** | Weighted sum followed by a nonlinearity / many of those side by side | One voter / a committee | [w04](weeks/w04/README.md) |
+| **Activation (ReLU, tanh, GELU)** | The "bend" applied after each layer | Without it, the whole deep network collapses into one straight line | [w04](weeks/w04/README.md) |
+| **Backpropagation** | Using the chain rule to compute every weight's gradient, from the output backwards | Tracing blame for a mistake back through a chain of command | [w04](weeks/w04/README.md) |
+| **Initialization** | The starting values of the weights | Where you start on the hill. A bad start can leave you stuck. | [w04](weeks/w04/README.md) |
+| **Logits / softmax** | Raw scores for each possible next token / turning those scores into probabilities | Votes / vote shares that add up to 100% | [w04](weeks/w04/README.md) |
+| **Computation graph** | A directed acyclic graph recording every primitive operation of a forward pass, with each node's inputs as its parents. | A recipe written down step by step, so you can trace any mistake back to the step that caused it. | [w04](weeks/w04/README.md) |
+| **Adjoint** | The derivative of the final scalar loss with respect to an intermediate value, stored in the shape of that value (what .grad holds). | How much of the bill each item on the receipt is responsible for. | [w04](weeks/w04/README.md) (also [h2](weeks/h2/README.md)) |
+| **Reverse-mode automatic differentiation** | Computing every input's gradient in one backward sweep over the recorded graph, by chaining vector-Jacobian products from the output back. | Walking the receipt once from the total instead of repricing each item. | [w04](weeks/w04/README.md) (also [h2](weeks/h2/README.md)) |
+| **Forward-mode automatic differentiation** | Carrying a derivative along with each value during the forward pass; one pass gives the derivative along one input direction (a Jacobian-vector product). | – | [w04](weeks/w04/README.md) (also [h2](weeks/h2/README.md)) |
+| **Topological order** | An ordering of a graph's nodes in which every node comes after all of its parents; reversed, it lets backprop finish each node's gradient before using it. | Getting dressed: socks before shoes. | [w04](weeks/w04/README.md) |
+| **Gradient accumulation** | Adding, not overwriting, each contribution to a gradient, both for a value used several times in one graph and for leaves across several backward calls. | – | [w04](weeks/w04/README.md) (also [w09](weeks/w09/README.md), [w13](weeks/w13/README.md)) |
+| **Unbroadcast** | Summing a gradient over the axes that broadcasting added or stretched, so it has the shape of the original input. | A value copied to every row collects the bill from every row. | [w04](weeks/w04/README.md) |
+| **Scatter-add** | Adding each row of a gradient into the table row its index points to, summing over repeated indices; the backward pass of an embedding lookup. | – | [w04](weeks/w04/README.md) |
+| **Label smoothing** | Training against the target distribution (1 - eps) one-hot + eps / C instead of the one-hot vector, which keeps the logits finite. | Telling a student the answer is almost certainly B, so they never become absolutely certain. | [w04](weeks/w04/README.md) (also [w05](weeks/w05/README.md), [w07](weeks/w07/README.md)) |
+| **Fan-in and fan-out** | The number of inputs each output unit of a layer sums over, and the number of outputs each input feeds; for a conv they include the kernel area. | – | [w04](weeks/w04/README.md) |
+| **Glorot (Xavier) initialization** | Weights with variance 2 / (fan_in + fan_out), which keeps forward and backward variance roughly constant for tanh-like layers near zero. | – | [w04](weeks/w04/README.md) |
+| **He (Kaiming) initialization** | Weights with variance 2 / fan_in (or 2 / fan_out), which makes up for ReLU passing on only half of the second moment. | Each pump in a leaky pipeline pushing twice as hard to make up for losing half its flow. | [w04](weeks/w04/README.md) |
+| **Gain** | The factor PyTorch multiplies 1 / sqrt(fan) by for a given nonlinearity: sqrt(2) for ReLU, 5/3 for tanh, 1 for linear. | – | [w04](weeks/w04/README.md) |
+| **Activation checkpointing** | Keeping only some layers' activations during the forward pass and recomputing the rest during backward, trading about one extra forward pass for O(sqrt(L)) activation memory. | Dropping a breadcrumb every few steps and re-walking each stretch on the way back. | [w04](weeks/w04/README.md) (also [w10](weeks/w10/README.md)) |
+| **Gradient check** | Comparing an analytic gradient with central differences (f(x + h) - f(x - h)) / 2h in float64, using the relative error. | – | [w04](weeks/w04/README.md) |
+| **Epoch / batch** | One full pass over the data / a chunk of examples processed together | One read-through of the textbook / one page at a time | [w05](weeks/w05/README.md) |
+| **Optimizer (SGD, Adam, AdamW)** | The rule for how gradients update the weights | The driving style: Adam adapts its speed per road | [w05](weeks/w05/README.md) |
+| **BatchNorm / LayerNorm** | Rescaling activations to a stable range | Volume normalization so no signal is too loud or too quiet | [w05](weeks/w05/README.md) |
+| **Residual (skip) connection** | Adding a layer's input to its output | An express lane that lets signals and gradients bypass the traffic | [w05](weeks/w05/README.md) |
+| **Dropout / regularization** | Ways to discourage memorization | Practicing with random teammates benched so nobody becomes a crutch | [w05](weeks/w05/README.md) |
+| **CNN** | A network that slides small filters over an image | A magnifying glass scanning for edges, then shapes, then objects | [w05](weeks/w05/README.md) |
+| **Transfer learning** | Starting from a model trained on a big dataset, then fine-tuning | Hiring an experienced chef and teaching them your menu | [w05](weeks/w05/README.md) |
+| **Convolution layer** | A layer that slides one small set of learned filters over every position of an image, so the same weights detect the same pattern anywhere. | A stamp you press at every spot on the page. | [w05](weeks/w05/README.md) |
+| **Receptive field** | The patch of the input image that one output unit can see, which grows with every conv or pooling layer. | How much of the field a player can see from their position on the stands. | [w05](weeks/w05/README.md) |
+| **im2col** | Rewriting a convolution as one matrix multiply by copying every input patch into a column of a matrix. | – | [w05](weeks/w05/README.md) (also [h3](weeks/h3/README.md)) |
+| **Transposed convolution** | The adjoint of a convolution: each input value scatters a scaled copy of the kernel onto the output; it is the conv's gradient with respect to its input. | Running the stamp backwards: each ink dot spreads back into a stamp-shaped patch. | [w05](weeks/w05/README.md) |
+| **Bias correction (Adam)** | Dividing Adam's running averages by 1 - beta^t to undo their bias toward zero from starting at zero. | Correcting a thermometer that starts at zero and warms up slowly. | [w05](weeks/w05/README.md) (also [w09](weeks/w09/README.md), [h3](weeks/h3/README.md)) |
+| **Decoupled weight decay (AdamW)** | Shrinking every weight by the same fraction each step, outside the adaptive update, instead of adding an L2 term to the gradient. | A leash that pulls equally hard on any terrain. | [w05](weeks/w05/README.md) (also [w09](weeks/w09/README.md)) |
+| **Learning-rate warmup** | Starting training with a small learning rate and raising it over the first steps, before the main schedule decays it. | Letting the clutch out slowly so the engine doesn't stall. | [w05](weeks/w05/README.md) (also [w09](weeks/w09/README.md)) |
+| **Test-time augmentation (TTA)** | Averaging a model's predictions over several transformed copies of each test image, such as its mirror image and small shifts. | Asking for a second and third opinion before deciding. | [w05](weeks/w05/README.md) |
+| **Patch whitening** | A frozen first conv layer whose filters decorrelate and rescale the pixel patches, so every direction in patch space arrives at the same variance. | An equalizer that sets every frequency band to the same level. | [w05](weeks/w05/README.md) |
+| **Lookahead** | Keeping a slow copy of the weights and, every few steps, moving it toward the fast weights and restarting the fast weights from it. | – | [w05](weeks/w05/README.md) |
 
-## 2. Deep learning (Weeks 4–6)
+## 2. Phase 2: Sequence models (w06–w07)
 
-| Term | Plain English | Think of it as… |
-|---|---|---|
-| **Neuron / layer** | Weighted sum followed by a nonlinearity / many of those side by side | One voter / a committee |
-| **Activation (ReLU, tanh, GELU)** | The "bend" applied after each layer | Without it, the whole deep network collapses into one straight line |
-| **Backpropagation** | Using the chain rule to compute every weight's gradient, from the output backwards | Tracing blame for a mistake back through a chain of command |
-| **Epoch / batch** | One full pass over the data / a chunk of examples processed together | One read-through of the textbook / one page at a time |
-| **Optimizer (SGD, Adam, AdamW)** | The rule for how gradients update the weights | The driving style: Adam adapts its speed per road |
-| **Initialization** | The starting values of the weights | Where you start on the hill. A bad start can leave you stuck. |
-| **BatchNorm / LayerNorm** | Rescaling activations to a stable range | Volume normalization so no signal is too loud or too quiet |
-| **Residual (skip) connection** | Adding a layer's input to its output | An express lane that lets signals and gradients bypass the traffic |
-| **Dropout / regularization** | Ways to discourage memorization | Practicing with random teammates benched so nobody becomes a crutch |
-| **CNN** | A network that slides small filters over an image | A magnifying glass scanning for edges, then shapes, then objects |
-| **Transfer learning** | Starting from a model trained on a big dataset, then fine-tuning | Hiring an experienced chef and teaching them your menu |
+| Term | Plain English | Think of it as… | Taught in |
+|---|---|---|---|
+| **Embedding** | A vector representing a token or text, where similar meanings are nearby | GPS coordinates on a map of meaning | [w06](weeks/w06/README.md) |
+| **Language model** | Predicts the next token given the previous ones | Autocomplete on steroids | [w06](weeks/w06/README.md) |
+| **Temperature** | How random the sampling is | Low means cautious and predictable; high means creative and chaotic | [w06](weeks/w06/README.md) (also [w17](weeks/w17/README.md)) |
+| **Perplexity / NLL** | How surprised the model is by real text (lower is better) | How often your autocomplete guesses wrong | [w06](weeks/w06/README.md) |
+| **Distributional hypothesis** | A word's meaning is reflected in the words that tend to appear near it, so co-occurrence statistics can stand in for meaning. | You can guess a stranger's job from the people they eat lunch with. | [w06](weeks/w06/README.md) |
+| **Skip-gram** | word2vec's objective of predicting each word within a window from the center word, which turns raw text into (center, context) training pairs. | – | [w06](weeks/w06/README.md) |
+| **Dynamic window** | word2vec's trick of drawing the window radius uniformly from 1 to the maximum for every center word, which down-weights distant contexts linearly. | – | [w06](weeks/w06/README.md) |
+| **Negative sampling (SGNS)** | Replacing the full softmax with k binary logistic tasks: score the true context word high and k words drawn from unigram^(3/4) low. | Learning a face by telling it apart from a few random strangers, not from everyone on Earth. | [w06](weeks/w06/README.md) |
+| **Subsampling of frequent words** | Randomly dropping each occurrence of word w with probability 1 - sqrt(t / f(w)) before making pairs, so words like 'the' stop dominating training. | – | [w06](weeks/w06/README.md) |
+| **Hierarchical softmax** | A softmax computed as a product of binary decisions along a word's path in a binary (Huffman) tree, costing O(log V) per word. | Twenty questions instead of reading out the whole dictionary. | [w06](weeks/w06/README.md) |
+| **Pointwise mutual information (PMI)** | log P(w, c) / (P(w) P(c)): how much more often two words co-occur than they would by chance. | – | [w06](weeks/w06/README.md) |
+| **Shifted positive PMI (SPPMI)** | max(PMI - log k, 0), the matrix that SGNS with k negatives implicitly factorizes (Levy and Goldberg 2014). | – | [w06](weeks/w06/README.md) |
+| **3CosAdd** | The analogy rule a : b :: c : ? answered by the word closest in cosine to b - a + c, excluding a, b and c. | king - man + woman lands near queen. | [w06](weeks/w06/README.md) |
+| **Bits per character** | A character model's average negative log-likelihood in base 2, the loss in nats divided by ln 2. | – | [w06](weeks/w06/README.md) |
+| **Backpropagation through time (BPTT)** | Backpropagation on an RNN unrolled over the sequence, where the hidden-state gradient is multiplied by the recurrent Jacobian once per step. | – | [w06](weeks/w06/README.md) |
+| **Truncated BPTT** | Carrying the hidden state across fixed-length chunks of a long stream but detaching it at each chunk edge, so gradients flow back at most one chunk. | Reading a book with your memory intact but only correcting your understanding of the current chapter. | [w06](weeks/w06/README.md) |
+| **Gradient clipping** | Rescaling the gradient so its global norm is at most a threshold, after backward and before the optimizer step; it caps exploding gradients but cannot revive vanishing ones. | A speed limiter on the update. | [w06](weeks/w06/README.md) (also [w09](weeks/w09/README.md)) |
+| **LSTM** | A recurrent cell with input, forget and output gates around an additively updated cell state, which lets gradients survive many steps when the forget gate is near 1. | A conveyor belt that items ride unchanged unless a gate takes them off or puts new ones on. | [w06](weeks/w06/README.md) |
+| **Constant error carousel** | The LSTM's cell-state path, whose derivative is the forget gate rather than a squashed weight matrix, so error can flow back unchanged. | – | [w06](weeks/w06/README.md) |
+| **Attention** | Each token takes a weighted mix of information from other tokens | In a meeting, everyone listens most to whoever is relevant to them | [w07](weeks/w07/README.md) |
+| **Query / Key / Value** | What I'm looking for / what I contain / what I'll share | A search query / a document's title / the document's content | [w07](weeks/w07/README.md) |
+| **Multi-head attention** | Several attention operations run in parallel, each learning different relations | Several readers each focused on something different: grammar, names, topic | [w07](weeks/w07/README.md) |
+| **Causal mask** | Prevents tokens from seeing future tokens | Covering the rest of the page while reading line by line | [w07](weeks/w07/README.md) |
+| **Positional encoding** | Tells the model the order of the tokens | Page numbers on shuffled pages | [w07](weeks/w07/README.md) |
+| **Transformer** | Stacked blocks of attention + MLP + residual connections + normalization | The engine inside every modern LLM | [w07](weeks/w07/README.md) |
+| **KV cache** | Saved Keys and Values from earlier tokens, so they aren't recomputed | Notes from earlier in a conversation, so you don't reread it all | [w07](weeks/w07/README.md) (also [w11](weeks/w11/README.md), [w23](weeks/w23/README.md), [h1](weeks/h1/README.md)) |
+| **FlashAttention** | Attention computed in tiles so the N×N score matrix never reaches HBM | Solving a giant puzzle section by section on the counter | [w07](weeks/w07/README.md) (also [w10](weeks/w10/README.md)) |
+| **Additive (Bahdanau) attention** | Attention whose score is a small neural network, v^T tanh(W s + U h), of the decoder state and each encoder annotation. | Reopening the source sentence at every word you translate. | [w07](weeks/w07/README.md) |
+| **Scaled dot-product attention** | softmax(Q K^T / sqrt(d_k)) V; the scaling keeps the scores at unit variance so the softmax doesn't saturate. | – | [w07](weeks/w07/README.md) |
+| **Self-attention** | Attention in which the queries, keys and values all come from the same sequence. | Every word in a sentence reading every other word. | [w07](weeks/w07/README.md) |
+| **Cross-attention** | Attention in which the queries come from one sequence (the decoder) and the keys and values from another (the encoder output). | – | [w07](weeks/w07/README.md) |
+| **Padding mask** | A mask that stops every query from attending to padding keys in a batch of unequal-length sequences. | – | [w07](weeks/w07/README.md) |
+| **Residual stream** | The running hidden state that every sublayer reads and adds its output to, x + F(x), giving gradients an identity path through the network. | A shared whiteboard that each layer writes notes on but never erases. | [w07](weeks/w07/README.md) |
+| **Pre-LN and Post-LN** | Where LayerNorm sits in a block: Post-LN normalizes after the residual add, LN(x + F(x)); Pre-LN normalizes the sublayer input, x + F(LN(x)), and trains without warmup. | – | [w07](weeks/w07/README.md) |
+| **Beam search** | Decoding that keeps the k most probable prefixes at every step instead of only the single best token. | Exploring a few promising paths at once instead of always taking the steepest one. | [w07](weeks/w07/README.md) |
+| **Online softmax** | Computing a softmax-weighted sum in one streaming pass by keeping a running maximum, a running denominator and a running output, rescaled whenever the maximum grows. | Rescaling your savings whenever the exchange rate jumps. | [w07](weeks/w07/README.md) (also [w10](weeks/w10/README.md), [h4](weeks/h4/README.md)) |
+| **Weight tying** | Using the token-embedding matrix also as the output layer's weights. | – | [w07](weeks/w07/README.md) (also [w08](weeks/w08/README.md)) |
 
-## 3. LLMs (Weeks 5–9)
+## 3. Phase 3: Pretraining (w08–w12)
 
-| Term | Plain English | Think of it as… |
-|---|---|---|
-| **Token** | The chunk of text an LLM reads: a word, part of a word, or a symbol | The LEGO bricks of text |
-| **Tokenizer / BPE** | Splits text into tokens. BPE builds its vocabulary by merging frequent pairs. | Inventing abbreviations for the letter combinations you write most often |
-| **Embedding** | A vector representing a token or text, where similar meanings are nearby | GPS coordinates on a map of meaning |
-| **Language model** | Predicts the next token given the previous ones | Autocomplete on steroids |
-| **Logits / softmax** | Raw scores for each possible next token / turning those scores into probabilities | Votes / vote shares that add up to 100% |
-| **Temperature** | How random the sampling is | Low means cautious and predictable; high means creative and chaotic |
-| **Attention** | Each token takes a weighted mix of information from other tokens | In a meeting, everyone listens most to whoever is relevant to them |
-| **Query / Key / Value** | What I'm looking for / what I contain / what I'll share | A search query / a document's title / the document's content |
-| **Multi-head attention** | Several attention operations run in parallel, each learning different relations | Several readers each focused on something different: grammar, names, topic |
-| **Causal mask** | Prevents tokens from seeing future tokens | Covering the rest of the page while reading line by line |
-| **Positional encoding** | Tells the model the order of the tokens | Page numbers on shuffled pages |
-| **Transformer** | Stacked blocks of attention + MLP + residual connections + normalization | The engine inside every modern LLM |
-| **Context window** | The maximum number of tokens the model can see at once | The size of its working desk |
-| **Pretraining** | Next-token prediction on a huge amount of text | Reading the whole library |
-| **Perplexity / NLL** | How surprised the model is by real text (lower is better) | How often your autocomplete guesses wrong |
-| **SFT (supervised fine-tuning)** | Training on instruction → ideal-response examples | Apprenticeship with worked examples |
-| **RLHF / DPO** | Tuning the model toward answers people prefer (DPO does it without RL) | A coach saying "this answer is better than that one" |
-| **LoRA / QLoRA** | Training small add-on matrices instead of all the weights (QLoRA also stores the base model in 4-bit) | Sticky notes on a textbook instead of rewriting it |
-| **KV cache** | Saved Keys and Values from earlier tokens, so they aren't recomputed | Notes from earlier in a conversation, so you don't reread it all |
-| **Prefill vs. decode** | Processing the prompt all at once vs. generating one token at a time | Reading the question vs. writing the answer word by word |
-| **Quantization** | Storing weights in fewer bits (16 → 8 → 4) | Compressing a photo: much smaller, slightly blurrier |
-| **Hallucination** | Fluent but false output | Confidently making things up |
-| **Scaling laws** | Loss falls predictably as model size, data and compute grow | A reliable exchange rate between compute and quality |
+| Term | Plain English | Think of it as… | Taught in |
+|---|---|---|---|
+| **Token** | The chunk of text an LLM reads: a word, part of a word, or a symbol | The LEGO bricks of text | [w08](weeks/w08/README.md) |
+| **Tokenizer / BPE** | Splits text into tokens. BPE builds its vocabulary by merging frequent pairs. | Inventing abbreviations for the letter combinations you write most often | [w08](weeks/w08/README.md) |
+| **Pretraining** | Next-token prediction on a huge amount of text | Reading the whole library | [w08](weeks/w08/README.md) |
+| **Merge rank** | A merge's position in the learned merge list; encoding repeatedly applies the adjacent pair with the lowest rank, which gives the same result as replaying the merges in order. | – | [w08](weeks/w08/README.md) |
+| **Byte-level BPE** | BPE whose base vocabulary is the 256 byte values of UTF-8, so every string can be encoded and no token is ever unknown. | – | [w08](weeks/w08/README.md) |
+| **Pre-tokenization** | Splitting text with a regex into pieces (words with their leading space, digit runs, punctuation, whitespace) that BPE merges may never cross. | Cutting a sentence into words before the stenographer starts, so no sign ever spans two words. | [w08](weeks/w08/README.md) |
+| **Special token** | A reserved token such as <\|endoftext\|> that is matched before pre-tokenization, never merged with its neighbors, and never produced from ordinary text by accident. | – | [w08](weeks/w08/README.md) |
+| **UTF-8 continuation byte** | A byte of the form 10xxxxxx that can only appear inside a multi-byte character, which lets a decoder find character boundaries anywhere in a stream. | – | [w08](weeks/w08/README.md) |
+| **Bytes per token** | A tokenizer's compression ratio: the UTF-8 bytes of a text divided by the number of tokens it encodes to, computed as total over total. | – | [w08](weeks/w08/README.md) |
+| **Bits per byte (BPB)** | The total negative log-likelihood of a text in bits divided by its number of bytes; unlike per-token loss or perplexity, it compares models with different tokenizers. | Paying per kilogram instead of per parcel, so the size of the parcels stops mattering. | [w08](weeks/w08/README.md) (also [w17](weeks/w17/README.md)) |
+| **Unigram language-model tokenizer** | A tokenizer that gives each piece a probability, encodes by finding the most probable segmentation with Viterbi, and trains the probabilities with EM and pruning (Kudo 2018). | – | [w08](weeks/w08/README.md) |
+| **BPE-dropout** | A training-time regularizer that randomly skips merge candidates while encoding, so the model sees several segmentations of the same word. | – | [w08](weeks/w08/README.md) |
+| **Token healing** | Removing the last token of a prompt and constraining the first generated token to start with the removed bytes, so generation is not stuck at an unusual token boundary. | – | [w08](weeks/w08/README.md) |
+| **Entropy patching** | The Byte Latent Transformer's rule for grouping bytes into patches: start a new patch where a small byte model's next-byte entropy is high or jumps up. | A reader who skims predictable stretches and slows down at surprises. | [w08](weeks/w08/README.md) |
+| **Sequence packing** | Concatenating documents, separated by an end-of-text token, into fixed-length training rows instead of padding each document. | Packing a suitcase with several small items instead of one per bag. | [w08](weeks/w08/README.md) (also [w13](weeks/w13/README.md)) |
+| **Document mask** | An attention mask that lets a token attend only to earlier tokens of its own document inside a packed row. | – | [w08](weeks/w08/README.md) |
+| **Scaled residual initialization** | GPT-2's rule of dividing the initial standard deviation of each residual-stream output projection by sqrt(N), N the number of residual layers, so the stream's variance does not grow with depth. | – | [w08](weeks/w08/README.md) |
+| **Warmup-stable-decay (WSD)** | A schedule that holds the learning rate constant after warmup and decays it only in a final cooldown, so a run can be extended or cooled down from any checkpoint. | Cruise at highway speed and brake only for your exit, which you can choose later. | [w09](weeks/w09/README.md) |
+| **Edge of stability** | The regime where training sits at the largest learning rate the local curvature allows: eta * sharpness near 2 for gradient descent, and near 38 for Adam-style momentum with beta1 = 0.9. | – | [w09](weeks/w09/README.md) |
+| **Model FLOPs utilization (MFU)** | The FLOP/s a training run achieves on the model's own math, 6N + 12LdT per token, divided by the hardware's dense peak FLOP/s. | The speedometer reading divided by the car's top speed. | [w09](weeks/w09/README.md) (also [w17](weeks/w17/README.md)) |
+| **z-loss** | An auxiliary loss c * (log Z)^2 on the softmax normalizer that keeps logits from drifting upward together, used by PaLM with c = 1e-4. | A gentle spring that pulls the logits' common level back to zero. | [w09](weeks/w09/README.md) |
+| **Master weights** | A float32 copy of the parameters that receives the optimizer updates, while forward and backward matmuls run in bfloat16. | – | [w09](weeks/w09/README.md) |
+| **Stochastic rounding** | Rounding up or down at random with probabilities proportional to closeness, so the rounded value is correct on average and tiny updates are not lost. | Rounding a 2.3-cent charge to 3 cents 30% of the time and 2 cents otherwise. | [w09](weeks/w09/README.md) |
+| **Muon** | An optimizer for hidden weight matrices that replaces the momentum matrix by an approximation of its orthogonal polar factor U V^T, computed with a few Newton-Schulz iterations. | A mixing desk that keeps which instruments play but sets every fader to the same level. | [w09](weeks/w09/README.md) |
+| **Newton-Schulz iteration** | An odd matrix polynomial applied repeatedly to push every singular value of a matrix towards 1 using only matmuls. | – | [w09](weeks/w09/README.md) |
+| **Gradient noise scale** | The ratio tr(Sigma) / \|G\|^2 of per-example gradient noise to the squared true gradient, which estimates the critical batch size beyond which larger batches give diminishing returns. | – | [w09](weeks/w09/README.md) |
+| **Critical batch size** | The batch size at which training needs twice the minimum number of steps and twice the minimum number of examples; below it, doubling the batch nearly halves the steps. | – | [w09](weeks/w09/README.md) (also [h1](weeks/h1/README.md)) |
+| **Arithmetic intensity** | FLOPs per byte moved | Dishes cooked per delivery truck | [w10](weeks/w10/README.md) (also [w23](weeks/w23/README.md), [h1](weeks/h1/README.md), [h3](weeks/h3/README.md), [h5](weeks/h5/README.md)) |
+| **Roofline** | Speed = min(compute limit, intensity × bandwidth) | You're limited by either the chef or the delivery trucks | [w10](weeks/w10/README.md) (also [h1](weeks/h1/README.md)) |
+| **HBM / SRAM** | Big, slower off-chip memory / small, fast on-chip memory | The warehouse / the countertop | [w10](weeks/w10/README.md) |
+| **Kernel fusion** | Doing several operations in one kernel so data stays on-chip | Chopping, seasoning and frying without putting the food back in the fridge in between | [w10](weeks/w10/README.md) (also [h1](weeks/h1/README.md)) |
+| **Triton** | A Python language for writing GPU kernels at the block level | High-level kitchen instructions that a sous-chef expands into details | [w10](weeks/w10/README.md) |
+| **Warm-up (benchmarking)** | Untimed runs before measuring, so one-time costs such as compilation, autotuning, memory allocation and communicator setup are not counted. | – | [w10](weeks/w10/README.md) |
+| **Bottom-right causal alignment** | For causal attention with fewer queries than keys, aligning the mask so the last query sees every key: query i may attend to key j when j <= i + (N_k - N_q). | – | [w10](weeks/w10/README.md) |
+| **Collective** | A communication operation that every process in a group calls together, such as all-reduce, reduce-scatter, all-gather or broadcast. | – | [w10](weeks/w10/README.md) |
+| **Ring all-reduce** | An all-reduce done as a reduce-scatter then an all-gather around a ring of n ranks, each sending 2(n-1)/n of the data, so its time barely grows with n for large messages. | Passing a stack of forms around a table so each person adds their numbers to one page at a time. | [w10](weeks/w10/README.md) (also [h8](weeks/h8/README.md)) |
+| **Alpha-beta model** | A communication cost model in which sending s bytes takes alpha + s * beta: a fixed latency alpha plus the bytes divided by bandwidth 1/beta. | A road trip's time is the time to start the car plus the distance divided by the speed. | [w10](weeks/w10/README.md) (also [h8](weeks/h8/README.md)) |
+| **Bus bandwidth (busbw)** | nccl-tests' bandwidth figure that multiplies algorithm bandwidth S/t by the collective's traffic factor (2(n-1)/n for all-reduce), so it can be compared with the hardware link speed at any world size. | – | [w10](weeks/w10/README.md) (also [h8](weeks/h8/README.md)) |
+| **Distributed data parallel (DDP)** | Training where every rank holds a full model copy, processes a different slice of the batch, and averages gradients with an all-reduce before the optimizer step. | – | [w10](weeks/w10/README.md) |
+| **Gradient bucketing** | Grouping gradients into buckets of a fixed byte size and all-reducing each bucket as soon as all its gradients are ready, which amortizes per-call latency and overlaps communication with the rest of backward. | Mailing letters in batches as each bag fills, instead of one trip per letter or one trip at the end. | [w10](weeks/w10/README.md) |
+| **Overlap efficiency** | The fraction of the hideable communication that overlapping actually hides: (T_naive - T_overlap) / min(T_comm, T_backward). | – | [w10](weeks/w10/README.md) |
+| **ZeRO** | Zero Redundancy Optimizer: sharding the optimizer state (stage 1), gradients (stage 2) and parameters (stage 3) across data-parallel ranks instead of replicating them. | A study group that splits a textbook's chapters instead of everyone buying the whole book. | [w10](weeks/w10/README.md) |
+| **Reduce-scatter** | A collective that sums inputs across ranks and leaves each rank with one distinct slice of the result; followed by an all-gather it equals an all-reduce. | – | [w10](weeks/w10/README.md) (also [h8](weeks/h8/README.md)) |
+| **FSDP** | PyTorch's Fully Sharded Data Parallel, an implementation of ZeRO stage 3 that all-gathers each layer's parameters just before use and reduce-scatters its gradients. | – | [w10](weeks/w10/README.md) |
+| **Pipeline bubble** | The idle time in pipeline parallelism while stages wait for the first micro-batch to arrive or the last to drain, a fraction (K-1)/(M+K-1) for K stages and M micro-batches. | An assembly line where the last station waits for the first car and the first station sits idle at the end of the shift. | [w10](weeks/w10/README.md) (also [h8](weeks/h8/README.md)) |
+| **Context window** | The maximum number of tokens the model can see at once | The size of its working desk | [w11](weeks/w11/README.md) |
+| **Scaling laws** | Loss falls predictably as model size, data and compute grow | A reliable exchange rate between compute and quality | [w11](weeks/w11/README.md) |
+| **Compute-optimal** | The model size and token count that reach the lowest loss for a fixed training compute budget C, about 6ND FLOPs. | Splitting fixed study hours between a bigger notebook and more practice problems. | [w11](weeks/w11/README.md) |
+| **Chinchilla rule** | Hoffmann et al.'s finding that parameters and training tokens should grow at about the same rate with compute, about 20 tokens per parameter at the optimum. | – | [w11](weeks/w11/README.md) |
+| **IsoFLOP profile** | Final losses of several model sizes all trained with the same FLOP budget, plotted against log model size; its minimum is the compute-optimal size for that budget (Chinchilla Approach 2). | – | [w11](weeks/w11/README.md) |
+| **Parametric loss fit** | Fitting L(N, D) = E + A / N^alpha + B / D^beta to many runs with a Huber loss on log L (Chinchilla Approach 3), from which the optimal N and D follow in closed form. | – | [w11](weeks/w11/README.md) |
+| **Irreducible loss** | The term E in a parametric scaling law: the loss no model size or amount of data removes, roughly the entropy of the text. | – | [w11](weeks/w11/README.md) |
+| **6ND** | The approximate training cost of a dense transformer: 2 FLOPs per parameter per token forward and 4 backward, plus an attention term 12 L T d per token that matters at long context or small width. | – | [w11](weeks/w11/README.md) |
+| **Over-training** | Training a model on far more tokens than compute-optimal, accepting a higher training cost for a smaller model that is cheaper to serve. | – | [w11](weeks/w11/README.md) |
+| **RMSNorm** | A normalization that divides a vector by its root mean square and scales it by a learned gain, with no mean subtraction and no bias. | – | [w11](weeks/w11/README.md) |
+| **RoPE** | Rotary position embedding: rotating each pair of query and key coordinates by an angle proportional to the token's position, so attention scores depend only on relative position. | Clock hands turning at different speeds; the angle between two hands depends only on how far apart the tokens are. | [w11](weeks/w11/README.md) |
+| **SwiGLU** | A gated feed-forward layer, W2 (SiLU(W1 x) * W3 x), usually with hidden width about 8/3 of the model width so its parameter count matches a 4x GELU MLP. | – | [w11](weeks/w11/README.md) |
+| **QK-norm** | Normalizing queries and keys (usually with RMSNorm per head) before the dot product, which bounds attention logits and stabilizes training. | – | [w11](weeks/w11/README.md) |
+| **Grouped-query attention (GQA)** | Attention in which each key-value head is shared by a group of query heads, shrinking the KV cache by n_heads / n_kv_heads. | Several students sharing one textbook: wear and tear on it adds up from all of them. | [w11](weeks/w11/README.md) (also [h6](weeks/h6/README.md)) |
+| **Multi-head latent attention (MLA)** | DeepSeek's attention that caches one compressed latent vector per token plus a small shared RoPE key, and reconstructs per-head keys and values from the latent with up-projections. | – | [w11](weeks/w11/README.md) |
+| **Mixture of experts (MoE)** | A layer with many feed-forward experts and a router that sends each token to a few of them, so total parameters grow without growing per-token compute. | A hospital where triage sends each patient to two specialists, not to every doctor. | [w11](weeks/w11/README.md) |
+| **Active parameters** | The parameters a token actually multiplies through in an MoE model: shared weights plus the chosen experts; they set the per-token FLOPs. | – | [w11](weeks/w11/README.md) |
+| **Auxiliary-loss-free load balancing** | DeepSeek-V3's balancing: a per-expert bias added to router scores for top-k selection only, nudged down for overloaded experts and up for idle ones after each step. | A thermostat rather than a penalty. | [w11](weeks/w11/README.md) |
+| **Expert load** | The fraction of routed tokens an expert receives; the build reports max over mean, which is 1.0 when perfectly balanced. | – | [w11](weeks/w11/README.md) |
+| **Common Crawl** | A public, monthly crawl of billions of web pages, released as WARC (raw HTTP responses), WAT (metadata) and WET (extracted plain text) files; the raw material of most open pretraining corpora. | – | [w12](weeks/w12/README.md) |
+| **WET vs WARC extraction** | WET files hold Common Crawl's own simple text extraction with all boilerplate; FineWeb and DCLM re-extract from the WARC HTML with trafilatura or resiliparse and get better models. | – | [w12](weeks/w12/README.md) |
+| **Language identification** | Predicting a document's language, usually with fastText's lid.176 character n-gram model, and keeping documents above a probability threshold (0.65 in FineWeb). | – | [w12](weeks/w12/README.md) |
+| **Heuristic quality filter** | A cheap rule on text statistics, such as word count, mean word length, the fraction of lines ending in punctuation or repeated n-grams, that removes obviously unusable pages. | – | [w12](weeks/w12/README.md) |
+| **Quality classifier** | A fast text classifier trained to tell chosen positive documents from random web pages; its score ranks the crawl, and its odds estimate the density ratio between the two. | A librarian who learned what belongs on the shelf from examples, not rules. | [w12](weeks/w12/README.md) |
+| **Shingle** | A contiguous sequence of n words (or characters) from a document; a document is represented by its set of shingles for near-duplicate detection. | – | [w12](weeks/w12/README.md) |
+| **Jaccard similarity** | The size of the intersection of two sets divided by the size of their union; 1 for identical sets, 0 for disjoint ones. | – | [w12](weeks/w12/README.md) |
+| **MinHash** | A sketch of a set that keeps, for each of k random hash functions, the minimum hash over its elements; two sets agree on an entry with probability equal to their Jaccard similarity. | Each hash function is a lottery; two sets win the same prize exactly when the winning ticket is one they share. | [w12](weeks/w12/README.md) |
+| **Locality-sensitive hashing (LSH)** | Splitting MinHash signatures into b bands of r rows and calling two documents candidates if any band matches exactly, which turns similarity into an S-shaped match probability 1 - (1 - s^r)^b. | – | [w12](weeks/w12/README.md) |
+| **Bloom filter** | A bit array with k hash functions that answers set-membership queries with no false negatives and a tunable false-positive rate, using about 9.6 bits per item at 1%. | – | [w12](weeks/w12/README.md) |
+| **Suffix array** | The start positions of all suffixes of a sequence in sorted order; with the LCP array of adjacent common-prefix lengths it finds every repeated substring above a length. | – | [w12](weeks/w12/README.md) |
+| **Exact-substring dedup (ExactSubstr)** | Removing every substring of at least k tokens that occurs more than once in the corpus, found with a suffix array (Lee et al., 2021). | – | [w12](weeks/w12/README.md) |
+| **Decontamination** | Removing training text that overlaps the evaluation sets, usually detected by shared 13-grams. | – | [w12](weeks/w12/README.md) (also [w13](weeks/w13/README.md)) |
+| **Data mixture** | The sampling weights over sources (web, code, papers, languages) used to build training batches. | – | [w12](weeks/w12/README.md) |
+| **Temperature sampling (data mixtures)** | Sampling source i with probability proportional to n_i^(1/tau): tau = 1 is proportional to size, large tau is closer to uniform and upsamples small sources. | – | [w12](weeks/w12/README.md) |
+| **UniMax** | A mixture rule that gives every source an equal share of the token budget, visiting sources from smallest to largest and capping each at a maximum number of epochs. | – | [w12](weeks/w12/README.md) |
+| **Equal-token ablation** | Training the same model with the same recipe on the same number of tokens from two versions of the data, with several seeds, so that only the data differs. | A blind taste test with identical portion sizes. | [w12](weeks/w12/README.md) |
 
-## 4. Applied LLMs (Weeks 10–12)
+## 4. Phase 4: Post-training (w13–w17)
 
-| Term | Plain English | Think of it as… |
-|---|---|---|
-| **Prompt / system prompt** | The input instructions / standing instructions that apply to every turn | The task brief / the job description |
-| **RAG** | Retrieve relevant documents and put them in the prompt | An open-book exam |
-| **Chunking** | Splitting documents into retrievable pieces | Cutting a book into index cards |
-| **Vector database / index** | Stores embeddings for fast similarity search | A library sorted by meaning instead of title |
-| **BM25** | Classic keyword-matching search | Ctrl+F with smart word weighting |
-| **Reranker** | A second model that re-orders the retrieved results more carefully | A careful editor reviewing a quick first pass |
-| **Recall@k / nDCG** | Did the right document appear in the top k? / are the best documents ranked highest? | Did the answer make the shortlist? / is it near the top? |
-| **Agent** | An LLM in a loop that calls tools until the task is done | An assistant who can use a calculator, search and code |
-| **Tool use / function calling** | The model outputs a structured call, your code runs it and returns the result | The model fills in a form, and your program does the work |
-| **Eval** | A test set plus a grader that measures quality | Unit tests for AI behavior |
-| **LLM-as-judge** | Using an LLM to grade outputs (check it against human labels) | A teaching assistant grading, spot-checked by the professor |
+| Term | Plain English | Think of it as… | Taught in |
+|---|---|---|---|
+| **SFT (supervised fine-tuning)** | Training on instruction → ideal-response examples | Apprenticeship with worked examples | [w13](weeks/w13/README.md) |
+| **LoRA / QLoRA** | Training small add-on matrices instead of all the weights (QLoRA also stores the base model in 4-bit) | Sticky notes on a textbook instead of rewriting it | [w13](weeks/w13/README.md) |
+| **Base model** | A model after pretraining only; it continues text and has no notion of turns, roles or when to stop. | An actor who has read every script but hasn't been cast in a part. | [w13](weeks/w13/README.md) |
+| **Instruction tuning** | Another name for SFT on instruction-response data. | – | [w13](weeks/w13/README.md) |
+| **Superficial Alignment Hypothesis** | LIMA's claim that nearly all knowledge comes from pretraining and alignment mostly teaches the style and format in which to use it. | – | [w13](weeks/w13/README.md) |
+| **Chat template** | The rule that turns a list of messages into one token sequence with special tokens marking each turn's role and end. | The stage directions of a script. | [w13](weeks/w13/README.md) |
+| **ChatML** | The chat template used by Qwen and others: each message is <\|im_start\|>role, a newline, the content and <\|im_end\|>. | – | [w13](weeks/w13/README.md) |
+| **Generation prompt** | The header appended after the conversation so far (<\|im_start\|>assistant and a newline) that tells the model to write the next assistant turn. | – | [w13](weeks/w13/README.md) |
+| **End-of-turn token** | The special token that closes a turn (<\|im_end\|> in ChatML); it must be a training target so the model learns to stop. | The actor's exit cue. | [w13](weeks/w13/README.md) |
+| **Loss mask** | The set of positions whose next token is trained; in code, labels of -100 mark positions to ignore. | Grading only the answers, not the questions. | [w13](weeks/w13/README.md) (also [w17](weeks/w17/README.md)) |
+| **Prefix property** | The tokenized generation prompt is an exact prefix of the tokenized full conversation, so training and inference see the same context. | – | [w13](weeks/w13/README.md) |
+| **Sum loss** | Tulu 3's choice of summing token losses instead of averaging, so that every token weighs the same however the batch is split. | – | [w13](weeks/w13/README.md) |
+| **LoRA rank** | The inner dimension r of B and A, which caps how many independent directions the update can change. | The number of brush strokes on the glass. | [w13](weeks/w13/README.md) |
+| **rsLoRA** | Rank-stabilized LoRA, which scales the update by alpha divided by the square root of r instead of by r. | – | [w13](weeks/w13/README.md) |
+| **Adapter merging** | Adding the learned update into the frozen weight after training, so inference costs the same as the base model. | – | [w13](weeks/w13/README.md) |
+| **Multi-LoRA serving** | Serving many adapters over one shared base model in the same batch, gathering each request's small A and B matrices. | – | [w13](weeks/w13/README.md) |
+| **NormalFloat4 (NF4)** | A 4-bit data type whose 16 levels are quantiles of a standard normal, normalized to [-1, 1] with an exact zero. | – | [w13](weeks/w13/README.md) |
+| **Double quantization** | Quantizing the per-block quantization constants themselves, cutting their overhead from 0.5 to about 0.127 bits per parameter. | – | [w13](weeks/w13/README.md) |
+| **IFEval** | A benchmark of 541 prompts with 25 types of automatically verifiable instructions, scored at prompt or instruction level, strictly or loosely. | – | [w13](weeks/w13/README.md) |
+| **Paired bootstrap** | Resampling the same evaluation prompts with replacement to get a confidence interval for the difference between two models. | – | [w13](weeks/w13/README.md) (also [w20](weeks/w20/README.md)) |
+| **Policy gradient** | The gradient of expected return with respect to policy parameters, estimated as the average of grad log pi(a\|s) times how good the action turned out. | Replay the game and make the moves that worked a little more likely. | [w14](weeks/w14/README.md) |
+| **Reward-to-go** | The (discounted) sum of rewards from step t to the end of the episode; actions cannot affect rewards earned before them. | – | [w14](weeks/w14/README.md) |
+| **Baseline** | A function of the state subtracted from the return in the policy gradient; it leaves the gradient's mean unchanged and can greatly reduce its variance. | Grading on a curve: only better-than-expected counts as good. | [w14](weeks/w14/README.md) |
+| **Advantage** | A(s, a) = Q(s, a) - V(s): how much better action a is than the policy's average action in state s. | – | [w14](weeks/w14/README.md) |
+| **Generalized advantage estimation (GAE)** | An advantage estimate that sums TD errors with weights (gamma lambda)^l; lambda = 0 is the one-step TD error, lambda = 1 the Monte Carlo return minus V. | Trusting tomorrow's weather forecast more than next week's. | [w14](weeks/w14/README.md) (also [w15](weeks/w15/README.md)) |
+| **Truncation** | An episode cut by a time limit rather than ended by the environment; the last state still has value, so the advantage must bootstrap from V of the true final observation. | – | [w14](weeks/w14/README.md) |
+| **PPO clip** | PPO's objective min(r A, clip(r, 1 - eps, 1 + eps) A), which removes the incentive to move the probability ratio r outside [1 - eps, 1 + eps] while still correcting moves that made things worse. | An elastic leash that goes slack inside a circle. | [w14](weeks/w14/README.md) (also [w15](weeks/w15/README.md)) |
+| **k3 KL estimator** | (r - 1) - log r with r a probability ratio at a sampled point: an unbiased, never-negative single-sample estimate of a KL divergence, used for PPO's approx_kl and GRPO's KL penalty. | A thermometer that never reads below zero but still averages to the right temperature. | [w14](weeks/w14/README.md) (also [w16](weeks/w16/README.md)) |
+| **DAgger** | Dataset Aggregation: run the learner, have the expert label the states it visits, add them to all previous data, and retrain, so imitation error grows linearly rather than quadratically with the horizon. | – | [w14](weeks/w14/README.md) |
+| **Distribution shift (compounding error)** | A cloned policy is trained on the expert's states but tested on its own; each mistake leads to unfamiliar states where it makes more mistakes. | A student driver who has only ever seen the car centered in its lane. | [w14](weeks/w14/README.md) |
+| **RLHF / DPO** | Tuning the model toward answers people prefer (DPO does it without RL) | A coach saying "this answer is better than that one" | [w15](weeks/w15/README.md) |
+| **Preference pair** | One prompt with two responses and a label saying which one a person (or a model) preferred: (x, y_w, y_l). | A taste test with two cups and one vote. | [w15](weeks/w15/README.md) |
+| **Bradley-Terry model** | A model of pairwise preferences in which the probability that A beats B is the sigmoid of the difference of their scores. | Elo ratings: the rating gap predicts who wins. | [w15](weeks/w15/README.md) (also [w22](weeks/w22/README.md)) |
+| **Reward model (RM)** | A network, usually the SFT model with a scalar head, trained on preference pairs to score a prompt and response; the score is read at the final token. | A food critic trained on diners' votes. | [w15](weeks/w15/README.md) |
+| **KL penalty** | A term -beta * log(pi / pi_ref) in the reward that keeps the policy close to the reference model, where the reward model's scores can be trusted. | A leash: long enough to explore, short enough to stay out of traffic. | [w15](weeks/w15/README.md) |
+| **Reference model** | The frozen copy of the starting (SFT) model that the KL penalty, and DPO's implicit reward, are measured against. | – | [w15](weeks/w15/README.md) |
+| **Reward hacking (over-optimization)** | The policy finding outputs that the reward model overrates, so the proxy reward rises while true quality falls. | Teaching to the test. | [w15](weeks/w15/README.md) |
+| **Whitening** | Rescaling advantages (or rewards) over the valid tokens of a batch to mean 0 and variance 1; for rewards the mean is often kept. | – | [w15](weeks/w15/README.md) |
+| **Implicit reward** | In DPO, beta * log(pi_theta(y\|x) / pi_ref(y\|x)): the reward that the trained policy is optimal for, up to a per-prompt constant. | – | [w15](weeks/w15/README.md) |
+| **Partition function Z(x)** | The normalizer sum_y pi_ref(y\|x) exp(r(x,y) / beta) of the KL-optimal policy; it depends only on the prompt, so it cancels in DPO. | – | [w15](weeks/w15/README.md) |
+| **IPO and cDPO** | Two fixes for DPO's tendency to push margins to infinity on deterministic labels: IPO regresses the margin to 1/(2 beta) with a squared loss; conservative DPO adds label smoothing. | – | [w15](weeks/w15/README.md) |
+| **Win rate** | The fraction of prompts on which a judge prefers system A's response to system B's, counting ties as half; report it with a confidence interval. | – | [w15](weeks/w15/README.md) |
+| **Length-controlled win rate** | A win rate corrected for response length by regressing the win label on the length difference and reading the prediction at zero difference. | Comparing essays as if both had the same word count. | [w15](weeks/w15/README.md) |
+| **RLVR** | Reinforcement learning with verifiable rewards: RL where a program, not a learned model, checks the answer and returns the reward. | An exam graded with an answer key. | [w16](weeks/w16/README.md) |
+| **Verifier** | The rule-based grader that scores a response, for example by parsing the final answer and comparing it with the ground truth. | The answer key plus the person who reads your handwriting. | [w16](weeks/w16/README.md) |
+| **GRPO** | Group Relative Policy Optimization: a PPO-style objective without a value model, whose advantage is each response's reward normalized by the mean and std of a group of responses to the same prompt. | Grading on a curve. | [w16](weeks/w16/README.md) |
+| **Group-normalized advantage** | (r_i - mean of the group's rewards) / std of the group's rewards, shared by every token of response i. | How many standard deviations above your classmates you scored. | [w16](weeks/w16/README.md) |
+| **RLOO** | REINFORCE leave-one-out: each response's baseline is the mean reward of the other responses to the same prompt, which keeps the gradient unbiased. | Comparing you with the class average computed without your own score. | [w16](weeks/w16/README.md) |
+| **Clip-higher** | DAPO's asymmetric PPO clip with a larger upper range (0.28) than lower range (0.2), so unlikely tokens can grow and entropy doesn't collapse. | Letting the rookies try new plays more often than you let veterans drop old ones. | [w16](weeks/w16/README.md) |
+| **Dynamic sampling** | Discarding prompt groups whose responses are all correct or all wrong (zero advantage) and sampling more until the batch is full of informative groups. | Only scrimmaging against teams you sometimes beat. | [w16](weeks/w16/README.md) |
+| **Token-level loss** | Averaging the policy loss over all tokens of all responses in a group or batch, instead of averaging per response first, so long responses carry proportionally more weight. | Grading every minute played rather than every game. | [w16](weeks/w16/README.md) |
+| **Length bias** | The tendency of per-response loss averaging to penalize long wrong answers less per token, which lets wrong answers grow longer during RL. | A fine per page that shrinks the longer the essay gets. | [w16](weeks/w16/README.md) |
+| **Overlong reward shaping** | A length penalty that ramps from 0 to -1 over the last L_cache tokens before the generation limit, instead of scoring truncated answers simply as wrong. | Docking points for running over time rather than failing anyone the clock stopped. | [w16](weeks/w16/README.md) |
+| **pass@k** | The probability that at least one of k sampled answers is correct, estimated without bias as 1 - C(n-c, k) / C(n, k) from n samples with c correct. | The chance that at least one of k darts hits the board. | [w16](weeks/w16/README.md) (also [w17](weeks/w17/README.md), [w21](weeks/w21/README.md), [w22](weeks/w22/README.md)) |
+| **Entropy collapse** | The policy's per-token entropy falling so fast during RL that all samples in a group agree, advantages vanish and exploration stops. | A class where everyone copies the same answer. | [w16](weeks/w16/README.md) |
+| **GSPO** | Group Sequence Policy Optimization: GRPO with a length-normalized sequence-level importance ratio and clipping instead of per-token ratios. | Judging the whole essay's change, not each word's. | [w16](weeks/w16/README.md) |
+| **Train-inference mismatch** | The difference between the log-probs the rollout engine (for example vLLM) used to sample tokens and the log-probs the training forward pass computes for the same tokens. | Two scales that weigh the same parcel slightly differently. | [w16](weeks/w16/README.md) |
+| **Speedrun (nanochat)** | nanochat's reference script that trains a GPT-2-grade chat model on one 8xH100 node, scored by the wall-clock time to beat GPT-2's CORE of 0.256525. | A lap record for the whole training pipeline. | [w17](weeks/w17/README.md) |
+| **CORE** | The DCLM benchmark score: the mean centered accuracy over 22 tasks, each scored by comparing the model's mean loss on each answer choice. | – | [w17](weeks/w17/README.md) |
+| **Centered accuracy** | (accuracy - chance) / (1 - chance), so 0 means random guessing and 1 means perfect. | Grading on how far above guessing you scored. | [w17](weeks/w17/README.md) |
+| **ChatCORE** | nanochat's centered mean over ARC-Easy, ARC-Challenge, MMLU, GSM8K and HumanEval for a chat model. | – | [w17](weeks/w17/README.md) |
+| **Forced tokens** | Tokens the inference engine inserts instead of sampling, such as a calculator's output; they are never training targets. | – | [w17](weeks/w17/README.md) |
+| **Contamination ratio** | The share of an eval example's tokens that lie inside an n-gram (8 in Llama 3) also found in the training corpus. | How much of the exam question was printed in the textbook. | [w17](weeks/w17/README.md) |
+| **Estimated performance gain (EPG)** | Accuracy on the whole eval set minus accuracy on its clean part; a positive value means contamination inflates the score. | – | [w17](weeks/w17/README.md) |
+| **Knowledge distillation** | Training a small student to match a large teacher's output distribution, usually at a raised temperature, instead of only the labels. | A teacher who shows their working, not just the final answer. | [w17](weeks/w17/README.md) (also [h8](weeks/h8/README.md)) |
+| **On-policy distillation** | The student samples its own outputs and the teacher scores every token; the per-token reverse KL, log pi_s - log pi_t, is used as a negative advantage. | A coach correcting your own attempts rather than showing you theirs. | [w17](weeks/w17/README.md) |
+| **Forward vs. reverse KL** | KL(teacher \|\| student) makes the student cover every mode of the teacher (mean-seeking); KL(student \|\| teacher) lets it commit to one mode (mode-seeking). | – | [w17](weeks/w17/README.md) |
+| **Formatting-token masking (DPO)** | Llama 3's removal of header and termination tokens from both DPO log-prob sums, because shared tokens get contradictory gradients. | – | [w17](weeks/w17/README.md) |
 
-## 5. Hardware and kernels (S1–S6)
+## 5. Phase 5: Beyond text (w18–w19)
 
-| Term | Plain English | Think of it as… |
-|---|---|---|
-| **FLOP/s** | Math operations per second | How fast the kitchen can cook |
-| **Memory bandwidth** | Bytes moved per second between memory and compute | How fast ingredients arrive from the warehouse |
-| **Arithmetic intensity** | FLOPs per byte moved | Dishes cooked per delivery truck |
-| **Roofline** | Speed = min(compute limit, intensity × bandwidth) | You're limited by either the chef or the delivery trucks |
-| **Compute-bound / memory-bound** | Limited by math / limited by data movement | The chef is the bottleneck / the trucks are |
-| **HBM / SRAM** | Big, slower off-chip memory / small, fast on-chip memory | The warehouse / the countertop |
-| **Kernel** | A function that runs on the GPU or accelerator | One kitchen station's recipe |
-| **CUDA** | NVIDIA's platform and language for writing GPU code | The kitchen's operating manual |
-| **Thread / warp / block / grid** | One worker / 32 workers in lockstep / a team sharing fast memory / all the teams | A cook / a squad doing the same move / a station crew / the whole kitchen |
-| **SM (Streaming Multiprocessor)** | A GPU's main building block; an H100 has 132 | One kitchen station with its own crew and countertop |
-| **CUDA core / Tensor Core** | General math lane / unit that multiplies small matrices in one step | A knife / an industrial food processor |
-| **Shared memory** | Fast memory shared by one thread block | The station's countertop |
-| **Coalescing** | Neighboring threads read neighboring addresses, so reads merge into a few transactions | One truck delivers the whole order, instead of 32 trucks each carrying one item |
-| **Occupancy** | How many warps are active per SM, which lets the GPU hide memory waits | Enough cooks queued that someone is always cooking while others wait for ingredients |
-| **Tiling** | Loading a block of data into fast memory once and reusing it | Bringing a full tray to the counter instead of fetching one item at a time |
-| **Kernel fusion** | Doing several operations in one kernel so data stays on-chip | Chopping, seasoning and frying without putting the food back in the fridge in between |
-| **Triton** | A Python language for writing GPU kernels at the block level | High-level kitchen instructions that a sous-chef expands into details |
-| **FlashAttention** | Attention computed in tiles so the N×N score matrix never reaches HBM | Solving a giant puzzle section by section on the counter |
-| **Systolic array** | A grid of multiply-add units with data pulsing through | An assembly line where every worker passes partial results to the next |
-| **TPU / Trainium** | Google's / AWS's AI chips built around systolic matrix engines | Factories designed for one product: matrix math |
-| **NeuronCore** | Trainium's compute core: Tensor, Vector, Scalar and GpSimd engines | A station with specialist machines for different jobs |
-| **SBUF / PSUM** | Trainium's on-chip scratchpad / buffer where matmul results accumulate | The work counter / the tally board |
-| **NKI** | Neuron Kernel Interface: a Python language for writing Trainium kernels | Triton, but for Trainium |
-| **Scratchpad vs. cache** | Memory managed by software vs. by hardware | You plan the counter yourself vs. a helper guesses what you'll need |
-| **BF16 / FP8 / INT4** | Number formats with fewer bits: faster and smaller, less precise | Rounding to fewer decimal places |
-| **Data / tensor / pipeline parallelism** | Copy the model across chips / split each layer / split the layers | Many kitchens with the same menu / one dish split across chefs / an assembly line of courses |
-| **All-reduce** | Every chip ends up with the sum of every chip's data | Every team pools its tallies so each one has the grand total |
-| **NVLink / NeuronLink / EFA** | Fast chip-to-chip links / network between machines | Hallways between kitchens / roads between buildings |
-| **PagedAttention** | Stores the KV cache in fixed-size pages, like OS virtual memory | Valet parking that packs cars efficiently instead of reserving whole rows |
+| Term | Plain English | Think of it as… | Taught in |
+|---|---|---|---|
+| **Diffusion model** | A generative model trained to undo a gradual noising process, so that it can turn pure noise into data step by step. | Learning to restore photos by practicing on photos faded by known amounts. | [w18](weeks/w18/README.md) |
+| **Forward process** | The fixed procedure that adds Gaussian noise to data over many steps; in DDPM any step can be sampled in closed form from the clean image. | A photo left in the sun, fading on a known schedule. | [w18](weeks/w18/README.md) |
+| **Noise schedule** | The sequence of noise variances (beta_t) that sets how fast the forward process destroys the signal. | The dimmer curve that decides how quickly the lights go down. | [w18](weeks/w18/README.md) |
+| **Score (diffusion)** | The gradient of the log density, which points toward where data are more likely; a noise predictor estimates it up to a scale. | A compass that always points uphill on a map of how likely each image is. | [w18](weeks/w18/README.md) |
+| **Flow matching** | Training a velocity field that carries noise to data by regressing it on simple per-example velocities, with no simulation during training. | Fitting a city traffic map from individual commuters' straight-line trips. | [w18](weeks/w18/README.md) |
+| **Conditional flow matching (CFM)** | The practical flow-matching loss that regresses on the velocity of a path toward one data point; it has the same gradient as the intractable marginal loss. | Averaging many noisy answers gives the right answer, so you can train on the noisy ones. | [w18](weeks/w18/README.md) |
+| **Rectified flow** | Flow matching with straight-line paths between noise and data (sigma_min = 0), the form used by most 2026 image and video models. | Every grain of sand walks in a straight line to its place in the statue. | [w18](weeks/w18/README.md) |
+| **Probability path** | A family of distributions p_t that moves from the noise distribution at t = 0 to the data distribution at t = 1. | A time-lapse of a crowd re-forming from a scattered mob into a parade. | [w18](weeks/w18/README.md) |
+| **NFE (number of function evaluations)** | How many times the sampler calls the network per generated sample; the main cost of diffusion and flow sampling. | How many times you stop to ask for directions on a trip. | [w18](weeks/w18/README.md) |
+| **Classifier-free guidance** | Sampling with the conditional prediction pushed away from the unconditional one by a factor w, trading diversity for fidelity to the prompt. | Turning up the contrast between 'a dog' and 'any picture'. | [w18](weeks/w18/README.md) |
+| **FID (Frechet Inception Distance)** | The Frechet distance between Gaussians fitted to Inception features of real and generated images; lower is better, and it depends on sample count and reference set. | Comparing two crowds by their average and spread rather than person by person. | [w18](weeks/w18/README.md) |
+| **Latent diffusion** | Running the diffusion or flow model in the compressed latent space of a pretrained autoencoder instead of on pixels. | Planning a painting as a sketch first and letting an assistant fill in the brushwork. | [w18](weeks/w18/README.md) |
+| **Vision Transformer (ViT)** | A transformer encoder applied to a sequence of flattened image patches plus a learned class token and position embeddings. | Reading a comic strip panel by panel, each panel a word. | [w19](weeks/w19/README.md) |
+| **Patch embedding** | The learned linear map from each flattened P x P patch to the model width; identical to a convolution with kernel size and stride P. | Stamping the same stencil on every tile of a mosaic. | [w19](weeks/w19/README.md) |
+| **Class token** | A learned vector prepended to the patch sequence whose final state is used as the whole image's representation. | A note-taker who sits in on every conversation and writes the summary. | [w19](weeks/w19/README.md) |
+| **Inductive bias** | Assumptions built into an architecture, such as locality and translation equivariance in CNNs, that help on small data and matter less with lots of data. | Training wheels: they help a beginner and get in the way of a racer. | [w19](weeks/w19/README.md) |
+| **Contrastive learning** | Training embeddings by pulling matching pairs together and pushing non-matching pairs in the same batch apart. | A matching quiz: each photo must find its own caption among many. | [w19](weeks/w19/README.md) |
+| **InfoNCE** | A cross-entropy loss that classifies the positive pair among N candidates; minimizing it maximizes a lower bound on mutual information. | Picking your friend's voice out of a crowded room. | [w19](weeks/w19/README.md) (also [w20](weeks/w20/README.md)) |
+| **Logit scale (CLIP temperature)** | The learned factor that multiplies cosine similarities before the softmax or sigmoid, controlling how sharp the predictions are; CLIP clips it at 100. | The contrast knob on a photo. | [w19](weeks/w19/README.md) |
+| **Zero-shot classification** | Classifying images into classes never trained on, by comparing image embeddings with text embeddings of prompts that name the classes. | Recognizing an animal from a description in a field guide without ever seeing a photo of it. | [w19](weeks/w19/README.md) |
+| **Prompt ensembling** | Averaging the normalized text embeddings of several prompt templates per class, then renormalizing, to build a more accurate zero-shot classifier. | Asking several people to describe the same thing and averaging their descriptions. | [w19](weeks/w19/README.md) |
+| **Sigmoid loss (SigLIP)** | A contrastive loss that treats every image-text pair as an independent binary classification, so it needs no batch-wide normalization and can be computed in blocks. | Grading true-or-false questions instead of ranking the whole class. | [w19](weeks/w19/README.md) |
+| **Vision-language model (VLM)** | A language model that also reads images, usually through a vision encoder whose outputs are projected into the LM's token-embedding space. | A writer with a translator who describes the pictures. | [w19](weeks/w19/README.md) |
+| **Projector (connector)** | The small linear layer or MLP that maps vision-encoder features to language-model embeddings in a LLaVA-style VLM. | An interpreter dubbing a film into the audience's language. | [w19](weeks/w19/README.md) |
+| **Image tokens** | The projected patch features spliced into the LM input in place of an image placeholder; they get attention but no loss. | Pictures pasted into the text of a letter. | [w19](weeks/w19/README.md) |
+| **Mean attention distance** | The attention-weighted average pixel distance between a query patch and the patches it attends to, ViT's analogue of a receptive field. | How far each reader's eyes wander from the word they're on. | [w19](weeks/w19/README.md) |
+
+## 6. Phase 6: Applied and production (w20–w24)
+
+| Term | Plain English | Think of it as… | Taught in |
+|---|---|---|---|
+| **Hallucination** | Fluent but false output | Confidently making things up | [w20](weeks/w20/README.md) |
+| **Prompt / system prompt** | The input instructions / standing instructions that apply to every turn | The task brief / the job description | [w20](weeks/w20/README.md) |
+| **RAG** | Retrieve relevant documents and put them in the prompt | An open-book exam | [w20](weeks/w20/README.md) |
+| **Chunking** | Splitting documents into retrievable pieces | Cutting a book into index cards | [w20](weeks/w20/README.md) |
+| **Vector database / index** | Stores embeddings for fast similarity search | A library sorted by meaning instead of title | [w20](weeks/w20/README.md) |
+| **BM25** | Classic keyword-matching search | Ctrl+F with smart word weighting | [w20](weeks/w20/README.md) |
+| **Reranker** | A second model that re-orders the retrieved results more carefully | A careful editor reviewing a quick first pass | [w20](weeks/w20/README.md) |
+| **Recall@k / nDCG** | Did the right document appear in the top k? / are the best documents ranked highest? | Did the answer make the shortlist? / is it near the top? | [w20](weeks/w20/README.md) |
+| **In-context learning** | Solving a task from instructions and examples placed in the prompt, with no weight updates. | Learning a card game by watching three hands, not by reading the rules. | [w20](weeks/w20/README.md) |
+| **Contextual calibration** | Dividing a prompted classifier's label probabilities by those it gives a content-free input such as N/A, which removes the prompt's built-in label bias. | Zeroing a kitchen scale before weighing. | [w20](weeks/w20/README.md) |
+| **Inverse document frequency (idf)** | A term weight that grows as fewer documents contain the term; BM25 uses ln(1 + (N - df + 0.5) / (df + 0.5)). | – | [w20](weeks/w20/README.md) |
+| **Bi-encoder** | A retriever that encodes queries and documents separately into vectors and scores them by a dot product, so the corpus can be encoded once. | Comparing two one-line summaries written independently. | [w20](weeks/w20/README.md) |
+| **Cross-encoder** | A model that reads the query and a document together and outputs a relevance score; accurate but one forward pass per candidate. | Interviewing every candidate in person. | [w20](weeks/w20/README.md) |
+| **Late interaction** | Scoring with per-token vectors computed separately for query and document and combined only at the end, as in ColBERT's sum of maximum similarities. | Each item on a checklist looks for its best supporting line in the CV. | [w20](weeks/w20/README.md) |
+| **MaxSim** | ColBERT's score: for each query token, the maximum dot product with any document token, summed over query tokens. | – | [w20](weeks/w20/README.md) |
+| **In-batch negatives** | Using the other queries' positive documents in a training batch as negatives, at no extra encoding cost. | – | [w20](weeks/w20/README.md) |
+| **Hard negative** | A document that looks relevant to a query but is not, used in training because it gives a large gradient. | Practising on the questions you almost get right. | [w20](weeks/w20/README.md) |
+| **Reciprocal rank fusion (RRF)** | Combining ranked lists by summing 1 / (k + rank) for each document over the lists, with k = 60 by default. | A vote where every list ranks the candidates and agreement matters more than any one list's favourite. | [w20](weeks/w20/README.md) |
+| **Convex combination fusion** | Mixing two retrievers' scores as alpha times one plus (1 - alpha) times the other after normalizing each per query. | – | [w20](weeks/w20/README.md) |
+| **Binary quantization** | Storing only the sign of each embedding dimension and comparing codes by Hamming distance, 32 times smaller than float32. | – | [w20](weeks/w20/README.md) |
+| **Agent** | An LLM in a loop that calls tools until the task is done | An assistant who can use a calculator, search and code | [w21](weeks/w21/README.md) |
+| **Tool use / function calling** | The model outputs a structured call, your code runs it and returns the result | The model fills in a form, and your program does the work | [w21](weeks/w21/README.md) |
+| **Harness** | The code around the model that validates and runs its tool calls, feeds results back, and enforces limits. | The air-traffic controller to the model's pilot. | [w21](weeks/w21/README.md) |
+| **Workflow (LLM)** | LLM calls along a path fixed in advance by code, as opposed to an agent that chooses its own path. | – | [w21](weeks/w21/README.md) |
+| **ReAct** | Prompting a model to interleave free-text thoughts with tool actions and their observations. | – | [w21](weeks/w21/README.md) |
+| **MCP (Model Context Protocol)** | A JSON-RPC protocol through which applications discover and call tools, resources and prompts offered by servers. | USB for tools. | [w21](weeks/w21/README.md) |
+| **stdio transport** | Running an MCP server as a subprocess and exchanging one JSON message per line over its stdin and stdout. | – | [w21](weeks/w21/README.md) |
+| **Tool execution error** | A tool failure reported as a normal result with isError true, so the model can read it and retry, unlike a protocol error. | – | [w21](weeks/w21/README.md) |
+| **Prompt caching** | Reusing the provider's computation for a prompt prefix that is byte-identical to an earlier request, at a fraction of the input price. | – | [w21](weeks/w21/README.md) |
+| **Context editing** | Removing or replacing parts of the transcript, such as old tool results, to keep the context small. | – | [w21](weeks/w21/README.md) |
+| **Compaction** | Replacing an agent's old transcript with a model-written summary and continuing from it. | – | [w21](weeks/w21/README.md) |
+| **Prompt injection** | Instructions hidden in content an agent reads (a page, an email) that hijack what it does. | – | [w21](weeks/w21/README.md) |
+| **Lethal trifecta** | The combination of private data, untrusted content and external communication that lets injected instructions exfiltrate data. | – | [w21](weeks/w21/README.md) |
+| **Eval** | A test set plus a grader that measures quality | Unit tests for AI behavior | [w22](weeks/w22/README.md) |
+| **LLM-as-judge** | Using an LLM to grade outputs (check it against human labels) | A teaching assistant grading, spot-checked by the professor | [w22](weeks/w22/README.md) |
+| **Exact match (EM)** | 1 if the normalized prediction equals a normalized gold answer, else 0, after lowercasing and removing punctuation, articles and extra spaces. | – | [w22](weeks/w22/README.md) |
+| **Token F1** | The harmonic mean of precision and recall of the prediction's tokens against a gold answer's tokens, counted as a multiset. | Partial credit for getting some of the words right. | [w22](weeks/w22/README.md) |
+| **acc_norm** | lm-evaluation-harness's multiple-choice rule that picks the answer with the highest log-likelihood per character, which removes the bias toward short answers. | – | [w22](weeks/w22/README.md) |
+| **Clustered standard error** | A standard error that adds the covariance of questions in the same group (for example, the same passage), which independent-question formulas ignore. | Five opinions from one family count for less than five strangers'. | [w22](weeks/w22/README.md) |
+| **Paired comparison** | Comparing two models on the same questions through their per-question differences, which cancels shared question difficulty and shrinks the standard error. | Testing two running shoes on the same runners. | [w22](weeks/w22/README.md) |
+| **Minimum detectable effect (MDE)** | The smallest true difference an experiment of a given size detects with the chosen significance level and power. | – | [w22](weeks/w22/README.md) |
+| **Cohen's kappa** | Agreement between two raters corrected for the agreement expected by chance from each rater's own label frequencies: (p_o - p_e)/(1 - p_e). | Credit for agreeing only beyond what two independent guessers would. | [w22](weeks/w22/README.md) |
+| **Position bias** | A judge's tendency to prefer an answer because of where it appears in the prompt, measured by judging every pair in both orders. | – | [w22](weeks/w22/README.md) |
+| **Conservative swap rule** | Declare a winner only if it wins with the answers in both orders; every other valid pair is a tie. | – | [w22](weeks/w22/README.md) |
+| **TPR and TNR** | A judge's true-positive rate (it says pass when the truth is pass) and true-negative rate (it says fail when the truth is fail), measured on labeled data. | A medical test's sensitivity and specificity. | [w22](weeks/w22/README.md) |
+| **Rogan-Gladen correction** | Recovering the true pass rate from a judge's observed rate as (p_obs + TNR - 1)/(TPR + TNR - 1). | Correcting a thermometer you know reads two degrees high. | [w22](weeks/w22/README.md) |
+| **Test-set contamination** | Benchmark test examples appearing in a model's training data, so the score measures memory rather than ability. | A student who has seen the exam. | [w22](weeks/w22/README.md) |
+| **Exchangeability** | The property that every ordering of a dataset's examples is equally likely, which makes the published order statistically just one random order. | A well-shuffled deck: no order is special. | [w22](weeks/w22/README.md) |
+| **Prefill vs. decode** | Processing the prompt all at once vs. generating one token at a time | Reading the question vs. writing the answer word by word | [w23](weeks/w23/README.md) |
+| **Quantization** | Storing weights in fewer bits (16 → 8 → 4) | Compressing a photo: much smaller, slightly blurrier | [w23](weeks/w23/README.md) |
+| **PagedAttention** | Stores the KV cache in fixed-size pages, like OS virtual memory | Valet parking that packs cars efficiently instead of reserving whole rows | [w23](weeks/w23/README.md) |
+| **TTFT** | Time to first token: from sending a request to receiving its first output token, dominated by queueing and prefill. | – | [w23](weeks/w23/README.md) |
+| **TPOT** | Time per output token after the first, (latency - TTFT) / (output tokens - 1), defined only for replies longer than one token. | Typing speed once the answer has started. | [w23](weeks/w23/README.md) |
+| **ITL** | Inter-token latency: each gap between successive streamed chunks, pooled over all requests; a chunk can carry several tokens with speculative decoding. | – | [w23](weeks/w23/README.md) |
+| **Goodput** | The rate of requests completed within every latency SLO (for example TTFT and TPOT limits), rather than raw throughput. | Counting only the pizzas delivered while still hot. | [w23](weeks/w23/README.md) |
+| **Little's law** | In a steady state the average number in the system equals arrival rate times time in the system; for a decode server, batch = arrival rate x output tokens x step time. | Customers in a shop = arrivals per minute x minutes each one stays. | [w23](weeks/w23/README.md) (also [h1](weeks/h1/README.md)) |
+| **Continuous batching** | Scheduling at every engine step rather than per batch, so finished sequences leave and new ones join between any two steps. | A bus that lets people on and off at every stop instead of waiting at the depot for a full load. | [w23](weeks/w23/README.md) |
+| **Chunked prefill** | Splitting a long prompt's prefill across several steps under a per-step token budget, so it shares steps with ongoing decodes instead of stalling them. | – | [w23](weeks/w23/README.md) |
+| **Copy-on-write** | Letting several sequences share a physical block with a reference count, and copying it only when one of them writes into it. | Sharing one printed handout until someone wants to scribble on it. | [w23](weeks/w23/README.md) |
+| **Prefix caching** | Reusing the KV blocks of a prompt prefix already computed for another request, found by hashing each full block together with its parent block's hash. | – | [w23](weeks/w23/README.md) |
+| **Preemption by recompute** | When the KV cache runs out, evicting a running request, freeing all its blocks and later recomputing its KV with one prefill pass. | – | [w23](weeks/w23/README.md) |
+| **Group-wise quantization** | Giving each group of g consecutive weights (for example 128) its own scale and zero point, so one outlier only coarsens its group. | – | [w23](weeks/w23/README.md) |
+| **W4A16 and W8A8** | Weight-only 4-bit integers with 16-bit activations (fewer bytes, matmul still in BF16) versus 8-bit weights and activations (fewer bytes and faster 8-bit tensor cores). | – | [w23](weeks/w23/README.md) |
+| **FP8 E4M3** | An 8-bit float with 1 sign, 4 exponent and 3 mantissa bits, no infinities, a maximum of 448 and a relative rounding error of at most 2^-4 for normal values. | A ruler with only eight marks between each doubling. | [w23](weeks/w23/README.md) (also [h6](weeks/h6/README.md)) |
+| **SQNR** | Signal-to-quantization-noise ratio, in dB; each extra bit of a uniform quantizer adds about 6 dB. | – | [w23](weeks/w23/README.md) |
+| **AWQ** | Activation-aware weight quantization: scale up the input channels with large activations before 4-bit rounding and fold the inverse scale into the previous operator, protecting the salient 1% of weights. | – | [w23](weeks/w23/README.md) |
+| **Speculative decoding** | A cheap draft proposes several tokens, the target model scores them all in one pass, and a modified rejection step keeps the output distribution exactly the target's. | A junior drafts, a senior editor reads the draft in one go and keeps it up to the first line they would change. | [w23](weeks/w23/README.md) |
+| **Acceptance length** | The mean number of tokens emitted per target-model pass with speculative decoding, 1 plus accepted drafts per draft round; (1 - a^(k+1)) / (1 - a) under an i.i.d. acceptance rate a. | – | [w23](weeks/w23/README.md) |
+| **EAGLE head** | A small draft model, typically one transformer layer, attached to the target model, that predicts the next tokens from the target's own hidden states. | – | [w23](weeks/w23/README.md) |
+| **Prefill-decode disaggregation** | Running prefill and decode on separate GPU pools and moving the KV cache between them, so each phase meets its own latency SLO. | A kitchen with separate stations for prep and for plating. | [w23](weeks/w23/README.md) |
+| **Technical debt (ML)** | The future cost of shortcuts taken to ship an ML system quickly, including system-level costs such as hidden data dependencies and feedback loops that ordinary code tools cannot see. | A loan that charges interest every time you change the system. | [w24](weeks/w24/README.md) |
+| **CACE** | Changing Anything Changes Everything: because a model's weights depend on the joint distribution of all its inputs, changing, adding or removing one feature or setting can change the behavior learned from all the others. | Pulling one thread in a knitted sweater. | [w24](weeks/w24/README.md) |
+| **ML Test Score** | Breck et al.'s rubric of 28 production-readiness tests in four sections; half a point for a manual test, one for an automated test, and the final score is the minimum section sum. | A chain that is only as strong as its weakest link. | [w24](weeks/w24/README.md) |
+| **Hash split** | Assigning each example to train or test by hashing a stable key with a salt, so the assignment is the same in every process and never changes as the data grows. | Sorting people into teams by the last digit of their ID number instead of drawing lots each time. | [w24](weeks/w24/README.md) |
+| **Data contract** | A machine-checked specification of a table's columns (presence, type, null rate, range, allowed values) that every batch must satisfy before training or serving. | A type signature for a table. | [w24](weeks/w24/README.md) |
+| **Training/serving skew** | A difference between the feature values a model sees in production and those it was trained on for the same entity, from different code paths, statistics, timing or defaults. | Grading an exam on a curve that depends on who else sat in the room. | [w24](weeks/w24/README.md) |
+| **Point-in-time join** | Joining each training event only to feature values recorded strictly before it, and no older than a time-to-live, so training never sees the future. | Replaying history with only the newspapers that had been printed by that day. | [w24](weeks/w24/README.md) |
+| **Population stability index (PSI)** | The sum over bins of (q - p) ln(q / p), equal to the symmetrized KL divergence between the binned production and reference distributions; it is never zero on finite samples, with a noise floor of about (B - 1)(1/n + 1/N). | – | [w24](weeks/w24/README.md) |
+| **Maximum mean discrepancy (MMD)** | The distance between two distributions' mean embeddings in a kernel feature space, estimated without bias from samples; it detects changes in the joint distribution that per-column tests miss. | Comparing two landscapes built from one bump per data point. | [w24](weeks/w24/README.md) |
+| **Bonferroni correction** | Running each of m tests at level alpha / m so that, by the union bound, the chance of any false alarm is at most alpha whatever the dependence between tests. | – | [w24](weeks/w24/README.md) |
+| **CUSUM** | A sequential change detector that accumulates evidence for a shift, S_t = max(0, S_(t-1) + z_t - k), and alarms when S_t exceeds h; derived from the log-likelihood ratio. | A debt counter: bad days add to it, good days pay it down, never below zero. | [w24](weeks/w24/README.md) |
+| **Average run length (ARL)** | The mean number of observations until a sequential detector alarms: ARL0 with no change (time to a false alarm) and ARL1 after a change (detection delay). | – | [w24](weeks/w24/README.md) |
+| **CBPE** | Confidence-based performance estimation: estimating accuracy without labels as the mean of a calibrated model's top-class probabilities, valid under covariate shift but not under concept drift. | – | [w24](weeks/w24/README.md) |
+| **Black-box shift estimation (BBSE)** | Estimating new class priors under label shift by solving C w = mu, where C is the source confusion matrix and mu the predicted-class frequencies on unlabeled production data. | Inferring how many flu cases there are from how often a known test says flu. | [w24](weeks/w24/README.md) |
+| **Non-inferiority test** | A release rule that ships a change unless its lower confidence bound on the quality difference falls below a stated margin, used when the change buys something else such as latency or cost. | – | [w24](weeks/w24/README.md) |
+| **Model registry alias** | A movable name such as champion that points at one registered model version, so promotion and rollback are a single audited pointer move. | The name plate on an office door, moved when the job changes hands. | [w24](weeks/w24/README.md) |
+
+## 7. Hardware track (h1–h8)
+
+| Term | Plain English | Think of it as… | Taught in |
+|---|---|---|---|
+| **FLOP/s** | Math operations per second | How fast the kitchen can cook | [h1](weeks/h1/README.md) |
+| **Memory bandwidth** | Bytes moved per second between memory and compute | How fast ingredients arrive from the warehouse | [h1](weeks/h1/README.md) |
+| **Compute-bound / memory-bound** | Limited by math / limited by data movement | The chef is the bottleneck / the trucks are | [h1](weeks/h1/README.md) |
+| **Thread / warp / block / grid** | One worker / 32 workers in lockstep / a team sharing fast memory / all the teams | A cook / a squad doing the same move / a station crew / the whole kitchen | [h1](weeks/h1/README.md) (also [h3](weeks/h3/README.md), [h4](weeks/h4/README.md)) |
+| **SM (Streaming Multiprocessor)** | A GPU's main building block; an H100 has 132 | One kitchen station with its own crew and countertop | [h1](weeks/h1/README.md) |
+| **Occupancy** | How many warps are active per SM, which lets the GPU hide memory waits | Enough cooks queued that someone is always cooking while others wait for ingredients | [h1](weeks/h1/README.md) |
+| **Systolic array** | A grid of multiply-add units with data pulsing through | An assembly line where every worker passes partial results to the next | [h1](weeks/h1/README.md) (also [h7](weeks/h7/README.md)) |
+| **Ridge point** | The intensity peak / bandwidth where the two roofs meet: the minimum intensity a kernel needs to reach peak compute (about 295 FLOP/byte for an H100 in bf16). | – | [h1](weeks/h1/README.md) (also [h7](weeks/h7/README.md)) |
+| **Compulsory traffic** | The bytes a kernel must move even with a perfect cache: each input read once and each output written once; real traffic is never lower. | – | [h1](weeks/h1/README.md) |
+| **Ceiling** | A lower roof for a missing optimization or a slower unit (no SIMD, unbalanced multiply-add, no prefetching, an exp unit); you can't break through it without that optimization. | – | [h1](weeks/h1/README.md) |
+| **Wave quantization** | The waste when the number of thread blocks is not a multiple of the number that can run at once, so the last wave leaves part of the GPU idle. | – | [h1](weeks/h1/README.md) (also [h5](weeks/h5/README.md)) |
+| **Automatic differentiation (AD)** | Computing exact derivatives of a program by applying the chain rule to each elementary operation it executes, with numbers rather than formulas. | A hiker who reads a slope meter at every step of the path actually taken. | [h2](weeks/h2/README.md) |
+| **Jacobian-vector product (JVP)** | J v, the change in a function's output along an input direction v; what one forward-mode pass computes. | – | [h2](weeks/h2/README.md) |
+| **Dual number** | A pair v + v' eps with eps^2 = 0; arithmetic on dual numbers carries derivatives along automatically (survey eq. 5). | – | [h2](weeks/h2/README.md) |
+| **Dot-product test** | Checking a VJP by comparing u . (finite-difference J v) with (J^T u) . v for random u and v, at two function calls per probe. | – | [h2](weeks/h2/README.md) |
+| **Hessian-vector product (HVP)** | H v computed as the gradient of <grad f, v> (or a JVP of the gradient), at a few times the cost of one gradient and without forming H. | – | [h2](weeks/h2/README.md) |
+| **Sharpness** | The largest eigenvalue of the loss Hessian; gradient descent on a quadratic is stable only while it stays below 2 divided by the learning rate. | – | [h2](weeks/h2/README.md) |
+| **Generalized Gauss-Newton matrix** | J^T H_loss J, the part of the Hessian that drops the network's own second derivatives; positive semidefinite for convex losses. | – | [h2](weeks/h2/README.md) |
+| **Implicit function theorem (for fixed points)** | If z* = f(z*, theta), then dz*/dtheta = (I - J_z)^{-1} J_theta, so you can backpropagate through a solver's answer without unrolling it. | – | [h2](weeks/h2/README.md) |
+| **Taylor mode** | Propagating truncated Taylor polynomials through a program to get all derivatives up to order K in one pass instead of nesting first-order AD K times. | – | [h2](weeks/h2/README.md) |
+| **Perturbation confusion** | A bug in nested forward-mode AD where two active differentiations share one infinitesimal and their derivatives leak into each other. | – | [h2](weeks/h2/README.md) |
+| **needle** | CMU DLSys's teaching framework (necessary elements of deep learning), built from scratch over the homeworks: ops, autograd, modules, and CPU and GPU backends. | – | [h2](weeks/h2/README.md) |
+| **Shared memory** | Fast memory shared by one thread block | The station's countertop | [h3](weeks/h3/README.md) |
+| **Coalescing** | Neighboring threads read neighboring addresses, so reads merge into a few transactions | One truck delivers the whole order, instead of 32 trucks each carrying one item | [h3](weeks/h3/README.md) (also [h4](weeks/h4/README.md)) |
+| **Tiling** | Loading a block of data into fast memory once and reusing it | Bringing a full tray to the counter instead of fetching one item at a time | [h3](weeks/h3/README.md) (also [h4](weeks/h4/README.md)) |
+| **Strides** | For each dimension, how many elements to step in the flat buffer to move one index along that dimension; element i lives at offset + sum of i_d times stride_d. | A catalog card that says which shelf and slot holds each book, without moving any books. | [h3](weeks/h3/README.md) |
+| **View** | A new shape, strides and offset over the same buffer, so no data is copied; permute, broadcast_to and slicing are views. | – | [h3](weeks/h3/README.md) |
+| **Compact (contiguous)** | An array whose elements fill its own buffer in row-major order from offset 0, so a kernel can read it as a flat vector; needle's compact() copies a view into such an array. | – | [h3](weeks/h3/README.md) |
+| **Broadcasting by stride 0** | Making a size-1 dimension look larger by giving it stride 0, so every index along it reads the same element. | – | [h3](weeks/h3/README.md) |
+| **Module tree** | A network as nested modules; parameters(), train() and eval() must walk every child, including those held in lists, tuples and dicts. | – | [h3](weeks/h3/README.md) |
+| **Running statistics** | BatchNorm's moving averages of the batch mean and variance, updated during training and used instead of batch statistics in eval mode. | – | [h3](weeks/h3/README.md) |
+| **Caching allocator** | PyTorch's GPU memory manager, which keeps freed blocks in per-stream pools and reuses them, so steady-state training makes no cudaMalloc or cudaFree calls. | A stack of clean plates by the kitchen pass: taking one is instant, while asking the dishwasher means waiting for everything ahead of you. | [h3](weeks/h3/README.md) |
+| **memory_allocated vs memory_reserved** | Bytes in live tensors versus bytes the caching allocator holds from the driver, including free cached blocks; nvidia-smi sees the reserved amount plus the CUDA context. | – | [h3](weeks/h3/README.md) |
+| **Fragmentation** | Free memory split into pieces too small for a request, or trapped in segments that also hold live blocks, so an allocation fails although enough bytes are free. | – | [h3](weeks/h3/README.md) |
+| **CUDA stream** | A queue of GPU work that executes in order; the CPU enqueues kernels and runs ahead while the GPU works through the queue. | – | [h3](weeks/h3/README.md) |
+| **PrivateUse1** | The dispatcher key PyTorch reserves for out-of-tree backends, through which a new accelerator registers its device, kernels and allocator. | – | [h3](weeks/h3/README.md) |
+| **Kernel** | A function that runs on the GPU or accelerator | One kitchen station's recipe | [h4](weeks/h4/README.md) |
+| **CUDA** | NVIDIA's platform and language for writing GPU code | The kitchen's operating manual | [h4](weeks/h4/README.md) |
+| **cdiv** | Ceiling division (a + b - 1) // b, the number of blocks needed to cover a items; always computed in integers. | – | [h4](weeks/h4/README.md) |
+| **Shared memory bank conflict** | Two or more lanes of a warp reading different words in the same one of 32 banks, which serializes the access; lanes reading the same word are a free broadcast. | Shoppers queuing in the same checkout lane for different items. | [h4](weeks/h4/README.md) (also [h5](weeks/h5/README.md)) |
+| **Warp divergence** | Lanes of one warp taking different branches, so the warp runs each path in turn with the other lanes masked off. | A tour guide with one megaphone visiting both exhibits in turn. | [h4](weeks/h4/README.md) |
+| **Warp shuffle** | An instruction such as __shfl_down_sync that reads another lane's register directly, without shared memory. | Passing notes along a row of desks. | [h4](weeks/h4/README.md) |
+| **Independent thread scheduling** | Since Volta each thread of a warp has its own program counter, so code may not assume lockstep execution and must use __syncwarp() or shuffles. | – | [h4](weeks/h4/README.md) |
+| **Grid-stride loop** | A loop in which each thread handles elements i, i + total_threads, i + 2 * total_threads and so on, so a fixed-size grid covers any input size. | – | [h4](weeks/h4/README.md) |
+| **Register bank conflict** | An instruction whose source registers need more reads from one register-file bank than it can serve per cycle; on Volta, three sources in one of its two 64-bit banks. | – | [h4](weeks/h4/README.md) |
+| **Microbenchmark** | A tiny program that exercises exactly one hardware mechanism so that timing it reveals an undocumented parameter. | Opening one tap at a time to learn a building's plumbing. | [h4](weeks/h4/README.md) |
+| **CUDA core / Tensor Core** | General math lane / unit that multiplies small matrices in one step | A knife / an industrial food processor | [h5](weeks/h5/README.md) |
+| **Swizzle** | A bijective XOR permutation of 16-byte chunks within shared-memory rows, so that column-wise tensor-core loads hit different banks without padding. | Staggering the drawers row by row so a column of orders hits different drawers. | [h5](weeks/h5/README.md) |
+| **CuTe layout** | A nested shape with a matching stride that maps a coordinate (or a colexicographic 1-D index) to an offset; CUTLASS describes tiles, fragments and swizzles with layouts. | – | [h5](weeks/h5/README.md) |
+| **wgmma** | Hopper's asynchronous warpgroup-level tensor-core instruction (m64nNk16), issued by 4 warps with A and B read from shared memory through descriptors. | – | [h5](weeks/h5/README.md) |
+| **TMA (Tensor Memory Accelerator)** | Hopper's per-SM copy engine: one thread describes a tensor box and the TMA moves it between global and shared memory, swizzled, zero-filling out-of-bounds elements. | A delivery service you order from once, instead of every cook fetching their own ingredients. | [h5](weeks/h5/README.md) |
+| **mbarrier** | A shared-memory barrier that counts arrivals and transaction bytes, used to signal that a TMA load has landed or that a buffer is free again. | – | [h5](weeks/h5/README.md) |
+| **Warp specialization** | Splitting a block into producer warps that only move data and consumer warps that only compute, connected by a ring of shared-memory stages. | Runners who fetch ingredients and chefs who only cook. | [h5](weeks/h5/README.md) (also [h6](weeks/h6/README.md)) |
+| **Stream-K** | A GEMM decomposition that gives every SM an equal contiguous share of all tiles' k-iterations, finishing split tiles with a fixup step. | – | [h5](weeks/h5/README.md) |
+| **MX block scaling** | The OCP format in which each block of 32 values shares one power-of-two scale (E8M0) and stores its elements in FP8 or FP4. | – | [h5](weeks/h5/README.md) |
+| **Triton program** | One instance of a @triton.jit kernel, identified by tl.program_id, that computes a whole tile of the output; the compiler decides how the threads inside it share the work. | A work crew assigned a whole room, not a single brick. | [h6](weeks/h6/README.md) |
+| **Masked load** | tl.load with a boolean mask and an `other` value, used for tiles that hang over the edge of a tensor; the `other` value is real data to the code that follows. | Padding a short row of seats with cardboard cut-outs: they still get counted unless you say they're empty. | [h6](weeks/h6/README.md) |
+| **Tile skipping** | Never visiting score tiles that a causal or window mask hides completely, and applying the mask only on tiles the boundary crosses. | Skipping the floors of a building that are known to be empty, and checking door by door only on the floor that is half full. | [h6](weeks/h6/README.md) |
+| **Deterministic backward** | A backward pass where every output tile has exactly one writer (no atomic adds), so gradients are bitwise identical run to run; FA2-style it costs 7 matmuls per tile instead of 5. | One cashier per till, so the day's totals always add up in the same order. | [h6](weeks/h6/README.md) |
+| **Ping-pong scheduling** | Two consumer warpgroups take turns, so one group's softmax runs while the other group's matmuls do, hiding the slow exponentials. | Two cooks sharing one stove: one plates while the other fries. | [h6](weeks/h6/README.md) |
+| **Incoherent processing** | Multiplying Q and K by the same random orthogonal matrix (random signs times a Hadamard matrix) before FP8 rounding; QK^T is unchanged but outliers are spread across all coordinates. | Stirring a drink so the sugar isn't all at the bottom. | [h6](weeks/h6/README.md) |
+| **Block quantization** | Giving each block of a tensor its own scale (max \|block\| / 448 for E4M3) instead of one scale for the whole tensor. | Setting the volume per song rather than once for the whole playlist. | [h6](weeks/h6/README.md) |
+| **Lazy rescaling** | FlashAttention-4's rule of updating the running max only when it grows by more than a threshold (8 in base 2); the result is still exact because the reference value cancels. | Only re-zeroing the scale when the reading moves a lot. | [h6](weeks/h6/README.md) |
+| **LPT scheduling** | Longest processing time first: hand out the most expensive tiles first, so no worker is left with a long tile at the end. | Packing the big boxes into the van before the small ones. | [h6](weeks/h6/README.md) |
+| **fast_p** | KernelBench's metric: the fraction of problems whose kernel is correct and more than p times faster than the PyTorch reference. | – | [h6](weeks/h6/README.md) |
+| **TRITON_INTERPRET=1** | An environment variable that runs Triton kernels on the CPU with NumPy, so you can debug them with print and without a GPU. | – | [h6](weeks/h6/README.md) |
+| **TPU / Trainium** | Google's / AWS's AI chips built around systolic matrix engines | Factories designed for one product: matrix math | [h7](weeks/h7/README.md) |
+| **NeuronCore** | Trainium's compute core: Tensor, Vector, Scalar and GpSimd engines | A station with specialist machines for different jobs | [h7](weeks/h7/README.md) |
+| **SBUF / PSUM** | Trainium's on-chip scratchpad / buffer where matmul results accumulate | The work counter / the tally board | [h7](weeks/h7/README.md) |
+| **NKI** | Neuron Kernel Interface: a Python language for writing Trainium kernels | Triton, but for Trainium | [h7](weeks/h7/README.md) |
+| **Scratchpad vs. cache** | Memory managed by software vs. by hardware | You plan the counter yourself vs. a helper guesses what you'll need | [h7](weeks/h7/README.md) |
+| **BF16 / FP8 / INT4** | Number formats with fewer bits: faster and smaller, less precise | Rounding to fewer decimal places | [h7](weeks/h7/README.md) |
+| **Weight-stationary** | A dataflow in which each cell holds one weight for a whole tile while activations stream across and partial sums flow down. | – | [h7](weeks/h7/README.md) |
+| **Output-stationary** | A dataflow in which each cell owns one output accumulator while both input operands stream past it. | – | [h7](weeks/h7/README.md) |
+| **Skew** | Delaying row k of the input stream by k cycles so the right operands meet in the right cell at the right time. | A staircase of start times. | [h7](weeks/h7/README.md) |
+| **nc_matmul** | The NKI Tensor Engine instruction that computes stationary.T @ moving, contracting over the partition axis, with tiles of at most 128 x 128 stationary and 128 x 512 moving. | – | [h7](weeks/h7/README.md) |
+| **LoadStationary / MultiplyMoving** | The two Tensor Engine steps of a matmul: push the stationary tile into the array, then stream the moving tile through it. | – | [h7](weeks/h7/README.md) |
+| **Data / tensor / pipeline parallelism** | Copy the model across chips / split each layer / split the layers | Many kitchens with the same menu / one dish split across chefs / an assembly line of courses | [h8](weeks/h8/README.md) |
+| **All-reduce** | Every chip ends up with the sum of every chip's data | Every team pools its tallies so each one has the grand total | [h8](weeks/h8/README.md) |
+| **NVLink / NeuronLink / EFA** | Fast chip-to-chip links / network between machines | Hallways between kitchens / roads between buildings | [h8](weeks/h8/README.md) |
+| **All-gather** | A collective in which every rank contributes one chunk and every rank ends with all chunks. | – | [h8](weeks/h8/README.md) |
+| **Tensor fusion** | Horovod's technique of copying many small ready tensors into one buffer and all-reducing it once, paying one message latency instead of many; PyTorch DDP calls the buffers buckets. | Filling the van before driving. | [h8](weeks/h8/README.md) |
+| **f and g operators** | Megatron's conjugate communication ops: f is the identity in forward and an all-reduce in backward; g is an all-reduce in forward and the identity in backward. | – | [h8](weeks/h8/README.md) |
+| **Sequence parallelism** | Splitting the layer norms and dropouts that tensor parallelism leaves replicated along the sequence dimension, replacing each all-reduce by a reduce-scatter and an all-gather and dividing activation memory by t. | – | [h8](weeks/h8/README.md) |
+| **Selective activation recomputation** | Storing all activations except the attention score and softmax terms, which are recomputed in backward because they are large in memory but cheap in FLOPs. | – | [h8](weeks/h8/README.md) |
+| **1F1B schedule** | A pipeline schedule (PipeDream-Flush) in which each stage alternates one forward and one backward after a short warm-up, so stage s holds at most p - s microbatches of activations. | – | [h8](weeks/h8/README.md) |
+| **KV replication** | In tensor-parallel serving with more chips than KV heads, each chip must still hold one whole KV head, so the KV cache is stored several times over. | – | [h8](weeks/h8/README.md) |
+| **2:4 sparsity** | A semi-structured pattern keeping 2 of every 4 consecutive weights along the input dimension, stored as half the values plus 2-bit positions, which sparse tensor cores run at twice the dense math rate. | – | [h8](weeks/h8/README.md) |
+

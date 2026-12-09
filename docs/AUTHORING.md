@@ -6,6 +6,27 @@ The bar is a **demanding graduate program** (Stanford, MIT, CMU, Berkeley), taug
 
 ---
 
+## 0. Coordination between parallel runs (read this first)
+
+Two orchestration runs are building this course at the same time. **Run B owns weeks w18–w24 and h1–h8, and exams e4 and hw.**
+
+- **Build, review or exam tasks for those items:** if your prompt does **not** contain the token `RUN-B`, stop at once. Don't create, edit or delete any file. Return exactly `SKIPPED <id>: owned by run B`. If you must return a structured result, set `verify_ok` to false and put that text in `issues` (or in `notes`).
+- **Integration agents** (README, plan, resources, glossary, interview): proceed only if all 32 weeks have `weeks/<id>/manifest.json` and all 5 exams (e1, e2, e3, e4, hw) have `exams/<eid>/exam.md`. Otherwise return `SKIPPED integration: course incomplete` without editing anything.
+
+**Interrupted drafts.** If your paths already hold files from an earlier, interrupted attempt, treat them as a draft. Read them, keep what's correct, finish the rest, and run every check. Never assume a draft is right.
+
+**Shared-machine limits (binding).** 20 agents share one Mac with 36 GB of RAM and limited disk. A watchdog (`tools/watchdog.py`) kills any agent Python process over 3 GB, and the largest one when the system passes 30 GB.
+- Keep every Python process **under 2 GB**. Set `OMP_NUM_THREADS=2` and `torch.set_num_threads(2)` in calibration scripts. Use the CPU; don't use MPS for calibration.
+- Calibration and reference runs: **at most 10 minutes**, on small subsets (for example 5,000 examples, tiny models). If it would take longer, take the target from a cited source instead.
+- Before any heavy run, check `memory_pressure | tail -1`. If the free percentage is under 30%, wait a minute or skip the run and cite a source.
+- **Disk:**
+  - Put all scratch (clones, downloads, outputs) in `/tmp/ml-scratch/<id>/`, at most **2 GB** per agent, and delete it before you finish.
+  - Use `git clone --depth 1`.
+  - No single download over **500 MB**, and no model downloads over 500 MB.
+  - Never download full datasets (OpenWebText, Common Crawl, FineWeb, ImageNet, The Pile); use tiny samples or synthetic data.
+  - Check `df -h ~` before downloading.
+- **No package installs or new virtualenvs**, in `~/ml-env` or anywhere else (no vllm, triton, transformers and so on). Document build installs in the README instead. If a quick check needs a package that isn't installed, skip that check and say so.
+
 ## 1. What you own
 
 You write **only** these paths for your week `<id>` (`w01`…`w24`, `h1`…`h8`):

@@ -58,14 +58,14 @@ assert np.allclose(p, 2) and np.allclose(A.T @ (b - p), 0)
 
 **Why you never invert explicitly.**
 1. *Cost.* `solve` does one LU factorization ($\tfrac{2}{3}n^3$ FLOPs) and two triangular solves. Forming $A^{-1}$ costs about $2n^3$, and you still have to multiply.
-2. *Accuracy.* $A^{-1}b$ is less accurate than `solve`. The normal equations are worse: $\kappa(A^\top A) = \kappa(A)^2$, since the singular values of $A^\top A$ are $\sigma_i^2$. On raw California Housing features (your build), $\kappa(A) = 2.4\times10^5$ and $\kappa(A^\top A) = 5.6\times10^{10}$: 11 of 16 digits gone before you start. QR and SVD solvers work on $A$ and lose only $\log_{10}\kappa(A)$.
+2. *Accuracy.* $A^{-1}b$ is not backward stable: its residual $\lVert b - Ax\rVert$ can be about $\kappa$ times larger than `solve`'s. The normal equations are worse: $\kappa(A^\top A) = \kappa(A)^2$, since the singular values of $A^\top A$ are $\sigma_i^2$. On raw California Housing features (your build), $\kappa(A) = 2.4\times10^5$ and $\kappa(A^\top A) = 5.6\times10^{10}$, so the error bound allows 11 of 16 digits to go before you start. QR and SVD solvers work on $A$, and their bound is only $\log_{10}\kappa(A)$, about 5 digits here. Bounds are worst cases. Measured on the build data, the normal equations give coefficients with relative error $10^{-10}$, against $2\times10^{-15}$ for `lstsq`: five digits thrown away for nothing, though the test predictions still agree to $2\times10^{-10}$.
 
 ```python
 X = np.vander(np.linspace(0, 1, 60), 8, increasing=True)     # degree-7 polynomial fit
 assert np.isclose(np.linalg.cond(X.T @ X), np.linalg.cond(X) ** 2, rtol=1e-6)   # (1.1e5)^2 = 1.3e10
 ```
 
-At degree 12 (the matrix in Exercises 1 and 4), $\kappa(X) = 1.2\times10^8$ and $\kappa(X)^2 \approx 1.4\times10^{16}$, beyond $1/\epsilon_{\text{mach}}$. The computed $\kappa(X^\top X)$ is then off by 3%: forming $X^\top X$ already destroyed the information needed even to measure it.
+At degree 12 (the matrix in Exercises 1 and 4), $\kappa(X) = 1.2\times10^8$ and $\kappa(X)^2 \approx 1.4\times10^{16}$, beyond $1/\epsilon_{\text{mach}}$. The computed $\kappa(X^\top X)$ is then off by 3%: forming $X^\top X$ already destroyed the information needed even to measure it. Here the bound is reached. The normal equations return coefficients with a relative error of about 7%, while QR's error is $2\times10^{-9}$ (the Exercise 4 test).
 
 ## 4. Eigenvectors and the SVD
 

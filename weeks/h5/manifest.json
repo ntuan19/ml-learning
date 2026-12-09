@@ -1,0 +1,350 @@
+{
+  "id": "h5",
+  "title": "Fast matmul and Tensor Cores",
+  "phase": "Hardware track",
+  "hours": {
+    "lectures": 9,
+    "reading_papers": 6,
+    "assignment_build": 15,
+    "exercises": 6,
+    "code_reading": 2,
+    "interview": 2,
+    "total": 40
+  },
+  "university": [
+    {
+      "course": "MIT 6.S894 Accelerated Computing",
+      "offering": "Fall 2025, lab9 at fd927b3ffcf97554db660b2b0e3440bfb6c66bc8",
+      "assignment": "Lab 9 Parts 0, 1 and 5 (TMA load, TMA store, 64-byte swizzle); Parts 2-4 are stretch",
+      "url": "https://accelerated-computing.academy/fall25/labs/lab9",
+      "test_cmd": "nvcc -O3 --use_fast_math -gencode \"arch=compute_90a,code=[sm_90a,compute_90a]\" --expt-relaxed-constexpr --std=c++20 <part>.cu -lcuda -o part && ./part  (H100; prints Correct output!)"
+    },
+    {
+      "course": "MIT 6.S894 Accelerated Computing",
+      "offering": "Fall 2025, lab10 at d278c7e08843dcd9f8ddc41300b7b17ff7be0df7",
+      "assignment": "Lab 10 Part 0 (m64n8k16 wgmma, then two 64-byte-swizzled wgmma for K = 32); Part 1 (h100-matmul) is the week's build",
+      "url": "https://accelerated-computing.academy/fall25/labs/lab10",
+      "test_cmd": "nvcc (same flags) 0-m64n8k16-wgmma.cu -lcuda && ./a.out; then 1-swizzle-m64n8k32-wgmma.cu (H100; prints Correct output!)"
+    }
+  ],
+  "papers": [
+    {
+      "slug": "thunderkittens",
+      "title": "ThunderKittens: Simple, Fast, and Adorable AI Kernels",
+      "url": "https://arxiv.org/abs/2410.20399",
+      "kind": "deep"
+    },
+    {
+      "slug": "hopper-dissect",
+      "title": "Benchmarking and Dissecting the Nvidia Hopper GPU Architecture",
+      "url": "https://arxiv.org/abs/2402.13499",
+      "kind": "skim"
+    }
+  ],
+  "resources": [
+    {
+      "title": "GPU MODE Lecture 45: Outperforming cuBLAS on H100 (Pranjal Shankhdhar)",
+      "url": "https://www.youtube.com/watch?v=ErTmTCRP1_U",
+      "kind": "video",
+      "cost": "free",
+      "internal": false
+    },
+    {
+      "title": "GPU MODE Lecture 23: Tensor Cores (Vijay Thakkar, Pradeep Ramani)",
+      "url": "https://www.youtube.com/watch?v=hQ9GPnV0-50",
+      "kind": "video",
+      "cost": "free",
+      "internal": false
+    },
+    {
+      "title": "GPU MODE Lecture 57: CuTe (Cris Cecka)",
+      "url": "https://www.youtube.com/watch?v=vzUhbDO_0qk",
+      "kind": "video",
+      "cost": "free",
+      "internal": false
+    },
+    {
+      "title": "GPU MODE Lecture 75: GPU Programming Fundamentals + ThunderKittens",
+      "url": "https://www.youtube.com/watch?v=Cl2B_hmg4gA",
+      "kind": "video",
+      "cost": "free",
+      "internal": false
+    },
+    {
+      "title": "GPU MODE: Learning CUTLASS the hard way (Kapil Sharma, 2026)",
+      "url": "https://www.youtube.com/watch?v=_ZOK0WmGm7o",
+      "kind": "video",
+      "cost": "free",
+      "internal": false
+    },
+    {
+      "title": "Kapil Sharma, Learn CUTLASS the hard way! (blog post)",
+      "url": "https://www.kapilsharma.dev/posts/learn-cutlass-the-hard-way/",
+      "kind": "article",
+      "cost": "free",
+      "internal": false
+    },
+    {
+      "title": "NVIDIA Hopper Architecture In-Depth (blog)",
+      "url": "https://developer.nvidia.com/blog/nvidia-hopper-architecture-in-depth/",
+      "kind": "article",
+      "cost": "free",
+      "internal": false
+    },
+    {
+      "title": "Simon Boehm, How to Optimize a CUDA Matmul Kernel for cuBLAS-like Performance: a Worklog",
+      "url": "https://siboehm.com/articles/22/CUDA-MMM",
+      "kind": "article",
+      "cost": "free",
+      "internal": false
+    },
+    {
+      "title": "SGEMM_CUDA kernels at 5a7dcc5",
+      "url": "https://github.com/siboehm/SGEMM_CUDA/tree/5a7dcc513d951ba764d51bc9d587b3163f3a894d/src/kernels",
+      "kind": "repo",
+      "cost": "free",
+      "internal": false
+    },
+    {
+      "title": "Pranjal Shankhdhar, Outperforming cuBLAS on H100: a Worklog",
+      "url": "https://cudaforfun.substack.com/p/outperforming-cublas-on-h100-a-worklog",
+      "kind": "article",
+      "cost": "free",
+      "internal": false
+    },
+    {
+      "title": "fast.cu H100 matmul kernels at 2dfe5e2",
+      "url": "https://github.com/pranjalssh/fast.cu/tree/2dfe5e26aecfd9e5f27bf9d5837deea01acda24b/h100/matmul",
+      "kind": "repo",
+      "cost": "free",
+      "internal": false
+    },
+    {
+      "title": "CuTe docs: 01_layout (CUTLASS 53cf432)",
+      "url": "https://github.com/NVIDIA/cutlass/blob/53cf432ba9159479f80a175964ba06265c1e41a7/media/docs/cpp/cute/01_layout.md",
+      "kind": "article",
+      "cost": "free",
+      "internal": false
+    },
+    {
+      "title": "CuTe docs: 02_layout_algebra (CUTLASS 53cf432)",
+      "url": "https://github.com/NVIDIA/cutlass/blob/53cf432ba9159479f80a175964ba06265c1e41a7/media/docs/cpp/cute/02_layout_algebra.md",
+      "kind": "article",
+      "cost": "free",
+      "internal": false
+    },
+    {
+      "title": "PTX ISA (m16n8k16 fragments, wgmma, tcgen05)",
+      "url": "https://docs.nvidia.com/cuda/parallel-thread-execution/",
+      "kind": "article",
+      "cost": "free",
+      "internal": false
+    },
+    {
+      "title": "CUDA Programming Guide 2.3: Writing CUDA kernels (shared-memory banks)",
+      "url": "https://docs.nvidia.com/cuda/cuda-programming-guide/02-basics/writing-cuda-kernels.html",
+      "kind": "article",
+      "cost": "free",
+      "internal": false
+    },
+    {
+      "title": "CUDA Programming Guide 4.13: Asynchronous Data Copies (TMA, swizzle modes)",
+      "url": "https://docs.nvidia.com/cuda/cuda-programming-guide/04-special-topics/async-copies.html",
+      "kind": "article",
+      "cost": "free",
+      "internal": false
+    },
+    {
+      "title": "MIT 6.S894 Telerun compiler flags",
+      "url": "https://accelerated-computing.academy/fall25/labs/telerun-compiler-info",
+      "kind": "course",
+      "cost": "free",
+      "internal": false
+    },
+    {
+      "title": "ThunderKittens bf16_h100_gemm.cu at 67845f5 (code reading)",
+      "url": "https://github.com/HazyResearch/ThunderKittens/blob/67845f5fa48d05343dbbc1ba1403f11061f08d2d/kernels/gemm/bf16_h100/bf16_h100_gemm.cu",
+      "kind": "repo",
+      "cost": "free",
+      "internal": false
+    },
+    {
+      "title": "ThunderKittens prototype/lcf/lcf.cuh at 67845f5",
+      "url": "https://github.com/HazyResearch/ThunderKittens/blob/67845f5fa48d05343dbbc1ba1403f11061f08d2d/prototype/lcf/lcf.cuh#L40-L65",
+      "kind": "repo",
+      "cost": "free",
+      "internal": false
+    },
+    {
+      "title": "ThunderKittens educational_h100 GEMM levels at 67845f5",
+      "url": "https://github.com/HazyResearch/ThunderKittens/tree/67845f5fa48d05343dbbc1ba1403f11061f08d2d/kernels/gemm/educational_h100",
+      "kind": "repo",
+      "cost": "free",
+      "internal": false
+    },
+    {
+      "title": "RunPod pricing (H100 SXM, Community Cloud)",
+      "url": "https://www.runpod.io/pricing",
+      "kind": "tool",
+      "cost": "paid",
+      "internal": false
+    },
+    {
+      "title": "Modal pricing (Starter plan credit)",
+      "url": "https://modal.com/pricing",
+      "kind": "tool",
+      "cost": "free",
+      "internal": false
+    },
+    {
+      "title": "GPU MODE Lecture 36: CUTLASS and Flash Attention 3 (stretch)",
+      "url": "https://www.youtube.com/watch?v=JwUcZwPOCpA",
+      "kind": "video",
+      "cost": "free",
+      "internal": false
+    },
+    {
+      "title": "GPU MODE Lecture 37: Introduction to SASS & GPU Microarchitecture (stretch)",
+      "url": "https://www.youtube.com/watch?v=we3i5VuoPWk",
+      "kind": "video",
+      "cost": "free",
+      "internal": false
+    },
+    {
+      "title": "GPU MODE Lecture 103: Fundamentals of CuTe Layout Algebra (stretch)",
+      "url": "https://www.youtube.com/watch?v=MVh_guNbWMA",
+      "kind": "video",
+      "cost": "free",
+      "internal": false
+    },
+    {
+      "title": "Stream-K (Osama et al. 2023)",
+      "url": "https://arxiv.org/abs/2301.03598",
+      "kind": "article",
+      "cost": "free",
+      "internal": false
+    },
+    {
+      "title": "OCP Microscaling Formats (MX) v1.0 specification",
+      "url": "https://www.opencompute.org/documents/ocp-microscaling-formats-mx-v1-0-spec-final-pdf",
+      "kind": "article",
+      "cost": "free",
+      "internal": false
+    },
+    {
+      "title": "Broadcast: Nvidia Hopper Architecture",
+      "url": "https://broadcast.amazon.com/videos/694005",
+      "kind": "internal-talk",
+      "cost": "internal",
+      "internal": true
+    },
+    {
+      "title": "Wiki: LLM Inference Engine KnowledgeSharing (CUDA reading list)",
+      "url": "https://w.amazon.com/bin/view/Alexa/MLX/LLMInferenceEngine/KnowledgeSharing",
+      "kind": "internal-course",
+      "cost": "internal",
+      "internal": true
+    }
+  ],
+  "glossary": [
+    {
+      "term": "Arithmetic intensity (of a tile)",
+      "definition": "FLOPs a tile computes per byte it loads, 2*BM*BN/((BM+BN)*bytes); it must beat the ridge point of the memory that serves the tile.",
+      "analogy": "Dishes cooked per trip to the pantry."
+    },
+    {
+      "term": "Bank conflict",
+      "definition": "Several lanes in one shared-memory phase reading different 4-byte words of the same bank, which the hardware serializes.",
+      "analogy": "Several cooks queuing at one drawer while the others stand idle."
+    },
+    {
+      "term": "Swizzle",
+      "definition": "A bijective XOR permutation of 16-byte chunks within shared-memory rows, so that column-wise tensor-core loads hit different banks without padding.",
+      "analogy": "Staggering the drawers row by row so a column of orders hits different drawers."
+    },
+    {
+      "term": "CuTe layout",
+      "definition": "A nested shape with a matching stride that maps a coordinate (or a colexicographic 1-D index) to an offset; CUTLASS describes tiles, fragments and swizzles with layouts.",
+      "analogy": null
+    },
+    {
+      "term": "Tensor core",
+      "definition": "A unit that computes a small matrix product D = A*B + C in one instruction; on H100 it does 16 times the FLOPs of the rest of the SM.",
+      "analogy": null
+    },
+    {
+      "term": "wgmma",
+      "definition": "Hopper's asynchronous warpgroup-level tensor-core instruction (m64nNk16), issued by 4 warps with A and B read from shared memory through descriptors.",
+      "analogy": null
+    },
+    {
+      "term": "TMA (Tensor Memory Accelerator)",
+      "definition": "Hopper's per-SM copy engine: one thread describes a tensor box and the TMA moves it between global and shared memory, swizzled, zero-filling out-of-bounds elements.",
+      "analogy": "A delivery service you order from once, instead of every cook fetching their own ingredients."
+    },
+    {
+      "term": "mbarrier",
+      "definition": "A shared-memory barrier that counts arrivals and transaction bytes, used to signal that a TMA load has landed or that a buffer is free again.",
+      "analogy": null
+    },
+    {
+      "term": "Warp specialization",
+      "definition": "Splitting a block into producer warps that only move data and consumer warps that only compute, connected by a ring of shared-memory stages.",
+      "analogy": "Runners who fetch ingredients and chefs who only cook."
+    },
+    {
+      "term": "Wave quantization",
+      "definition": "Lost utilization when the number of tiles is not a multiple of the number of SMs, so the last wave runs partly empty.",
+      "analogy": null
+    },
+    {
+      "term": "Stream-K",
+      "definition": "A GEMM decomposition that gives every SM an equal contiguous share of all tiles' k-iterations, finishing split tiles with a fixup step.",
+      "analogy": null
+    },
+    {
+      "term": "MX block scaling",
+      "definition": "The OCP format in which each block of 32 values shares one power-of-two scale (E8M0) and stores its elements in FP8 or FP4.",
+      "analogy": null
+    }
+  ],
+  "interview": [
+    {
+      "kind": "coding",
+      "title": "Shared-memory swizzle and wavefront count from a blank function",
+      "minutes": 20,
+      "cmd": "pytest weeks/h5 -k \"swizzle or wavefronts\""
+    },
+    {
+      "kind": "coding",
+      "title": "Stream-K partition and fixups",
+      "minutes": 25,
+      "cmd": "pytest weeks/h5 -k stream_k"
+    },
+    {
+      "kind": "system-design",
+      "title": "The GEMM backend of an LLM inference service on H100 and B200",
+      "minutes": 60,
+      "cmd": "weeks/h5/notes.md#system-design-outline"
+    }
+  ],
+  "exam_topics": [
+    "Compute per-output global and shared-memory traffic and the arithmetic intensity of a block/thread tiling",
+    "Derive the TM x TN thread tile needed to keep FMA units fed from shared memory",
+    "Explain bank conflicts with phases for 16-byte accesses and derive the 128-byte swizzle",
+    "Evaluate and coalesce a CuTe layout",
+    "Map mma.sync.m16n8k16 fragments to matrix coordinates",
+    "Derive the S-stage pipeline period max(C, (L + C)/S) and choose a stage count",
+    "Wave quantization, persistent kernels, grouped rasterization and Stream-K",
+    "BF16 rounding, FP32 accumulation error, and MX block scaling against per-tensor FP8 scaling",
+    "Benchmarking pitfalls: L2 flush, TF32, FLOP counting, power and clocks"
+  ],
+  "gpu_cost_usd": 9.42,
+  "unverified": [
+    "Broadcast 694005 (Nvidia Hopper Architecture): Broadcast shows no length; about 30 minutes estimated from the transcript",
+    "Broadcast 355899 (CUTLASS deep dive): no transcript or length available, so it is left out",
+    "H100 PCIe dense BF16 peak taken as 756.5 TFLOP/s, the H800 PCIe figure from Luo et al.; NVIDIA's H100 page lists only SXM and NVL",
+    "No CUDA code was compiled or run while writing this week (no GPU or nvcc on the authoring machine): the starter's CUDA templates and GPU code paths are untested; the build target is calibrated from cited sources and the harness was tested in its CPU self-test mode",
+    "Device-name rules in evaluate.py (NVL, PCIe, HBM3 for SXM) follow NVIDIA's usual naming and were not checked on real devices"
+  ]
+}

@@ -1,0 +1,82 @@
+{
+  "id": "w09",
+  "title": "Training loop, optimizers and the speed run",
+  "phase": "Phase 3: Pretraining",
+  "hours": {"lectures": 6, "reading_papers": 4, "assignment_build": 22, "exercises": 4, "code_reading": 2, "interview": 2, "total": 40},
+  "university": [
+    {"course": "CS336", "offering": "Spring 2026 (handout v26.0.3, repo commit a158843b20107949f1a8d7df1b05cd33b9166712)", "assignment": "A1 Basics, second half: section 4 (cross_entropy, learning_rate_tuning, adamw, adamw_accounting, learning_rate_schedule, gradient_clipping), section 5 (data_loading, checkpointing, training_together), section 6 (decoding), section 7 (experiment_log, learning_rate, generate, layer_norm_ablation, pre_norm_ablation, main_experiment)", "url": "https://github.com/stanford-cs336/assignment1-basics", "test_cmd": "uv run pytest -k \"test_cross_entropy or test_adamw or test_get_lr_cosine_schedule or test_gradient_clipping or test_get_batch or test_checkpointing\""}
+  ],
+  "papers": [
+    {"slug": "muon", "title": "Muon is Scalable for LLM Training", "url": "https://arxiv.org/abs/2502.16982", "kind": "deep"},
+    {"slug": "wsd-schedule", "title": "Scaling Laws and Compute-Optimal Training Beyond Fixed Training Durations", "url": "https://arxiv.org/abs/2405.18392", "kind": "deep"},
+    {"slug": "gpt3", "title": "Language Models are Few-Shot Learners", "url": "https://arxiv.org/abs/2005.14165", "kind": "skim"}
+  ],
+  "resources": [
+    {"title": "Karpathy, Let's reproduce GPT-2 (124M) (4 h 1 min)", "url": "https://www.youtube.com/watch?v=l8pRSuU81PU", "kind": "video", "cost": "free", "internal": false},
+    {"title": "karpathy/build-nanogpt at 6104ab1 (the video's code, one commit per step)", "url": "https://github.com/karpathy/build-nanogpt/tree/6104ab1b53920f6e2159749676073ff7d815c1fa", "kind": "repo", "cost": "free", "internal": false},
+    {"title": "CS336 Spring 2026 Lecture 5: GPUs and TPUs (78 min)", "url": "https://www.youtube.com/watch?v=izZba4UA7iY", "kind": "video", "cost": "free", "internal": false},
+    {"title": "CS336 Spring 2026 lecture playlist", "url": "https://www.youtube.com/playlist?list=PLoROMvodv4rMqXOcazWaTUHhq-yembLCV", "kind": "course", "cost": "free", "internal": false},
+    {"title": "CS336 Lecture 5 slides, part 2 (slides 20-36)", "url": "https://github.com/stanford-cs336/lectures/blob/de53a9f979a6ee35f7d13a5e1aadee5ea1afc58e/lecture_05.pdf", "kind": "article", "cost": "free", "internal": false},
+    {"title": "CS336 Lecture 3 slides 48-56 (weight decay, stability tricks, z-loss, QK-norm, soft-capping)", "url": "https://github.com/stanford-cs336/lectures/blob/de53a9f979a6ee35f7d13a5e1aadee5ea1afc58e/lecture_03.pdf", "kind": "article", "cost": "free", "internal": false},
+    {"title": "CS336 Lecture 2 trace: gradients_flops, optimizer, train_loop, gradient_accumulation, activation_checkpointing", "url": "https://cs336.stanford.edu/lectures/?trace=lecture_02", "kind": "course", "cost": "free", "internal": false},
+    {"title": "CS336 course page", "url": "https://cs336.stanford.edu/", "kind": "course", "cost": "free", "internal": false},
+    {"title": "CS336 Assignment 1 handout (v26.0.3)", "url": "https://github.com/stanford-cs336/assignment1-basics/blob/a158843b20107949f1a8d7df1b05cd33b9166712/cs336_assignment1_basics.pdf", "kind": "assignment", "cost": "free", "internal": false},
+    {"title": "CS336 Assignment 1 leaderboard (stretch)", "url": "https://github.com/stanford-cs336/assignment1-basics-leaderboard", "kind": "repo", "cost": "free", "internal": false},
+    {"title": "Keller Jordan, Muon: An optimizer for hidden layers in neural networks (2024)", "url": "https://kellerjordan.github.io/posts/muon/", "kind": "article", "cost": "free", "internal": false},
+    {"title": "Jeremy Bernstein, Deriving Muon (free alternative to the internal time-box)", "url": "https://jeremybernste.in/writing/deriving-muon", "kind": "article", "cost": "free", "internal": false},
+    {"title": "PyTorch 2.15.0 torch/optim/_muon.py (code reading)", "url": "https://github.com/pytorch/pytorch/blob/31a77fc9c0a7c6fff15a1ff58c743f53b1a9d457/torch/optim/_muon.py", "kind": "repo", "cost": "free", "internal": false},
+    {"title": "KellerJordan/modded-nanogpt at 4ea6b93 (the speed run)", "url": "https://github.com/KellerJordan/modded-nanogpt/tree/4ea6b937337a4889b8cfe3f38a93d120048d8f71", "kind": "repo", "cost": "free", "internal": false},
+    {"title": "TinyStories dataset", "url": "https://huggingface.co/datasets/roneneldan/TinyStories", "kind": "dataset", "cost": "free", "internal": false},
+    {"title": "CS336 OpenWebText sample", "url": "https://huggingface.co/datasets/stanford-cs336/owt-sample", "kind": "dataset", "cost": "free", "internal": false},
+    {"title": "Runpod GPU pricing (H100 SXM: $2.69/h Community, $4.39/h Secure, checked 2026-12-08)", "url": "https://www.runpod.io/pricing", "kind": "tool", "cost": "paid", "internal": false},
+    {"title": "Lambda GPU pricing (alternative provider)", "url": "https://lambda.com/pricing", "kind": "tool", "cost": "paid", "internal": false},
+    {"title": "Reducing Communication Overhead in Muon (intern final presentation)", "url": "https://broadcast.amazon.com/videos/1734440", "kind": "internal-talk", "cost": "internal", "internal": true},
+    {"title": "Demystifying Modern LLM Pretraining (PoA talk, optional revisit)", "url": "https://broadcast.amazon.com/videos/2034787", "kind": "internal-talk", "cost": "internal", "internal": true},
+    {"title": "Reading group: Logarithmic-time Schedules for Scaling Language Models with Momentum (stretch)", "url": "https://broadcast.amazon.com/videos/1870930", "kind": "internal-talk", "cost": "internal", "internal": true}
+  ],
+  "glossary": [
+    {"term": "AdamW", "definition": "Adam with decoupled weight decay: each step shrinks the weights by a fixed fraction lr * lambda outside the adaptive update, instead of adding an L2 term to the gradient.", "analogy": "Every weight pays the same flat tax, however loud its gradient."},
+    {"term": "Bias correction", "definition": "Dividing Adam's moment estimates by 1 - beta^t, because averages that start at zero underestimate the true mean early in training.", "analogy": "Correcting a thermometer that starts at zero and warms up slowly."},
+    {"term": "Learning-rate warmup", "definition": "Raising the learning rate from near zero over the first steps, so early steps stay below the stability limit while curvature is high and optimizer statistics are poor.", "analogy": "Letting the clutch out slowly so the engine doesn't stall."},
+    {"term": "Warmup-stable-decay (WSD)", "definition": "A schedule that holds the learning rate constant after warmup and decays it only in a final cooldown, so a run can be extended or cooled down from any checkpoint.", "analogy": "Cruise at highway speed and brake only for your exit, which you can choose later."},
+    {"term": "Edge of stability", "definition": "The regime where training sits at the largest learning rate the local curvature allows: eta * sharpness near 2 for gradient descent, and near 38 for Adam-style momentum with beta1 = 0.9.", "analogy": ""},
+    {"term": "Gradient clipping", "definition": "Rescaling all gradients together when their global norm exceeds a threshold, which caps the step size without changing its direction.", "analogy": "A speed limiter on the update."},
+    {"term": "Gradient accumulation", "definition": "Summing gradients from several microbatches before one optimizer step, to simulate a larger batch within a fixed memory budget.", "analogy": ""},
+    {"term": "Model FLOPs utilization (MFU)", "definition": "The FLOP/s a training run achieves on the model's own math, 6N + 12LdT per token, divided by the hardware's dense peak FLOP/s.", "analogy": "The speedometer reading divided by the car's top speed."},
+    {"term": "z-loss", "definition": "An auxiliary loss c * (log Z)^2 on the softmax normalizer that keeps logits from drifting upward together, used by PaLM with c = 1e-4.", "analogy": "A gentle spring that pulls the logits' common level back to zero."},
+    {"term": "Master weights", "definition": "A float32 copy of the parameters that receives the optimizer updates, while forward and backward matmuls run in bfloat16.", "analogy": ""},
+    {"term": "Stochastic rounding", "definition": "Rounding up or down at random with probabilities proportional to closeness, so the rounded value is correct on average and tiny updates are not lost.", "analogy": "Rounding a 2.3-cent charge to 3 cents 30% of the time and 2 cents otherwise."},
+    {"term": "Muon", "definition": "An optimizer for hidden weight matrices that replaces the momentum matrix by an approximation of its orthogonal polar factor U V^T, computed with a few Newton-Schulz iterations.", "analogy": "A mixing desk that keeps which instruments play but sets every fader to the same level."},
+    {"term": "Newton-Schulz iteration", "definition": "An odd matrix polynomial applied repeatedly to push every singular value of a matrix towards 1 using only matmuls.", "analogy": ""},
+    {"term": "Gradient noise scale", "definition": "The ratio tr(Sigma) / |G|^2 of per-example gradient noise to the squared true gradient, which estimates the critical batch size beyond which larger batches give diminishing returns.", "analogy": ""},
+    {"term": "Critical batch size", "definition": "The batch size at which training needs twice the minimum number of steps and twice the minimum number of examples; below it, doubling the batch nearly halves the steps.", "analogy": ""}
+  ],
+  "interview": [
+    {"kind": "coding", "title": "Newton-Schulz and Muon from a blank file", "minutes": 30, "cmd": "pytest weeks/w09 -k \"test_ns or (muon and not groups)\""},
+    {"kind": "coding", "title": "Token-weighted gradient accumulation and z-loss", "minutes": 15, "cmd": "pytest weeks/w09 -k \"test_accumulate or ce_z\""},
+    {"kind": "system-design", "title": "Plan a pretraining run on a fixed $2,000 H100 budget", "minutes": 45, "cmd": "N/A"}
+  ],
+  "exam_topics": [
+    "Derive Adam's bias correction and explain why decoupled weight decay differs from L2 regularization in Adam",
+    "Derive the stability limit eta * h < 2(1 + beta)/(1 - beta) for momentum on a quadratic and relate it to warmup",
+    "Write the WSD schedule with a 1-sqrt cooldown and compare it with cosine",
+    "Derive token-weighted gradient accumulation and show why the mean of microbatch means is wrong",
+    "Derive 6N + 12LdT training FLOPs per token and compute MFU for a given run",
+    "Derive the gradient of the z-loss and explain why it stabilizes bf16 training",
+    "Explain bf16 rounding stalls, fp32 master weights and why stochastic rounding is unbiased",
+    "Derive Muon as steepest descent under the spectral norm and show Newton-Schulz acts on singular values",
+    "Prove RMS(U V^T) = 1/sqrt(max(A, B)) and derive the 0.2 sqrt(max(A, B)) scale",
+    "Derive the unbiased gradient-noise-scale estimators from E|G_B|^2 = |G|^2 + tr(Sigma)/B",
+    "List what a checkpoint must contain to resume bit-exactly"
+  ],
+  "gpu_cost_usd": 15,
+  "unverified": [
+    "H100 run times for the A1 TinyStories and OWT runs: the handout gives only B200 times (20-30 min per TinyStories run), so the 2-hour, about $5.40 H100 session is an estimate",
+    "The 8xH100 modded-nanogpt session length (about 25 min, about $9 on Runpod Community) is estimated from the README's 7-minute compile note and the record time; it was not run",
+    "A CUDA 13 image on a live Runpod 8xH100 pod was not launched; the CUDA-version filter and the repository Dockerfile's base image are documented, and BUILD.md gives a Lambda Docker fallback",
+    "The Broadcast page for Reducing Communication Overhead in Muon shows no duration; about 1 h (talk about 35-40 min, then Q&A) is estimated from its 8,700-word transcript",
+    "The Broadcast reading-group session on logarithmic-time schedules shows no duration; about 30 min is estimated from its transcript",
+    "No internal reading-group recording of the WSD paper (Haegele et al.) was found (searched Broadcast 2026-12-08)",
+    "The spec lists CS336 lectures 4-5 for this week; in Spring 2026 Lecture 4 covers attention alternatives and mixture-of-experts, so this week uses Lecture 5 and the training-loop parts of Lectures 2-3 instead"
+  ]
+}

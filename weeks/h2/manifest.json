@@ -1,0 +1,78 @@
+{
+  "id": "h2",
+  "title": "DL Systems I: the needle autograd framework",
+  "phase": "Hardware track",
+  "hours": {"lectures": 6, "reading_papers": 4, "assignment_build": 22, "exercises": 4, "code_reading": 2, "interview": 2, "total": 40},
+  "university": [
+    {"course": "CMU 10-414/714 Deep Learning Systems", "offering": "Fall 2026", "assignment": "HW0: Q1 add, Q2 parse_mnist, Q3 softmax_loss, Q4 softmax regression SGD, Q5 two-layer net SGD, Q6 softmax regression in C++ (repo pinned at 64862053)", "url": "https://github.com/dlsyscourse/hw0", "test_cmd": "python3 -m pytest"},
+    {"course": "CMU 10-414/714 Deep Learning Systems", "offering": "Fall 2026", "assignment": "HW1: Q1 forward ops, Q2 backward (VJPs), Q3 topological sort, Q4 reverse-mode AD, Q5 softmax loss, Q6 nn_epoch on needle (repo pinned at aef53fc0)", "url": "https://github.com/dlsyscourse/hw1", "test_cmd": "python3 -m pytest tests/hw1"}
+  ],
+  "papers": [
+    {"slug": "autodiff-survey", "title": "Automatic Differentiation in Machine Learning: a Survey", "url": "https://arxiv.org/abs/1502.05767", "kind": "deep"}
+  ],
+  "resources": [
+    {"title": "CMU 10-414/714 Deep Learning Systems, Fall 2026: lectures page", "url": "https://dlsyscourse.org/lectures/", "kind": "course", "cost": "free", "internal": false},
+    {"title": "DLSys Lecture 1 - Introduction and Logistics (2022 recording)", "url": "https://www.youtube.com/watch?v=ftP5HeOvsI0", "kind": "video", "cost": "free", "internal": false},
+    {"title": "DLSys Lecture 2 - ML Refresher / Softmax Regression (2022 recording)", "url": "https://www.youtube.com/watch?v=MlivXhZFbNA", "kind": "video", "cost": "free", "internal": false},
+    {"title": "DLSys Lecture 3 (Part I) - Manual Neural Networks (2022 recording)", "url": "https://www.youtube.com/watch?v=OyrqSYJs7NQ", "kind": "video", "cost": "free", "internal": false},
+    {"title": "DLSys Lecture 3 (Part II) - Manual Neural Networks (2022 recording)", "url": "https://www.youtube.com/watch?v=JLg1HkzDsKI", "kind": "video", "cost": "free", "internal": false},
+    {"title": "DLSys Lecture 4 - Automatic Differentiation (2022 recording)", "url": "https://www.youtube.com/watch?v=56WUlMEeAuA", "kind": "video", "cost": "free", "internal": false},
+    {"title": "DLSys Lecture 5 - Automatic Differentiation Implementation (2022 recording)", "url": "https://www.youtube.com/watch?v=cNADlHfHQHg", "kind": "video", "cost": "free", "internal": false},
+    {"title": "DLSys Lecture 5 notebook: automatic differentiation implementation", "url": "https://github.com/dlsyscourse/lecture5/blob/4b0984500eda94ed79b73c399a5bf87f0d9b0c01/5_automatic_differentiation_implementation.ipynb", "kind": "repo", "cost": "free", "internal": false},
+    {"title": "DLSys assignments page (HW0 and HW1, Fall 2026)", "url": "https://dlsyscourse.org/assignments/", "kind": "assignment", "cost": "free", "internal": false},
+    {"title": "mugrade autograder client", "url": "https://github.com/dlsyscourse/mugrade", "kind": "tool", "cost": "free", "internal": false},
+    {"title": "JAX autodiff cookbook", "url": "https://docs.jax.dev/en/latest/notebooks/autodiff_cookbook.html", "kind": "article", "cost": "free", "internal": false},
+    {"title": "Blondel and Roulet, The Elements of Differentiable Programming (sections 8.1, 9.1, 9.2, 11.3)", "url": "https://arxiv.org/abs/2403.14606", "kind": "book", "cost": "free", "internal": false},
+    {"title": "PyTorch tools/autograd/derivatives.yaml at v2.15.0", "url": "https://github.com/pytorch/pytorch/blob/31a77fc9c0a7c6fff15a1ff58c743f53b1a9d457/tools/autograd/derivatives.yaml", "kind": "repo", "cost": "free", "internal": false},
+    {"title": "PyTorch gradcheck mechanics (fast mode)", "url": "https://docs.pytorch.org/docs/stable/notes/gradcheck.html", "kind": "article", "cost": "free", "internal": false},
+    {"title": "JAX FAQ: gradients contain NaN where using where", "url": "https://docs.jax.dev/en/latest/faq.html#gradients-contain-nan-where-using-where", "kind": "article", "cost": "free", "internal": false},
+    {"title": "jax.experimental.jet (Taylor-mode AD)", "url": "https://docs.jax.dev/en/latest/jax.experimental.jet.html", "kind": "article", "cost": "free", "internal": false},
+    {"title": "Broadcast: Graph-level auto differentiation", "url": "https://broadcast.amazon.com/videos/302931", "kind": "internal-talk", "cost": "internal", "internal": true},
+    {"title": "Broadcast: Automatic Differentiation on Low-level Statements", "url": "https://broadcast.amazon.com/videos/473901", "kind": "internal-talk", "cost": "internal", "internal": true}
+  ],
+  "glossary": [
+    {"term": "Automatic differentiation (AD)", "definition": "Computing exact derivatives of a program by applying the chain rule to each elementary operation it executes, with numbers rather than formulas.", "analogy": "A hiker who reads a slope meter at every step of the path actually taken."},
+    {"term": "Forward mode", "definition": "AD that carries a tangent (a directional derivative) alongside every value from inputs to outputs, giving one Jacobian-vector product per pass."},
+    {"term": "Reverse mode", "definition": "AD that runs the program, keeps the intermediates, then sweeps backward carrying adjoints, giving one vector-Jacobian product (a whole gradient for a scalar output) per pass."},
+    {"term": "Jacobian-vector product (JVP)", "definition": "J v, the change in a function's output along an input direction v; what one forward-mode pass computes."},
+    {"term": "Vector-Jacobian product (VJP)", "definition": "J^T u, how an output cotangent u maps back onto the inputs; what each op's gradient method in HW1 computes."},
+    {"term": "Dual number", "definition": "A pair v + v' eps with eps^2 = 0; arithmetic on dual numbers carries derivatives along automatically (survey eq. 5)."},
+    {"term": "Adjoint", "definition": "The derivative of the final output with respect to an intermediate value, accumulated during the backward sweep."},
+    {"term": "Dot-product test", "definition": "Checking a VJP by comparing u . (finite-difference J v) with (J^T u) . v for random u and v, at two function calls per probe."},
+    {"term": "Hessian-vector product (HVP)", "definition": "H v computed as the gradient of <grad f, v> (or a JVP of the gradient), at a few times the cost of one gradient and without forming H."},
+    {"term": "Sharpness", "definition": "The largest eigenvalue of the loss Hessian; gradient descent on a quadratic is stable only while it stays below 2 divided by the learning rate."},
+    {"term": "Generalized Gauss-Newton matrix", "definition": "J^T H_loss J, the part of the Hessian that drops the network's own second derivatives; positive semidefinite for convex losses."},
+    {"term": "Implicit function theorem (for fixed points)", "definition": "If z* = f(z*, theta), then dz*/dtheta = (I - J_z)^{-1} J_theta, so you can backpropagate through a solver's answer without unrolling it."},
+    {"term": "Taylor mode", "definition": "Propagating truncated Taylor polynomials through a program to get all derivatives up to order K in one pass instead of nesting first-order AD K times."},
+    {"term": "Perturbation confusion", "definition": "A bug in nested forward-mode AD where two active differentiations share one infinitesimal and their derivatives leak into each other."},
+    {"term": "needle", "definition": "CMU DLSys's teaching framework (necessary elements of deep learning), built from scratch over the homeworks: ops, autograd, modules, and CPU and GPU backends."}
+  ],
+  "interview": [
+    {"kind": "coding", "title": "Hessian-vector product and top Hessian eigenvalue from blank functions", "minutes": 20, "cmd": "pytest weeks/h2 -k \"hvp or top_eigenvalue\""},
+    {"kind": "coding", "title": "Forward-mode AD with dual numbers from a blank class", "minutes": 25, "cmd": "pytest weeks/h2 -k dual"},
+    {"kind": "system-design", "title": "A curvature and training-health monitor for a 7B-parameter pretraining run", "minutes": 45, "cmd": "N/A: model answer outline in weeks/h2/notes.md"}
+  ],
+  "exam_topics": [
+    "Run forward and reverse mode by hand on a small evaluation trace (survey Tables 2 and 3)",
+    "Count the cost of forward mode, reverse mode and the optimal bracketing for a chain of Jacobians",
+    "Write the JVP and VJP of matmul, broadcast_to and summation, and explain why linear ops swap roles",
+    "Derive a Hessian-vector product by reverse-over-reverse and forward-over-reverse",
+    "Derive the generalized Gauss-Newton matrix and show it is positive semidefinite for a convex loss",
+    "Derive the gradients of x = solve(A, b) with respect to A and b",
+    "Backpropagate through a fixed point with the implicit function theorem, and state when the adjoint iteration converges",
+    "Derive the Taylor-mode recurrences for products and the exponential",
+    "Explain why torch.where does not stop NaN gradients from sqrt, and the double-where fix",
+    "Explain why an SGD update must create a fresh leaf tensor in a needle-style engine"
+  ],
+  "gpu_cost_usd": 0,
+  "unverified": [
+    "DLSys lecture video lengths: YouTube did not expose durations to my checks (titles were confirmed through oEmbed), so the README gives time-boxes instead of runtimes",
+    "Broadcast talk lengths: the pages show no duration; about 50 min (302931) and 40 min (473901) are estimates from transcript word counts at about 140 words per minute",
+    "mugrade submissions and hidden test cases: accounts are provisioned only for CMU-enrolled or waitlisted students, so server-side grading was not tried; the local pytest suites are the gate",
+    "HW0 Q6 (C++ via pybind11) was not compiled or tested here: pybind11 is not installed in ~/ml-env and installs were not allowed; the README documents the macOS Makefile flag from the repo's own comment",
+    "HW0 and HW1 local tests were run against a private reference solution with stand-ins for mugrade and numdifftools (not installed in ~/ml-env); the reference and stand-ins stayed in scratch and were deleted",
+    "Build calibration ran on one machine (M3 Pro, CPU, float32); the handout's 1.89% (Colab) vs the measured 1.97% gap was not traced beyond floating-point summation order",
+    "No Amazon reading-group recording on the Baydin et al. survey was found (searched Broadcast, the MLU portal and the wiki on 2026-12-08)",
+    "Taylor-mode AD paper (Bettencourt, Johnson and Duvenaud, OpenReview) could not be opened (bot check), so it is not linked; the jax.experimental.jet docs are linked instead"
+  ]
+}

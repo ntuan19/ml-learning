@@ -1,0 +1,93 @@
+{
+  "id": "w24",
+  "title": "MLOps and capstone",
+  "phase": "Phase 6: Applied and production",
+  "hours": {"lectures": 9, "reading_papers": 6, "assignment_build": 15, "exercises": 6, "code_reading": 2, "interview": 2, "total": 40},
+  "university": [
+    {"course": "CMU 17-445/645/745 Machine Learning in Production", "offering": "Fall 2026 (handout at mlip-cmu/f2026 commit ee632b6f5018e2b3f97b0d8ea82057b27a0b1ef9; starter at aku134/mlip-lab-9 commit 556900e81b6983d53eaee58c878f23baee8c17dc)", "assignment": "Lab 9: Data, Pipeline & Model Versioning with DVC and MLflow, Tasks 1-4 and Deliverables 1-3", "url": "https://github.com/mlip-cmu/f2026/blob/ee632b6f5018e2b3f97b0d8ea82057b27a0b1ef9/labs/lab09.md", "test_cmd": "N/A: TA check-off lab with no autograder; self-check against the three deliverables"}
+  ],
+  "papers": [
+    {"slug": "ml-tech-debt", "title": "Hidden Technical Debt in Machine Learning Systems", "url": "https://papers.nips.cc/paper_files/paper/2015/hash/86df7dcfd896fcaf2674f757a2463eba-Abstract.html", "kind": "deep"},
+    {"slug": "ml-test-score", "title": "The ML Test Score: A Rubric for ML Production Readiness and Technical Debt Reduction", "url": "https://static.googleusercontent.com/media/research.google.com/en//pubs/archive/46555.pdf", "kind": "skim"}
+  ],
+  "resources": [
+    {"title": "CMU ML in Production (Spring 2026) lecture playlist", "url": "https://www.youtube.com/playlist?list=PLDS2JMJnJzdmubSKnanmIwzr08cionWm_&hl=en", "kind": "video", "cost": "free", "internal": false},
+    {"title": "CMU MLiP Lecture 17: Process and Technical Debt", "url": "https://www.youtube.com/watch?v=puBKuS34ykA", "kind": "video", "cost": "free", "internal": false},
+    {"title": "CMU MLiP Lecture 11: Data Quality", "url": "https://www.youtube.com/watch?v=Mr1mh-maTWg", "kind": "video", "cost": "free", "internal": false},
+    {"title": "CMU MLiP Lecture 13: Planning for Operations", "url": "https://www.youtube.com/watch?v=OkD75fHsn5Y", "kind": "video", "cost": "free", "internal": false},
+    {"title": "CMU MLiP Lecture 10: Testing in Production", "url": "https://www.youtube.com/watch?v=7Fquc4nLjDI", "kind": "video", "cost": "free", "internal": false},
+    {"title": "CMU MLiP Lecture 8: Automating and Testing ML Pipelines", "url": "https://www.youtube.com/watch?v=P1qjoyjF4vQ", "kind": "video", "cost": "free", "internal": false},
+    {"title": "CMU MLiP Lecture 18: Versioning and Provenance", "url": "https://www.youtube.com/watch?v=yDLVD1wJdPo", "kind": "video", "cost": "free", "internal": false},
+    {"title": "CMU MLiP Lecture 9: Deploying a Model (free alternative to the internal time-box)", "url": "https://www.youtube.com/watch?v=kS-7QQY3mYk", "kind": "video", "cost": "free", "internal": false},
+    {"title": "CMU MLiP Lecture 4: Planning for Mistakes (free alternative to the internal time-box)", "url": "https://www.youtube.com/watch?v=Bn0TaiJhhcA", "kind": "video", "cost": "free", "internal": false},
+    {"title": "CMU MLiP Lecture 12: Scaling the System (stretch)", "url": "https://www.youtube.com/watch?v=t0ujo3NoPZo", "kind": "video", "cost": "free", "internal": false},
+    {"title": "FSDL 2022 Lecture 06: Continual Learning", "url": "https://www.youtube.com/watch?v=nra0Tt3a-Oc", "kind": "video", "cost": "free", "internal": false},
+    {"title": "FSDL 2022 Lab 08: Monitoring (stretch)", "url": "https://www.youtube.com/watch?v=-mKzxSC0r7w", "kind": "video", "cost": "free", "internal": false},
+    {"title": "CMU MLiP Fall 2026 Lab 9 handout: DVC and MLflow", "url": "https://github.com/mlip-cmu/f2026/blob/ee632b6f5018e2b3f97b0d8ea82057b27a0b1ef9/labs/lab09.md", "kind": "assignment", "cost": "free", "internal": false},
+    {"title": "CMU MLiP Lab 9 starter repository (pinned)", "url": "https://github.com/aku134/mlip-lab-9/tree/556900e81b6983d53eaee58c878f23baee8c17dc", "kind": "repo", "cost": "free", "internal": false},
+    {"title": "CMU MLiP Fall 2026 Lab 8 handout: Prometheus and Grafana (stretch)", "url": "https://github.com/mlip-cmu/f2026/blob/ee632b6f5018e2b3f97b0d8ea82057b27a0b1ef9/labs/lab08.md", "kind": "assignment", "cost": "free", "internal": false},
+    {"title": "CMU MLiP Lab 8 starter repository (pinned, stretch)", "url": "https://github.com/VedikaAgarwal2003/mlip-lab8-monitoring/tree/818d82e65e813372313b1ffaf264dd92462fd22c", "kind": "repo", "cost": "free", "internal": false},
+    {"title": "Kastner, Machine Learning in Production, ch. 16: Data Quality", "url": "https://mlip-cmu.github.io/book/16-data-quality.html", "kind": "book", "cost": "free", "internal": false},
+    {"title": "Kastner, Machine Learning in Production, ch. 19: Testing and Experimenting in Production", "url": "https://mlip-cmu.github.io/book/19-testing-and-experimenting-in-production.html", "kind": "book", "cost": "free", "internal": false},
+    {"title": "Kastner, Machine Learning in Production, ch. 22: Technical Debt", "url": "https://mlip-cmu.github.io/book/22-technical-debt.html", "kind": "book", "cost": "free", "internal": false},
+    {"title": "Kastner, Machine Learning in Production, ch. 24: Versioning, Provenance, and Reproducibility", "url": "https://mlip-cmu.github.io/book/24-versioning-provenance-and-reproducibility.html", "kind": "book", "cost": "free", "internal": false},
+    {"title": "Chip Huyen, Data Distribution Shifts and Monitoring", "url": "https://huyenchip.com/2022/02/07/data-distribution-shifts-and-monitoring.html", "kind": "article", "cost": "free", "internal": false},
+    {"title": "Sculley et al. 2015, Hidden Technical Debt in Machine Learning Systems (PDF)", "url": "https://papers.nips.cc/paper_files/paper/2015/file/86df7dcfd896fcaf2674f757a2463eba-Paper.pdf", "kind": "article", "cost": "free", "internal": false},
+    {"title": "Breck et al. 2017, The ML Test Score (PDF)", "url": "https://static.googleusercontent.com/media/research.google.com/en//pubs/archive/46555.pdf", "kind": "article", "cost": "free", "internal": false},
+    {"title": "Evidently stattests at commit 34771fe (code reading)", "url": "https://github.com/evidentlyai/evidently/tree/34771fe41c08ca074d96a52aaf4a45cd640cbaf5/src/evidently/legacy/calculations/stattests", "kind": "repo", "cost": "free", "internal": false},
+    {"title": "Made With ML at commit 3361aeb (stretch, loopback-only fixes in the README)", "url": "https://github.com/GokuMohandas/Made-With-ML/tree/3361aeb8ddfc2affdba9f545c978c38c85cee764", "kind": "repo", "cost": "free", "internal": false},
+    {"title": "MLflow 3.18.0 release notes", "url": "https://github.com/mlflow/mlflow/releases/tag/v3.18.0", "kind": "article", "cost": "free", "internal": false},
+    {"title": "OpenML adult dataset (capstone track D)", "url": "https://www.openml.org/d/1590", "kind": "dataset", "cost": "free", "internal": false},
+    {"title": "RunPod pricing (capstone track C, H100 PCIe Secure Cloud)", "url": "https://www.runpod.io/pricing", "kind": "tool", "cost": "paid", "internal": false},
+    {"title": "MLU Operationalizing Generative AI with LLMOps (LLMOP): 2 h theory time-box; labs are stretch", "url": "https://portal.mlu.aws.dev/courses/operationalizing-gen-ai-llmops/", "kind": "internal-course", "cost": "internal", "internal": true},
+    {"title": "Broadcast AIML216: Building a Unified, AWS-Native Monitoring Architecture for GenAI and Predictive ML on SageMakerAI (stretch)", "url": "https://broadcast.amazon.com/videos/1906165", "kind": "internal-talk", "cost": "internal", "internal": true}
+  ],
+  "glossary": [
+    {"term": "Technical debt (ML)", "definition": "The future cost of shortcuts taken to ship an ML system quickly, including system-level costs such as hidden data dependencies and feedback loops that ordinary code tools cannot see.", "analogy": "A loan that charges interest every time you change the system."},
+    {"term": "CACE", "definition": "Changing Anything Changes Everything: because a model's weights depend on the joint distribution of all its inputs, changing, adding or removing one feature or setting can change the behavior learned from all the others.", "analogy": "Pulling one thread in a knitted sweater."},
+    {"term": "ML Test Score", "definition": "Breck et al.'s rubric of 28 production-readiness tests in four sections; half a point for a manual test, one for an automated test, and the final score is the minimum section sum.", "analogy": "A chain that is only as strong as its weakest link."},
+    {"term": "Hash split", "definition": "Assigning each example to train or test by hashing a stable key with a salt, so the assignment is the same in every process and never changes as the data grows.", "analogy": "Sorting people into teams by the last digit of their ID number instead of drawing lots each time."},
+    {"term": "Data contract", "definition": "A machine-checked specification of a table's columns (presence, type, null rate, range, allowed values) that every batch must satisfy before training or serving.", "analogy": "A type signature for a table."},
+    {"term": "Training/serving skew", "definition": "A difference between the feature values a model sees in production and those it was trained on for the same entity, from different code paths, statistics, timing or defaults.", "analogy": "Grading an exam on a curve that depends on who else sat in the room."},
+    {"term": "Point-in-time join", "definition": "Joining each training event only to feature values recorded strictly before it, and no older than a time-to-live, so training never sees the future.", "analogy": "Replaying history with only the newspapers that had been printed by that day."},
+    {"term": "Population stability index (PSI)", "definition": "The sum over bins of (q - p) ln(q / p), equal to the symmetrized KL divergence between the binned production and reference distributions; it is never zero on finite samples, with a noise floor of about (B - 1)(1/n + 1/N).", "analogy": ""},
+    {"term": "Maximum mean discrepancy (MMD)", "definition": "The distance between two distributions' mean embeddings in a kernel feature space, estimated without bias from samples; it detects changes in the joint distribution that per-column tests miss.", "analogy": "Comparing two landscapes built from one bump per data point."},
+    {"term": "Bonferroni correction", "definition": "Running each of m tests at level alpha / m so that, by the union bound, the chance of any false alarm is at most alpha whatever the dependence between tests.", "analogy": ""},
+    {"term": "CUSUM", "definition": "A sequential change detector that accumulates evidence for a shift, S_t = max(0, S_(t-1) + z_t - k), and alarms when S_t exceeds h; derived from the log-likelihood ratio.", "analogy": "A debt counter: bad days add to it, good days pay it down, never below zero."},
+    {"term": "Average run length (ARL)", "definition": "The mean number of observations until a sequential detector alarms: ARL0 with no change (time to a false alarm) and ARL1 after a change (detection delay).", "analogy": ""},
+    {"term": "CBPE", "definition": "Confidence-based performance estimation: estimating accuracy without labels as the mean of a calibrated model's top-class probabilities, valid under covariate shift but not under concept drift.", "analogy": ""},
+    {"term": "Black-box shift estimation (BBSE)", "definition": "Estimating new class priors under label shift by solving C w = mu, where C is the source confusion matrix and mu the predicted-class frequencies on unlabeled production data.", "analogy": "Inferring how many flu cases there are from how often a known test says flu."},
+    {"term": "Non-inferiority test", "definition": "A release rule that ships a change unless its lower confidence bound on the quality difference falls below a stated margin, used when the change buys something else such as latency or cost.", "analogy": ""},
+    {"term": "Model registry alias", "definition": "A movable name such as champion that points at one registered model version, so promotion and rollback are a single audited pointer move.", "analogy": "The name plate on an office door, moved when the job changes hands."}
+  ],
+  "interview": [
+    {"kind": "coding", "title": "Unbiased MMD with a permutation test from blank functions", "minutes": 25, "cmd": "pytest weeks/w24 -k mmd"},
+    {"kind": "coding", "title": "Paired one-sided release gate with slice checks from a blank function", "minutes": 15, "cmd": "pytest weeks/w24 -k promotion_gate"},
+    {"kind": "system-design", "title": "Card-fraud scoring at 2,000 transactions per second with chargeback labels 30-90 days late", "minutes": 45, "cmd": "N/A: model answer outline in weeks/w24/notes.md"}
+  ],
+  "exam_topics": [
+    "Explain CACE, data dependencies and feedback loops, and give a mitigation for each",
+    "Compute and interpret the ML Test Score as the minimum over four sections",
+    "Design a hash split that is stable, nested and group-aware, and explain why Python's hash() is not",
+    "Find training/serving skew and set-ordering reproducibility bugs from their symptoms",
+    "Write a point-in-time join that is strictly earlier with an inclusive TTL",
+    "Derive PSI as the symmetrized KL divergence, its Gaussian-shift approximation and its noise floor",
+    "Explain why KS p-values flag harmless shifts at large n and when to threshold an effect size instead",
+    "Write the unbiased MMD squared estimator and a valid permutation p-value",
+    "Compute the family-wise false-alarm rate of many drift tests and correct it with Bonferroni or Holm",
+    "Derive the CUSUM recursion from the log-likelihood ratio and interpret k, h, ARL0 and ARL1",
+    "Estimate accuracy without labels with CBPE, and class priors under label shift with BBSE",
+    "Derive the paired one-sided release gate and the sample size for superiority and non-inferiority"
+  ],
+  "gpu_cost_usd": 0,
+  "unverified": [
+    "MLU LLMOP gives only totals (about 6 h: 1 h setup, 2 h theory, 3 h labs) and no per-lecture lengths, so the 2 h is a time-box",
+    "The Broadcast AIML216 page shows no duration; about 45 min is an estimate from the transcript length",
+    "CMU Lab 9 and Lab 8 setups were not run locally: mlflow, dvc and Docker are not installed on the authoring machine, and no packages may be installed",
+    "Docker Desktop behavior of host.docker.internal reaching a loopback-bound exporter (the Lab 8 fix) was not tested",
+    "madewithml.com returns 403 to automated clients, so the Made With ML course site was not read; the pinned GitHub repo was used instead",
+    "Capstone track C was calibrated on simulated data only (no GPU); its target follows the power calculation, not a measured run",
+    "Capstone tracks A and B were not run end to end; their eval-set sizes and power numbers come from the Week 20 and Week 22 handouts and the public dataset sizes",
+    "No internal reading-group recording of Sculley et al. 2015 was found (searched 2026-12-08)"
+  ]
+}

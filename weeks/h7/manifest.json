@@ -1,0 +1,296 @@
+{
+  "id": "h7",
+  "title": "TPU and Trainium",
+  "phase": "Hardware track",
+  "hours": {
+    "lectures": 9,
+    "reading_papers": 6,
+    "assignment_build": 15,
+    "exercises": 6,
+    "code_reading": 2,
+    "interview": 2,
+    "total": 40
+  },
+  "university": [
+    {
+      "course": "Stanford CS149 Parallel Computing",
+      "offering": "Fall 2025 (repo commit 67a1f8bf24db0f12e8b95aaf13758b512d5e4b7d)",
+      "assignment": "Assignment 4, Programming a Machine Learning Accelerator: Part 1 matrix transpose and Part 2 fused conv + max-pool, correctness on the NKI CPU simulator (performance parts are stretch)",
+      "url": "https://github.com/stanford-cs149/asst4-trainium2/tree/67a1f8bf24db0f12e8b95aaf13758b512d5e4b7d",
+      "test_cmd": "python3 test_harness.py --simulate --test_maxpool (in part2), plus part1/sim_check.py from the README"
+    },
+    {
+      "course": "How to Scale Your Model (Austin et al.)",
+      "offering": "online book, ch. 2",
+      "assignment": "Worked Problems, Questions 1-6, on paper",
+      "url": "https://jax-ml.github.io/scaling-book/tpus/#worked-problems",
+      "test_cmd": "N/A"
+    }
+  ],
+  "papers": [
+    {
+      "slug": "tpu-v1",
+      "title": "In-Datacenter Performance Analysis of a Tensor Processing Unit",
+      "url": "https://arxiv.org/abs/1704.04760",
+      "kind": "deep"
+    },
+    {
+      "slug": "tpu-v4",
+      "title": "TPU v4: An Optically Reconfigurable Supercomputer for Machine Learning with Hardware Support for Embeddings",
+      "url": "https://arxiv.org/abs/2304.01433",
+      "kind": "skim"
+    }
+  ],
+  "resources": [
+    {
+      "title": "Dave Patterson, Evaluation of the Tensor Processing Unit (UC Berkeley EECS Colloquium, 2017)",
+      "url": "https://www.youtube.com/watch?v=fhHAArxwzvQ",
+      "kind": "video",
+      "cost": "free",
+      "internal": false
+    },
+    {
+      "title": "Onur Mutlu, Computer Architecture Lecture 28: Systolic Array Architectures (ETH Zurich, Fall 2025)",
+      "url": "https://www.youtube.com/watch?v=jll-Xc9Gpnw",
+      "kind": "video",
+      "cost": "free",
+      "internal": false
+    },
+    {
+      "title": "Yu-Hsin Chen, Design for Highly Flexible and Energy-Efficient Deep Neural Network Accelerators",
+      "url": "https://www.youtube.com/watch?v=brhOo-_7NS4",
+      "kind": "video",
+      "cost": "free",
+      "internal": false
+    },
+    {
+      "title": "Stanford CS149 Lecture 18: Hardware Specialization (Fall 2023)",
+      "url": "https://www.youtube.com/watch?v=2tAb3EgyjNw",
+      "kind": "video",
+      "cost": "free",
+      "internal": false
+    },
+    {
+      "title": "AWS, How to Build High-Performance Kernels on AWS Trainium",
+      "url": "https://www.youtube.com/watch?v=rtOYVvP1H74",
+      "kind": "video",
+      "cost": "free",
+      "internal": false
+    },
+    {
+      "title": "AWS re:Invent 2025 AIM414, Performance engineering on Neuron: How to optimize your LLM with NKI",
+      "url": "https://www.youtube.com/watch?v=e09mW8e8G-s",
+      "kind": "video",
+      "cost": "free",
+      "internal": false
+    },
+    {
+      "title": "AWS re:Invent 2025 AIM3335, AWS Trn3 UltraServers",
+      "url": "https://www.youtube.com/watch?v=c_1FhdXNUSE",
+      "kind": "video",
+      "cost": "free",
+      "internal": false
+    },
+    {
+      "title": "Hot Chips 2025, Session 8: Machine Learning 2 (Ironwood talk)",
+      "url": "https://www.youtube.com/watch?v=Zy3LfsAxc64",
+      "kind": "video",
+      "cost": "free",
+      "internal": false
+    },
+    {
+      "title": "neuralkian, How to Scale Your Model Series Part 2",
+      "url": "https://www.youtube.com/watch?v=8efmLH1jVPA",
+      "kind": "video",
+      "cost": "free",
+      "internal": false
+    },
+    {
+      "title": "AWS re:Invent 2026, Technical Innovations Keynote (00:29:22-00:48:11)",
+      "url": "https://www.youtube.com/watch?v=0wajYQ2eZGA",
+      "kind": "video",
+      "cost": "free",
+      "internal": false
+    },
+    {
+      "title": "How to Scale Your Model, ch. 2: How to Think About TPUs",
+      "url": "https://jax-ml.github.io/scaling-book/tpus/",
+      "kind": "book",
+      "cost": "free",
+      "internal": false
+    },
+    {
+      "title": "NKI Trainium/Inferentia2 Architecture Guide",
+      "url": "https://awsdocs-neuron.readthedocs-hosted.com/en/latest/nki/guides/architecture/trainium_inferentia2_arch.html",
+      "kind": "article",
+      "cost": "free",
+      "internal": false
+    },
+    {
+      "title": "NKI Trainium2 Architecture Guide",
+      "url": "https://awsdocs-neuron.readthedocs-hosted.com/en/latest/nki/guides/architecture/trainium2_arch.html",
+      "kind": "article",
+      "cost": "free",
+      "internal": false
+    },
+    {
+      "title": "NKI Trainium3 Architecture Guide",
+      "url": "https://awsdocs-neuron.readthedocs-hosted.com/en/latest/nki/guides/architecture/trainium3_arch.html",
+      "kind": "article",
+      "cost": "free",
+      "internal": false
+    },
+    {
+      "title": "NKI Matrix multiplication tutorial",
+      "url": "https://awsdocs-neuron.readthedocs-hosted.com/en/latest/nki/guides/tutorials/matrix_multiplication.html",
+      "kind": "article",
+      "cost": "free",
+      "internal": false
+    },
+    {
+      "title": "NKI CPU Simulator",
+      "url": "https://awsdocs-neuron.readthedocs-hosted.com/en/latest/nki/guides/nki_simulator.html",
+      "kind": "tool",
+      "cost": "free",
+      "internal": false
+    },
+    {
+      "title": "NKI performance guide",
+      "url": "https://awsdocs-neuron.readthedocs-hosted.com/en/latest/nki/deep-dives/nki_perf_guide.html",
+      "kind": "article",
+      "cost": "free",
+      "internal": false
+    },
+    {
+      "title": "Neuron NeuronCore-v3 architecture",
+      "url": "https://awsdocs-neuron.readthedocs-hosted.com/en/latest/about-neuron/arch/neuron-hardware/neuron-core-v3.html",
+      "kind": "article",
+      "cost": "free",
+      "internal": false
+    },
+    {
+      "title": "Neuron Trainium2 architecture",
+      "url": "https://awsdocs-neuron.readthedocs-hosted.com/en/latest/about-neuron/arch/neuron-hardware/trainium2.html",
+      "kind": "article",
+      "cost": "free",
+      "internal": false
+    },
+    {
+      "title": "aws-neuron/nki-samples, matrix_multiplication_nki_kernels.py at ef43bf3 (code reading)",
+      "url": "https://github.com/aws-neuron/nki-samples/blob/ef43bf3c681f0ded474775dd28e3550b5a50b522/src/nki_samples/tutorials/matrix_multiplication/matrix_multiplication_nki_kernels.py#L347-L502",
+      "kind": "repo",
+      "cost": "free",
+      "internal": false
+    },
+    {
+      "title": "Broadcast: NKI Bootcamp, May 2026: TRN2/3 Hardware Deep Dive",
+      "url": "https://broadcast.amazon.com/videos/1940147",
+      "kind": "internal-talk",
+      "cost": "internal",
+      "internal": true
+    },
+    {
+      "title": "Broadcast: NKI Bootcamp, May 2026: Writing your first functional Kernel",
+      "url": "https://broadcast.amazon.com/videos/1940091",
+      "kind": "internal-talk",
+      "cost": "internal",
+      "internal": true
+    },
+    {
+      "title": "Wiki: Neuron Kernel Interface (NKI)",
+      "url": "https://w.amazon.com/bin/view/AWS/Neuron/NKI",
+      "kind": "article",
+      "cost": "internal",
+      "internal": true
+    },
+    {
+      "title": "Broadcast: Programming with Neuron Kernel Interface (NKI)",
+      "url": "https://broadcast.amazon.com/videos/1323744",
+      "kind": "internal-talk",
+      "cost": "internal",
+      "internal": true
+    },
+    {
+      "title": "Broadcast: Session 2: Trainium Architecture Overview and Deep Dive w/ Ron Diamant",
+      "url": "https://broadcast.amazon.com/videos/535026",
+      "kind": "internal-talk",
+      "cost": "internal",
+      "internal": true
+    }
+  ],
+  "glossary": [
+    {
+      "term": "Systolic array",
+      "definition": "A grid of multiply-accumulate cells that pass operands to their neighbours every cycle, so each value read from memory is reused across a whole row or column.",
+      "analogy": "Paper flowing through a printing press past a fixed plate."
+    },
+    {
+      "term": "Weight-stationary",
+      "definition": "A dataflow in which each cell holds one weight for a whole tile while activations stream across and partial sums flow down."
+    },
+    {
+      "term": "Output-stationary",
+      "definition": "A dataflow in which each cell owns one output accumulator while both input operands stream past it."
+    },
+    {
+      "term": "Skew",
+      "definition": "Delaying row k of the input stream by k cycles so the right operands meet in the right cell at the right time.",
+      "analogy": "A staircase of start times."
+    },
+    {
+      "term": "Ridge point",
+      "definition": "The arithmetic intensity at which a roofline turns from memory-bound to compute-bound: peak compute divided by memory bandwidth."
+    },
+    {
+      "term": "bfloat16",
+      "definition": "A 16-bit float with float32's 8-bit exponent and 8 significant bits, used for matrix-unit inputs with fp32 accumulation."
+    },
+    {
+      "term": "SBUF and PSUM",
+      "definition": "A NeuronCore's two on-chip memories: SBUF is the 128-partition scratchpad the engines read, PSUM the smaller fp32 buffer the Tensor Engine accumulates into.",
+      "analogy": "The kitchen counter and the pan."
+    },
+    {
+      "term": "nc_matmul",
+      "definition": "The NKI Tensor Engine instruction that computes stationary.T @ moving, contracting over the partition axis, with tiles of at most 128 x 128 stationary and 128 x 512 moving."
+    },
+    {
+      "term": "LoadStationary / MultiplyMoving",
+      "definition": "The two Tensor Engine steps of a matmul: push the stationary tile into the array, then stream the moving tile through it."
+    }
+  ],
+  "interview": [
+    {
+      "kind": "coding",
+      "title": "Weight-stationary systolic array from the docstrings",
+      "minutes": 25,
+      "cmd": "pytest weeks/h7 -k \"skew or ws_\""
+    },
+    {
+      "kind": "coding",
+      "title": "Tensor Engine cost model",
+      "minutes": 15,
+      "cmd": "pytest weeks/h7 -k test_te_"
+    },
+    {
+      "kind": "system-design",
+      "title": "Serve an 8B decoder at bf16 on Trainium2 with p99 40 ms per token and 20,000 tokens/s",
+      "minutes": 60,
+      "cmd": "N/A"
+    }
+  ],
+  "exam_topics": [
+    "Derive the cycle at which PE (k, n) of a weight-stationary array works on input row m, the latency M + K + N - 2 and one tile's utilization",
+    "Compute TPU v1's ridge (1,350 MACs per weight byte) and decide whether a layer is memory- or compute-bound",
+    "Time a padded, double-buffered tiled layer on a matrix unit (the TPU paper's 600 x 600 example)",
+    "Size an integer accumulator: the largest safe K for int8 products in 16, 24 and 32 bits",
+    "Explain why matrix units accumulate bf16 products in fp32",
+    "State nc_matmul's semantics and tile limits, and choose the stationary operand for a decode GEMV with the Tensor Engine cost model"
+  ],
+  "gpu_cost_usd": 0,
+  "unverified": [
+    "Broadcast does not show lengths for 'Programming with Neuron Kernel Interface (NKI)' (~50 min) and the Ron Diamant Trainium session (~85 min); both estimated from transcripts and kept as stretch",
+    "GPU MODE Lecture 88 (TinyTPU): the listing gives only the title and speaker",
+    "Trainium2 chip BF16 (667 TFLOPS) does not equal 8 x the NeuronCore-v3 figure (79); the public docs do not reconcile the two"
+  ]
+}

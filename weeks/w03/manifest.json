@@ -1,0 +1,521 @@
+{
+  "id": "w03",
+  "title": "Classical ML",
+  "phase": "Phase 1: Foundations",
+  "hours": {
+    "lectures": 9,
+    "reading_papers": 6,
+    "assignment_build": 15,
+    "exercises": 6,
+    "code_reading": 2,
+    "interview": 2,
+    "total": 40
+  },
+  "university": [
+    {
+      "course": "UW CSE 446/546",
+      "offering": "Autumn 2026",
+      "assignment": "Homework 3: A2 (RBF feature map), A3 (kernel ridge regression with leave-one-out CV), B1 (Perceptron as SGD)",
+      "url": "https://courses.cs.washington.edu/courses/cse446/26au/assignments/hw3/hw3.pdf",
+      "test_cmd": "uv run inv test --problem kernel_bootstrap"
+    },
+    {
+      "course": "UW CSE 446/546",
+      "offering": "Autumn 2026",
+      "assignment": "Homework 4: A6 (Lloyd's algorithm for k-means on MNIST)",
+      "url": "https://courses.cs.washington.edu/courses/cse446/26au/assignments/hw4/hw4.pdf",
+      "test_cmd": "uv run inv test --problem k_means"
+    },
+    {
+      "course": "CS229",
+      "offering": "main notes (public PDF)",
+      "assignment": "Main notes: section 6.8 (SMO) and section 8.2 (double descent)",
+      "url": "https://cs229.stanford.edu/main_notes.pdf",
+      "test_cmd": "N/A: reading, the problem sets are not public"
+    }
+  ],
+  "papers": [
+    {
+      "slug": "xgboost",
+      "title": "XGBoost: A Scalable Tree Boosting System",
+      "url": "https://arxiv.org/abs/1603.02754",
+      "kind": "deep"
+    },
+    {
+      "slug": "double-descent",
+      "title": "Reconciling modern machine learning practice and the bias-variance trade-off",
+      "url": "https://arxiv.org/abs/1812.11118",
+      "kind": "deep"
+    },
+    {
+      "slug": "two-cultures",
+      "title": "Statistical Modeling: The Two Cultures",
+      "url": "https://doi.org/10.1214/ss/1009213726",
+      "kind": "skim"
+    }
+  ],
+  "resources": [
+    {
+      "title": "Stanford CS229 Autumn 2018 (Andrew Ng), YouTube playlist",
+      "url": "https://www.youtube.com/playlist?list=PLoROMvodv4rMiGQp3WXShtMGgzqpfVfbU",
+      "kind": "course",
+      "cost": "free",
+      "internal": false
+    },
+    {
+      "title": "CS229 Lecture 6: Support Vector Machines",
+      "url": "https://www.youtube.com/watch?v=lDwow4aOrtg",
+      "kind": "video",
+      "cost": "free",
+      "internal": false
+    },
+    {
+      "title": "CS229 Lecture 7: Kernels",
+      "url": "https://www.youtube.com/watch?v=8NYoQiRANpg",
+      "kind": "video",
+      "cost": "free",
+      "internal": false
+    },
+    {
+      "title": "CS229 Lecture 8: Data Splits, Models & Cross-Validation",
+      "url": "https://www.youtube.com/watch?v=rjbkWSTjHzM",
+      "kind": "video",
+      "cost": "free",
+      "internal": false
+    },
+    {
+      "title": "CS229 Lecture 9: Decision Trees and Ensemble Methods",
+      "url": "https://www.youtube.com/watch?v=wr9gUr-eWdA",
+      "kind": "video",
+      "cost": "free",
+      "internal": false
+    },
+    {
+      "title": "CS229 Lecture 12: Debugging ML Models and Error Analysis",
+      "url": "https://www.youtube.com/watch?v=ORrStCArmP4",
+      "kind": "video",
+      "cost": "free",
+      "internal": false
+    },
+    {
+      "title": "CS229 Lecture 13: Expectation-Maximization Algorithms",
+      "url": "https://www.youtube.com/watch?v=rVfZHWTwXSA",
+      "kind": "video",
+      "cost": "free",
+      "internal": false
+    },
+    {
+      "title": "CS229 Lecture 14: EM Algorithm & Factor Analysis (stretch)",
+      "url": "https://www.youtube.com/watch?v=tw6cmL5STuY",
+      "kind": "video",
+      "cost": "free",
+      "internal": false
+    },
+    {
+      "title": "CS229 Lecture 15: PCA and ICA (stretch)",
+      "url": "https://www.youtube.com/watch?v=dyb_cFywuik",
+      "kind": "video",
+      "cost": "free",
+      "internal": false
+    },
+    {
+      "title": "CS229 Learning Theory discussion section (stretch)",
+      "url": "https://www.youtube.com/watch?v=iVOxMcumR4A",
+      "kind": "video",
+      "cost": "free",
+      "internal": false
+    },
+    {
+      "title": "StatQuest: Gradient Boost Part 1, Regression Main Ideas",
+      "url": "https://www.youtube.com/watch?v=3CC4N4z3GJc",
+      "kind": "video",
+      "cost": "free",
+      "internal": false
+    },
+    {
+      "title": "StatQuest: XGBoost Part 1, Regression",
+      "url": "https://www.youtube.com/watch?v=OtD8wVaFm6E",
+      "kind": "video",
+      "cost": "free",
+      "internal": false
+    },
+    {
+      "title": "StatQuest: XGBoost Part 2, Classification (stretch)",
+      "url": "https://www.youtube.com/watch?v=8b1JEDvenQU",
+      "kind": "video",
+      "cost": "free",
+      "internal": false
+    },
+    {
+      "title": "StatQuest: XGBoost Part 3, Mathematical Details",
+      "url": "https://www.youtube.com/watch?v=ZVFeW798-2I",
+      "kind": "video",
+      "cost": "free",
+      "internal": false
+    },
+    {
+      "title": "StatQuest: XGBoost Part 4, Crazy Cool Optimizations (stretch)",
+      "url": "https://www.youtube.com/watch?v=oRrKeUCEbq8",
+      "kind": "video",
+      "cost": "free",
+      "internal": false
+    },
+    {
+      "title": "UW CSE 446/546 Autumn 2026 assignments page",
+      "url": "https://courses.cs.washington.edu/courses/cse446/26au/assignments/",
+      "kind": "assignment",
+      "cost": "free",
+      "internal": false
+    },
+    {
+      "title": "UW CSE 446/546 Homework 3 handout",
+      "url": "https://courses.cs.washington.edu/courses/cse446/26au/assignments/hw3/hw3.pdf",
+      "kind": "assignment",
+      "cost": "free",
+      "internal": false
+    },
+    {
+      "title": "UW CSE 446/546 Homework 3 starter code",
+      "url": "https://courses.cs.washington.edu/courses/cse446/26au/assignments/hw3/hw3-A.zip",
+      "kind": "assignment",
+      "cost": "free",
+      "internal": false
+    },
+    {
+      "title": "UW CSE 446/546 Homework 4 handout",
+      "url": "https://courses.cs.washington.edu/courses/cse446/26au/assignments/hw4/hw4.pdf",
+      "kind": "assignment",
+      "cost": "free",
+      "internal": false
+    },
+    {
+      "title": "UW CSE 446/546 Homework 4 starter code",
+      "url": "https://courses.cs.washington.edu/courses/cse446/26au/assignments/hw4/hw4-A.zip",
+      "kind": "assignment",
+      "cost": "free",
+      "internal": false
+    },
+    {
+      "title": "CS229 main notes: section 6.8 (SMO) and section 8.2 (double descent)",
+      "url": "https://cs229.stanford.edu/main_notes.pdf",
+      "kind": "article",
+      "cost": "free",
+      "internal": false
+    },
+    {
+      "title": "The Elements of Statistical Learning (Hastie, Tibshirani, Friedman): section 7.10.2",
+      "url": "https://hastie.su.domains/ElemStatLearn/",
+      "kind": "book",
+      "cost": "free",
+      "internal": false
+    },
+    {
+      "title": "An Introduction to Statistical Learning, with Applications in Python (ISLP): section 8.2",
+      "url": "https://www.statlearning.com/",
+      "kind": "book",
+      "cost": "free",
+      "internal": false
+    },
+    {
+      "title": "Geron, Hands-On Machine Learning, 3rd ed., chapters 6 and 7 (swap for ISLP section 8.2)",
+      "url": "https://github.com/ageron/handson-ml3",
+      "kind": "book",
+      "cost": "paid",
+      "internal": false
+    },
+    {
+      "title": "handson-ml3: 02_end_to_end_machine_learning_project notebook",
+      "url": "https://github.com/ageron/handson-ml3/blob/main/02_end_to_end_machine_learning_project.ipynb",
+      "kind": "repo",
+      "cost": "free",
+      "internal": false
+    },
+    {
+      "title": "handson-ml3: 05_support_vector_machines notebook",
+      "url": "https://github.com/ageron/handson-ml3/blob/main/05_support_vector_machines.ipynb",
+      "kind": "repo",
+      "cost": "free",
+      "internal": false
+    },
+    {
+      "title": "handson-ml3: 06_decision_trees notebook",
+      "url": "https://github.com/ageron/handson-ml3/blob/main/06_decision_trees.ipynb",
+      "kind": "repo",
+      "cost": "free",
+      "internal": false
+    },
+    {
+      "title": "handson-ml3: 07_ensemble_learning_and_random_forests notebook",
+      "url": "https://github.com/ageron/handson-ml3/blob/main/07_ensemble_learning_and_random_forests.ipynb",
+      "kind": "repo",
+      "cost": "free",
+      "internal": false
+    },
+    {
+      "title": "handson-ml3: 09_unsupervised_learning notebook",
+      "url": "https://github.com/ageron/handson-ml3/blob/main/09_unsupervised_learning.ipynb",
+      "kind": "repo",
+      "cost": "free",
+      "internal": false
+    },
+    {
+      "title": "scikit-learn 1.9.1 splitting.pyx: find_node_split and the left-to-right scan (code reading)",
+      "url": "https://github.com/scikit-learn/scikit-learn/blob/866c0f51e7560ef0303cbcc5f159df5382ea9e3f/sklearn/ensemble/_hist_gradient_boosting/splitting.pyx#L426-L737",
+      "kind": "repo",
+      "cost": "free",
+      "internal": false
+    },
+    {
+      "title": "scikit-learn 1.9.1 splitting.pyx: _split_gain, _loss_from_value and compute_node_value (code reading)",
+      "url": "https://github.com/scikit-learn/scikit-learn/blob/866c0f51e7560ef0303cbcc5f159df5382ea9e3f/sklearn/ensemble/_hist_gradient_boosting/splitting.pyx#L1089-L1198",
+      "kind": "repo",
+      "cost": "free",
+      "internal": false
+    },
+    {
+      "title": "House Prices: Advanced Regression Techniques (Kaggle competition, optional submission)",
+      "url": "https://www.kaggle.com/competitions/house-prices-advanced-regression-techniques",
+      "kind": "dataset",
+      "cost": "free",
+      "internal": false
+    },
+    {
+      "title": "House Prices training data on OpenML (dataset 42165)",
+      "url": "https://www.openml.org/d/42165",
+      "kind": "dataset",
+      "cost": "free",
+      "internal": false
+    },
+    {
+      "title": "De Cock 2011, Ames, Iowa: Alternative to the Boston Housing Data as an End of Semester Regression Project",
+      "url": "https://jse.amstat.org/v19n3/decock.pdf",
+      "kind": "article",
+      "cost": "free",
+      "internal": false
+    },
+    {
+      "title": "TabPFN-3.5 technical report",
+      "url": "https://arxiv.org/abs/2609.17895",
+      "kind": "article",
+      "cost": "free",
+      "internal": false
+    },
+    {
+      "title": "Mitra-v2 technical report",
+      "url": "https://arxiv.org/abs/2609.04540",
+      "kind": "article",
+      "cost": "free",
+      "internal": false
+    },
+    {
+      "title": "AutoGluon 1.6.0 release notes",
+      "url": "https://github.com/autogluon/autogluon/releases/tag/v1.6.0",
+      "kind": "repo",
+      "cost": "free",
+      "internal": false
+    },
+    {
+      "title": "XGBoost 3.3.0 release notes",
+      "url": "https://xgboost.readthedocs.io/en/latest/changes/v3.3.0.html",
+      "kind": "article",
+      "cost": "free",
+      "internal": false
+    },
+    {
+      "title": "XGBoost 3.4.0 release notes",
+      "url": "https://xgboost.readthedocs.io/en/latest/changes/v3.4.0.html",
+      "kind": "article",
+      "cost": "free",
+      "internal": false
+    },
+    {
+      "title": "scikit-learn 1.9 release highlights",
+      "url": "https://scikit-learn.org/stable/auto_examples/release_highlights/plot_release_highlights_1_9_0.html",
+      "kind": "article",
+      "cost": "free",
+      "internal": false
+    },
+    {
+      "title": "Kanoh 2026, double descent in gradient-boosted trees",
+      "url": "https://arxiv.org/abs/2608.03111",
+      "kind": "article",
+      "cost": "free",
+      "internal": false
+    },
+    {
+      "title": "Broadcast: Decision Trees and Ensemble Models - Lecture 5 (boosting, 1 h time-box)",
+      "url": "https://broadcast.amazon.com/videos/611476",
+      "kind": "internal-talk",
+      "cost": "internal",
+      "internal": true
+    },
+    {
+      "title": "Broadcast: Decision Trees and Ensemble Models - Lecture 3, bagging and random forests (stretch)",
+      "url": "https://broadcast.amazon.com/videos/611467",
+      "kind": "internal-talk",
+      "cost": "internal",
+      "internal": true
+    },
+    {
+      "title": "Broadcast: Decision Trees and Ensemble Models - Lecture 4, forest proximities and feature importance (stretch)",
+      "url": "https://broadcast.amazon.com/videos/611472",
+      "kind": "internal-talk",
+      "cost": "internal",
+      "internal": true
+    },
+    {
+      "title": "Broadcast: [a9mlrg] Greedy Function Approximation: A Gradient Boosting Machine",
+      "url": "https://broadcast.amazon.com/videos/297973",
+      "kind": "internal-talk",
+      "cost": "internal",
+      "internal": true
+    },
+    {
+      "title": "Broadcast: Foundation Models for Tabular and Time Series Data with AutoGluon",
+      "url": "https://broadcast.amazon.com/videos/2175933",
+      "kind": "internal-talk",
+      "cost": "internal",
+      "internal": true
+    }
+  ],
+  "glossary": [
+    {
+      "term": "Bias-variance decomposition",
+      "definition": "Expected squared test error at a point equals noise variance plus squared bias (how far the average model is from the truth) plus variance (how much the model changes from one training set to another).",
+      "analogy": "A dart thrower whose aim is off (bias) and whose hand shakes (variance), at a target that wobbles (noise)."
+    },
+    {
+      "term": "Cross-validation",
+      "definition": "Estimating test error by training on all but one fold of the data and scoring the held-out fold, once per fold; it estimates the error of the whole fitting procedure.",
+      "analogy": ""
+    },
+    {
+      "term": "Leakage",
+      "definition": "Any path by which information about held-out labels reaches the model being scored, so the validation score measures how well you peeked.",
+      "analogy": "Grading an exam the student helped write."
+    },
+    {
+      "term": "Target encoding",
+      "definition": "Replacing a category by the (smoothed) mean target of its rows; it must be computed out of fold to avoid leaking each row's own label.",
+      "analogy": ""
+    },
+    {
+      "term": "Kernel",
+      "definition": "A function k(x, z) equal to a dot product of feature maps, phi(x) . phi(z), so a linear method in feature space can run without ever building the features; valid exactly when every kernel matrix is positive semidefinite.",
+      "analogy": "A concierge who tells you how similar two guests are without opening their files."
+    },
+    {
+      "term": "Representer theorem",
+      "definition": "For a loss plus an L2 penalty, the optimal weights are a combination of the training points' feature vectors, so the model is a weighted sum of kernels centered at the training points.",
+      "analogy": ""
+    },
+    {
+      "term": "Support vector machine",
+      "definition": "A maximum-margin classifier fit with the hinge loss; only the training points on or inside the margin (the support vectors) determine it.",
+      "analogy": "The widest empty street between two neighborhoods, held in place by the houses on its edges."
+    },
+    {
+      "term": "KKT conditions",
+      "definition": "The optimality conditions of a constrained problem; for the SVM they say each point is either outside the margin with zero multiplier, exactly on it, or inside it with the multiplier at C.",
+      "analogy": ""
+    },
+    {
+      "term": "SMO",
+      "definition": "Sequential minimal optimization: solving the SVM dual by repeatedly optimizing two multipliers at a time in closed form, which keeps the equality constraint satisfied.",
+      "analogy": ""
+    },
+    {
+      "term": "CART",
+      "definition": "Classification and regression trees grown greedily by choosing, at each node, the feature and threshold that most reduce squared error (regression) or impurity (classification).",
+      "analogy": "Twenty questions with your data."
+    },
+    {
+      "term": "Random forest",
+      "definition": "An average of many deep trees, each grown on a bootstrap sample with a random subset of features considered at each split, which lowers variance by decorrelating the trees.",
+      "analogy": ""
+    },
+    {
+      "term": "Gradient boosting",
+      "definition": "Building an additive model one small tree at a time, each fitted to the negative gradient of the loss at the current predictions, scaled by a learning rate.",
+      "analogy": "A committee that hires each new expert to fix the mistakes the committee still makes."
+    },
+    {
+      "term": "XGBoost gain",
+      "definition": "The drop in the second-order regularized objective from splitting a leaf: one half of G_L^2/(H_L+lambda) + G_R^2/(H_R+lambda) - G^2/(H+lambda), minus gamma.",
+      "analogy": ""
+    },
+    {
+      "term": "Shrinkage",
+      "definition": "Scaling every new tree in boosting by a learning rate below one, trading more rounds for better generalization.",
+      "analogy": ""
+    },
+    {
+      "term": "k-means++",
+      "definition": "Seeding k-means by picking each new center with probability proportional to its squared distance from the nearest center already chosen.",
+      "analogy": ""
+    },
+    {
+      "term": "EM algorithm",
+      "definition": "Maximizing a likelihood with hidden variables by alternating an E-step (compute the posterior over the hidden variables) and an M-step (refit the parameters to it); the likelihood never decreases.",
+      "analogy": "Guess who belongs where, refit, guess again."
+    },
+    {
+      "term": "Log-sum-exp",
+      "definition": "Computing log(sum(exp(a))) as max(a) + log(sum(exp(a - max(a)))), which never overflows or underflows to log(0).",
+      "analogy": ""
+    },
+    {
+      "term": "ROC AUC",
+      "definition": "The probability that a random positive scores above a random negative (ties count one half), equal to the area under the ROC curve.",
+      "analogy": ""
+    },
+    {
+      "term": "Double descent",
+      "definition": "Test error that peaks at the interpolation threshold, where a model first fits its training data exactly, and then falls again as capacity keeps growing.",
+      "analogy": "A rope through fixed rings: with barely enough rope it zigzags, with plenty you can choose a gentle path."
+    },
+    {
+      "term": "Minimum-norm solution",
+      "definition": "Among all weight vectors that fit the training data equally well, the one with the smallest Euclidean norm, given by the pseudo-inverse and reached by gradient descent from zero.",
+      "analogy": ""
+    }
+  ],
+  "interview": [
+    {
+      "kind": "coding",
+      "title": "k-means++ seeding and Lloyd's algorithm from blank functions",
+      "minutes": 20,
+      "cmd": "pytest weeks/w03 -k \"kmeans or lloyd\""
+    },
+    {
+      "kind": "coding",
+      "title": "Exact greedy split finding with missing values (XGBoost Algorithms 1 and 3) from a blank function",
+      "minutes": 30,
+      "cmd": "pytest weeks/w03 -k \"xgb_gain or xgb_split\""
+    }
+  ],
+  "exam_topics": [
+    "Derive the bias-variance decomposition and compute bias and variance of ridge regression in closed form",
+    "Derive the kernel ridge solution alpha = (K + lambda I)^-1 y and the leave-one-out shortcut",
+    "Derive the soft-margin SVM dual and the KKT conditions from the Lagrangian",
+    "Derive one SMO step and its clipping",
+    "Derive the CART split gain and its O(n log n) computation",
+    "Derive XGBoost's leaf weight, structure score and split gain from the second-order expansion",
+    "Show that XGBoost with squared loss and lambda = 0 is Friedman's gradient boosting",
+    "Prove that Lloyd's algorithm and EM never make their objectives worse",
+    "Derive the Gaussian mixture M-step updates",
+    "Explain double descent with the singular values of the feature matrix",
+    "Compute ROC AUC from ranks with ties",
+    "Find and fix leakage in a cross-validation loop"
+  ],
+  "gpu_cost_usd": 0,
+  "unverified": [
+    "CS229 PS1-PS2 (the spec's anchor) could not be used: the Summer 2026 course documents require a Stanford login and the problem-set PDFs return 404, so the assignment was swapped for UW CSE 446/546 Autumn 2026 HW3 A2, A3, B1 and HW4 A6",
+    "The Broadcast pages for the three internal talks show no duration; the lengths given (about 40 and 75 minutes, and well over an hour for the lecture) are estimates from transcript length, and the boosting lecture is used as a 1 h time-box",
+    "No internal reading-group recording of Belkin et al. (double descent) was found on Broadcast (searched 2026-12-08)",
+    "No Kaggle leaderboard score was measured for the reference model, because downloading the test set and submitting needs a Kaggle account; the build target is a cross-validation score instead",
+    "The MLU course catalog has no classical-ML or tabular course to pair with this week (checked 2026-12-08)",
+    "The UW CSE 446 starter code was read but not installed or run (uv sync needs about 5 GB), so the public-test counts come from its test files and the 5 h for the UW problems is an estimate, not a timed run",
+    "Review (2026-12-08): the UW CSE 446 setup and test commands (uv sync, uv run inv test --problem kernel_bootstrap / k_means) and the problem details were not re-checked, because the course's AI policy asks that its handouts and starter code not be given to AI tools; the reviewer confirmed only that the 26au assignments page, both handouts and both hw*-A.zip files are public (HTTP 200)"
+  ]
+}

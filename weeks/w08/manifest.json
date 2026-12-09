@@ -1,0 +1,84 @@
+{
+  "id": "w08",
+  "title": "Tokenizer and Transformer LM",
+  "phase": "Phase 3: Pretraining",
+  "hours": {"lectures": 6.25, "reading_papers": 3.75, "assignment_build": 22, "exercises": 4, "code_reading": 2, "interview": 2, "total": 40},
+  "university": [
+    {"course": "CS336", "offering": "Spring 2026 (handout v26.0.3, repo commit a158843b20107949f1a8d7df1b05cd33b9166712)", "assignment": "A1 Basics, first half: section 2 (unicode1, unicode2, train_bpe, train_bpe_tinystories, train_bpe_expts_owt, tokenizer, tokenizer_experiments) and section 3 (linear, embedding, rmsnorm, positionwise_feedforward, rope, softmax, scaled_dot_product_attention, multihead_self_attention, transformer_block, transformer_lm, transformer_accounting)", "url": "https://github.com/stanford-cs336/assignment1-basics", "test_cmd": "uv run pytest tests/test_train_bpe.py tests/test_tokenizer.py tests/test_model.py tests/test_nn_utils.py::test_softmax_matches_pytorch"}
+  ],
+  "papers": [
+    {"slug": "bpe-sennrich", "title": "Neural Machine Translation of Rare Words with Subword Units", "url": "https://arxiv.org/abs/1508.07909", "kind": "deep"},
+    {"slug": "gpt2", "title": "Language Models are Unsupervised Multitask Learners", "url": "https://cdn.openai.com/better-language-models/language_models_are_unsupervised_multitask_learners.pdf", "kind": "deep"},
+    {"slug": "blt", "title": "Byte Latent Transformer: Patches Scale Better Than Tokens", "url": "https://arxiv.org/abs/2412.09871", "kind": "skim"}
+  ],
+  "resources": [
+    {"title": "CS336 Spring 2026, Lecture 1: Overview, Tokenization", "url": "https://www.youtube.com/watch?v=JuoVZkPBiKk", "kind": "video", "cost": "free", "internal": false},
+    {"title": "CS336 Spring 2026, Lecture 2: PyTorch (einops)", "url": "https://www.youtube.com/watch?v=kuYAsz7zspQ", "kind": "video", "cost": "free", "internal": false},
+    {"title": "CS336 Spring 2026, Lecture 3: Architectures", "url": "https://www.youtube.com/watch?v=lVynu4bo1rY", "kind": "video", "cost": "free", "internal": false},
+    {"title": "CS336 Spring 2026 lecture playlist", "url": "https://www.youtube.com/playlist?list=PLoROMvodv4rMqXOcazWaTUHhq-yembLCV", "kind": "video", "cost": "free", "internal": false},
+    {"title": "CS336 Language Modeling from Scratch, course page", "url": "https://cs336.stanford.edu/", "kind": "course", "cost": "free", "internal": false},
+    {"title": "Karpathy, Let's build the GPT Tokenizer (57:36-1:25:28, 1:28:42-1:48:11, 1:51:41-2:10:20)", "url": "https://www.youtube.com/watch?v=zduSFxRajkE", "kind": "video", "cost": "free", "internal": false},
+    {"title": "Karpathy, Deep Dive into LLMs like ChatGPT, 0:00-59:23 (free alternative to the internal time-box)", "url": "https://www.youtube.com/watch?v=7xTGNNLPyMI", "kind": "video", "cost": "free", "internal": false},
+    {"title": "CS336 Assignment 1 (Basics) handout, version 26.0.3", "url": "https://github.com/stanford-cs336/assignment1-basics/blob/a158843b20107949f1a8d7df1b05cd33b9166712/cs336_assignment1_basics.pdf", "kind": "assignment", "cost": "free", "internal": false},
+    {"title": "CS336 Assignment 1 repository at a158843", "url": "https://github.com/stanford-cs336/assignment1-basics/tree/a158843b20107949f1a8d7df1b05cd33b9166712", "kind": "assignment", "cost": "free", "internal": false},
+    {"title": "TinyStories V2 (GPT-4) train and valid text files", "url": "https://huggingface.co/datasets/roneneldan/TinyStories", "kind": "dataset", "cost": "free", "internal": false},
+    {"title": "CS336 OpenWebText sample", "url": "https://huggingface.co/datasets/stanford-cs336/owt-sample", "kind": "dataset", "cost": "free", "internal": false},
+    {"title": "tiktoken 0.14.0 src/lib.rs (code reading)", "url": "https://github.com/openai/tiktoken/blob/79dc2c0533685b893616c78160b5d9e40876e724/src/lib.rs", "kind": "repo", "cost": "free", "internal": false},
+    {"title": "tiktoken 0.14.0 tiktoken/core.py, encode (code reading)", "url": "https://github.com/openai/tiktoken/blob/79dc2c0533685b893616c78160b5d9e40876e724/tiktoken/core.py#L82-L136", "kind": "repo", "cost": "free", "internal": false},
+    {"title": "OpenAI gpt-2 repository (released code and weights)", "url": "https://github.com/openai/gpt-2/tree/9b63575ef42771a015060c964af2c3da4cf7c8ab", "kind": "repo", "cost": "free", "internal": false},
+    {"title": "nanoGPT model.py, GPT-2 scaled residual initialization", "url": "https://github.com/karpathy/nanoGPT/blob/3adf61e154c3fe3fca428ad6bc3818b27a3b8291/model.py#L142-L145", "kind": "repo", "cost": "free", "internal": false},
+    {"title": "Karpathy, minbpe exercise", "url": "https://github.com/karpathy/minbpe/blob/1acefe89412b20245db5a22d2a02001e547dc602/exercise.md", "kind": "repo", "cost": "free", "internal": false},
+    {"title": "Kudo, Subword Regularization (unigram LM tokenizer), 2018", "url": "https://arxiv.org/abs/1804.10959", "kind": "article", "cost": "free", "internal": false},
+    {"title": "Provilkov, Emelianenko and Voita, BPE-Dropout, 2020", "url": "https://arxiv.org/abs/1910.13267", "kind": "article", "cost": "free", "internal": false},
+    {"title": "Byte Latent Transformer code (facebookresearch/blt)", "url": "https://github.com/facebookresearch/blt", "kind": "repo", "cost": "free", "internal": false},
+    {"title": "Broadcast: Demystifying Modern LLM Pretraining (PoA talk, 1 h time-box)", "url": "https://broadcast.amazon.com/videos/2034787", "kind": "internal-talk", "cost": "internal", "internal": true},
+    {"title": "Broadcast: DEX AI LLM Knowledge Sharing, Learnings on Tokenization and Embedding (optional)", "url": "https://broadcast.amazon.com/videos/1472688", "kind": "internal-talk", "cost": "internal", "internal": true},
+    {"title": "Broadcast: Alex presents Byte Latent Transformer (reading group, optional)", "url": "https://broadcast.amazon.com/videos/1418267", "kind": "internal-talk", "cost": "internal", "internal": true},
+    {"title": "Broadcast: Language Models are Unsupervised Multitask Learners (reading group, optional)", "url": "https://broadcast.amazon.com/videos/870493", "kind": "internal-talk", "cost": "internal", "internal": true}
+  ],
+  "glossary": [
+    {"term": "Byte pair encoding (BPE)", "definition": "A tokenizer trained by repeatedly merging the most frequent adjacent pair of symbols into a new symbol, starting from characters or bytes, for a fixed number of merges.", "analogy": "A stenographer inventing a shorthand sign for every pair of signs she writes often."},
+    {"term": "Merge rank", "definition": "A merge's position in the learned merge list; encoding repeatedly applies the adjacent pair with the lowest rank, which gives the same result as replaying the merges in order.", "analogy": ""},
+    {"term": "Byte-level BPE", "definition": "BPE whose base vocabulary is the 256 byte values of UTF-8, so every string can be encoded and no token is ever unknown.", "analogy": ""},
+    {"term": "Pre-tokenization", "definition": "Splitting text with a regex into pieces (words with their leading space, digit runs, punctuation, whitespace) that BPE merges may never cross.", "analogy": "Cutting a sentence into words before the stenographer starts, so no sign ever spans two words."},
+    {"term": "Special token", "definition": "A reserved token such as <|endoftext|> that is matched before pre-tokenization, never merged with its neighbors, and never produced from ordinary text by accident.", "analogy": ""},
+    {"term": "UTF-8 continuation byte", "definition": "A byte of the form 10xxxxxx that can only appear inside a multi-byte character, which lets a decoder find character boundaries anywhere in a stream.", "analogy": ""},
+    {"term": "Bytes per token", "definition": "A tokenizer's compression ratio: the UTF-8 bytes of a text divided by the number of tokens it encodes to, computed as total over total.", "analogy": ""},
+    {"term": "Bits per byte (BPB)", "definition": "The total negative log-likelihood of a text in bits divided by its number of bytes; unlike per-token loss or perplexity, it compares models with different tokenizers.", "analogy": "Paying per kilogram instead of per parcel, so the size of the parcels stops mattering."},
+    {"term": "Unigram language-model tokenizer", "definition": "A tokenizer that gives each piece a probability, encodes by finding the most probable segmentation with Viterbi, and trains the probabilities with EM and pruning (Kudo 2018).", "analogy": ""},
+    {"term": "BPE-dropout", "definition": "A training-time regularizer that randomly skips merge candidates while encoding, so the model sees several segmentations of the same word.", "analogy": ""},
+    {"term": "Token healing", "definition": "Removing the last token of a prompt and constraining the first generated token to start with the removed bytes, so generation is not stuck at an unusual token boundary.", "analogy": ""},
+    {"term": "Entropy patching", "definition": "The Byte Latent Transformer's rule for grouping bytes into patches: start a new patch where a small byte model's next-byte entropy is high or jumps up.", "analogy": "A reader who skims predictable stretches and slows down at surprises."},
+    {"term": "Sequence packing", "definition": "Concatenating documents, separated by an end-of-text token, into fixed-length training rows instead of padding each document.", "analogy": ""},
+    {"term": "Document mask", "definition": "An attention mask that lets a token attend only to earlier tokens of its own document inside a packed row.", "analogy": ""},
+    {"term": "Scaled residual initialization", "definition": "GPT-2's rule of dividing the initial standard deviation of each residual-stream output projection by sqrt(N), N the number of residual layers, so the stream's variance does not grow with depth.", "analogy": ""},
+    {"term": "Weight tying", "definition": "Using the token-embedding matrix as the output projection to vocabulary logits, which saves V times d parameters.", "analogy": ""}
+  ],
+  "interview": [
+    {"kind": "coding", "title": "One EM step of the unigram tokenizer (forward-backward in log space) from a blank function", "minutes": 25, "cmd": "pytest weeks/w08 -k test_em_"},
+    {"kind": "coding", "title": "Document-masked causal attention for packed sequences (warm-up)", "minutes": 15, "cmd": "pytest weeks/w08 -k packed"},
+    {"kind": "system-design", "title": "Tokenizer and data-packing pipeline for pretraining a multilingual 8B model on 15T tokens", "minutes": 45, "cmd": "N/A"}
+  ],
+  "exam_topics": [
+    "Run BPE merges by hand on a small word-frequency table, with an exact tie rule",
+    "Prove that encoding by lowest merge rank equals replaying the merge list in order",
+    "Explain UTF-8 lead and continuation bytes and when a streaming detokenizer must hold bytes back",
+    "Read the GPT-2 pre-tokenizer regex and explain the whitespace lookahead branch",
+    "Explain why encoding a file line by line changes the tokens, with both whitespace cases",
+    "Convert between per-token loss, perplexity and bits per byte, and compare models with different tokenizers",
+    "Derive the EM update of the unigram tokenizer and compute expected piece counts with forward-backward",
+    "Compute BPE-dropout segmentation probabilities for a small word",
+    "Count the parameters and forward FLOPs of a GPT-style model from its config",
+    "Derive GPT-2's 1/sqrt(N) residual initialization from the variance of a sum",
+    "Build a document mask and position ids for packed sequences, and handle padding rows without nan",
+    "Explain BLT's entropy patching rules and why they must be incremental"
+  ],
+  "gpu_cost_usd": 0,
+  "unverified": [
+    "Build calibration on the TinyStories train file (160 s training time, the first-1,000-merge hash, 541,229,347 train tokens, 4.1169 bytes/token on valid, 4.3-8.2 MB/s cold throughput, 3.9762 bytes/token without the special token) comes from the first calibration run; the 2026-12-08 re-check could only use the valid file (the 2.2 GB train file exceeds the shared machine's download limit) and reproduced the checks it could run: the 22,502,601-byte valid file, 4.1200 bytes/token for a valid-trained tokenizer and the 4,673-token line-by-line gap",
+    "The OpenWebText 32K tokenizer was not calibrated (an 11.9 GB run); it is checked for structure and the 12 h limit only",
+    "None of the four Broadcast pages shows a duration; times are estimated from transcript length",
+    "A Broadcast talk by co-author Alexandra Birch on neural machine translation at Edinburgh appears in search, but its page has no transcript or length, so it was left out",
+    "No internal reading-group recording of Sennrich et al. was found (searched 2026-12-08)"
+  ]
+}
